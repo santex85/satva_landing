@@ -755,6 +755,215 @@
         });
     }
 
+    // --- 09d. Калькулятор стоимости проживания (/veg/, блок #yogaCalc) -------------
+    // Тарифы — из прайса SatvaSamui_рус_2026.pdf, правила — от менеджера (декабрь 2026).
+    // Меняются цены или правила — правится только объект PRICING ниже.
+    // Не входит в расчёт: трансфер, ужин, депозит (по просьбе заказчика).
+    function initPriceCalculator() {
+        var form = document.getElementById('yogaCalcForm');
+        if (!form) return;
+
+        var PRICING = {
+            minNights: 3,
+            // Новогодний период: ночи с 25 декабря по 15 января включительно (любой год)
+            newYear: { from: [12, 25], to: [1, 15] },
+            // Надбавка за ночь: одноместное размещение +15 $, двое в номере +20 $ (за обоих)
+            newYearSurcharge: { 1: 15, 2: 20 },
+            // Скидки и акции бывают с мая по ноябрь — в расчёт не входят, только подсказка
+            discountMonths: [5, 11],
+            // Цена за номер в сутки по числу гостей
+            rooms: [
+                { id: 'standard', name: 'Стандарт', full: 'Номер Стандарт', prices: { 1: 95, 2: 140 } },
+                { id: 'standard-sea', name: 'Стандарт у моря', full: 'Номер Стандарт у моря', prices: { 1: 105, 2: 160 } },
+                { id: 'house', name: 'Домик Стандарт', full: 'Домик Стандарт', prices: { 1: 105, 2: 160 } },
+                { id: 'villa', name: 'Вилла', full: 'Вилла 2-комнатная', prices: { 2: 195, 3: 240, 4: 280 } },
+                { id: 'bungalow-garden', name: 'Бунгало, сад', full: 'Бунгало с видом в сад', prices: { 1: 115, 2: 170 }, bungalow: true },
+                { id: 'bungalow-sea', name: 'Бунгало, море', full: 'Бунгало с видом на море', prices: { 1: 125, 2: 180 }, bungalow: true }
+            ]
+        };
+
+        var arrival = document.getElementById('yogaCalcArrival');
+        var departure = document.getElementById('yogaCalcDeparture');
+        var guestsEl = document.getElementById('yogaCalcGuests');
+        var roomEl = document.getElementById('yogaCalcRoom');
+        var resultEl = document.getElementById('yogaCalcResult');
+        var cta = document.getElementById('yogaCalcCta');
+        if (!arrival || !departure || !guestsEl || !roomEl || !resultEl) return;
+
+        var DAY = 86400000;
+        var summary = null; // что подставить в форму заявки
+
+        function parseDate(v) {
+            var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+            return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+        }
+
+        function toIso(ms) {
+            return new Date(ms).toISOString().slice(0, 10);
+        }
+
+        function plural(n, one, few, many) {
+            var a = Math.abs(n) % 100;
+            var b = a % 10;
+            if (a > 10 && a < 20) return many;
+            if (b > 1 && b < 5) return few;
+            if (b === 1) return one;
+            return many;
+        }
+
+        function money(n) {
+            return n.toLocaleString('ru-RU') + ' $';
+        }
+
+        function isNewYearNight(ms) {
+            var d = new Date(ms);
+            var m = d.getUTCMonth() + 1;
+            var day = d.getUTCDate();
+            var ny = PRICING.newYear;
+            return (m === ny.from[0] && day >= ny.from[1]) || (m === ny.to[0] && day <= ny.to[1]);
+        }
+
+        function roomsFor(guests) {
+            return PRICING.rooms.filter(function (r) { return r.prices[guests] != null; });
+        }
+
+        function fillRooms() {
+            var guests = +guestsEl.value;
+            var prev = roomEl.value;
+            var list = roomsFor(guests);
+            roomEl.innerHTML = '';
+            list.forEach(function (r) {
+                var o = document.createElement('option');
+                o.value = r.id;
+                o.textContent = r.name;
+                roomEl.appendChild(o);
+            });
+            if (list.some(function (r) { return r.id === prev; })) roomEl.value = prev;
+        }
+
+        function setMins() {
+            var today = new Date();
+            var todayMs = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+            arrival.min = toIso(todayMs);
+            var a = parseDate(arrival.value);
+            departure.min = toIso((a || todayMs) + PRICING.minNights * DAY);
+        }
+
+        function render(html) {
+            resultEl.innerHTML = html;
+        }
+
+        function recalc() {
+            summary = null;
+            var a = parseDate(arrival.value);
+            var d = parseDate(departure.value);
+            var guests = +guestsEl.value;
+            var room = PRICING.rooms.filter(function (r) { return r.id === roomEl.value; })[0];
+
+            if (!a || !d) {
+                render('<p class="yoga-calc__hint">Выберите даты заезда и выезда, и мы посчитаем стоимость.</p>');
+                return;
+            }
+            var nights = Math.round((d - a) / DAY);
+            if (nights < 1) {
+                render('<p class="yoga-calc__warn">Дата выезда должна быть позже даты заезда.</p>');
+                return;
+            }
+            if (nights < PRICING.minNights) {
+                render('<p class="yoga-calc__warn">Минимальный срок проживания — ' + PRICING.minNights + ' ночи.</p>');
+                return;
+            }
+            if (!room) return;
+
+            var rate = room.prices[guests];
+            var base = nights * rate;
+            var nyNights = 0;
+            var discountPossible = false;
+            for (var t = a; t < d; t += DAY) {
+                if (isNewYearNight(t)) nyNights++;
+                var month = new Date(t).getUTCMonth() + 1;
+                if (month >= PRICING.discountMonths[0] && month <= PRICING.discountMonths[1]) discountPossible = true;
+            }
+
+            var guestsWord = guests + ' ' + plural(guests, 'гость', 'гостя', 'гостей');
+            var nightsWord = nights + ' ' + plural(nights, 'ночь', 'ночи', 'ночей');
+            var html = '<p class="yoga-calc__title-line">' + room.full + ' · ' + guestsWord + '</p>' +
+                '<p class="yoga-calc__line"><span>' + nightsWord + ' × ' + money(rate) + '</span><b>' + money(base) + '</b></p>';
+            var total = base;
+            var unknownNy = false;
+
+            if (nyNights) {
+                var sur = PRICING.newYearSurcharge[guests];
+                if (sur != null) {
+                    var surTotal = nyNights * sur;
+                    total += surTotal;
+                    html += '<p class="yoga-calc__line"><span>Новогодний период: ' + nyNights + ' ' +
+                        plural(nyNights, 'ночь', 'ночи', 'ночей') + ' × ' + money(sur) + '</span><b>' + money(surTotal) + '</b></p>';
+                } else {
+                    unknownNy = true;
+                }
+            }
+
+            html += '<p class="yoga-calc__total"><span>' + (unknownNy ? 'От' : 'Итого') + '</span><b>' + money(total) + '</b></p>';
+            if (unknownNy) {
+                html += '<p class="yoga-calc__note">На новогодние даты (с 25 декабря по 15 января) для этого размещения надбавку уточнит менеджер.</p>';
+            }
+            if (discountPossible) {
+                html += '<p class="yoga-calc__note">На эти даты возможны скидки и акции — уточните у менеджера.</p>';
+            }
+            if (room.bungalow) {
+                html += '<p class="yoga-calc__note">Наличие бунгало подтверждаем при бронировании.</p>';
+            }
+            html += '<p class="yoga-calc__note">Расчёт предварительный, окончательную стоимость подтвердит менеджер.</p>';
+            render(html);
+
+            summary = {
+                arrival: arrival.value,
+                departure: departure.value,
+                comment: 'Расчёт с сайта: ' + room.full + ', ' + guestsWord + ', ' + nightsWord + ', ' +
+                    (unknownNy ? 'от ' : '') + money(total) + ' (предварительно)'
+            };
+        }
+
+        arrival.addEventListener('change', function () {
+            var a = parseDate(arrival.value);
+            var d = parseDate(departure.value);
+            if (a && (!d || d - a < PRICING.minNights * DAY)) {
+                departure.value = toIso(a + PRICING.minNights * DAY);
+            }
+            setMins();
+            recalc();
+        });
+        departure.addEventListener('change', recalc);
+        roomEl.addEventListener('change', recalc);
+        guestsEl.addEventListener('change', function () {
+            fillRooms();
+            recalc();
+        });
+
+        // Кнопка открывает форму заявки (общий обработчик [data-open-modal]); даты и расчёт подставляем до открытия
+        if (cta) {
+            cta.addEventListener('click', function () {
+                if (!summary) return;
+                var set = function (id, value, onlyIfEmpty) {
+                    var el = document.getElementById(id);
+                    if (!el) return;
+                    if (onlyIfEmpty && el.value && el.value.indexOf('Расчёт с сайта') !== 0) return;
+                    el.value = value;
+                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                };
+                set('yogaLeadModalArrivalDate', summary.arrival);
+                set('yogaLeadModalDepartureDate', summary.departure);
+                set('yogaLeadModalComment', summary.comment, true);
+            });
+        }
+
+        fillRooms();
+        setMins();
+        recalc();
+    }
+
     // --- 09a. Просмотр фото питания -------------------------------------------
     function initFoodLightbox() {
         var modal = document.getElementById('yogaFoodLightbox');
@@ -2331,6 +2540,7 @@
         initVideoThumbnails();
         initAmbientVideos();
         initVideoSoundToggles();
+        initPriceCalculator();
         initFoodLightbox();
         initVideoModal();
         initTextReviewsShuffle();

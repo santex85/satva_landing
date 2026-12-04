@@ -1,0 +1,138 @@
+@use '../core' as *;
+
+// Калькулятор стоимости проживания на /veg/ (после «Типов размещения»).
+// Логика и тарифы — initPriceCalculator в js/yoga.js.
+$calc-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%230f4c5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+
+.yoga-calc {
+    &__form {
+        display: grid;
+        gap: 14px;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 20px;
+        background: $color-white;
+        border: 1px solid rgba($color-primary, 0.1);
+        border-radius: 20px;
+        box-shadow: 0 6px 24px rgba($color-primary, 0.12);
+        box-sizing: border-box;
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+
+        &--guests {
+            grid-template-columns: 0.8fr 1.2fr;
+        }
+    }
+
+    &__field {
+        display: grid;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    &__label {
+        color: $color-primary;
+        font-size: 0.85rem;
+        font-weight: $font-weight-semibold;
+    }
+
+    &__input {
+        width: 100%;
+        min-width: 0;
+        height: 48px;
+        padding: 0 12px;
+        box-sizing: border-box;
+        border: 1.5px solid rgba($color-primary, 0.28);
+        border-radius: 12px;
+        background-color: $color-white;
+        color: $color-dark;
+        // 16px: iOS не приближает страницу при фокусе
+        font: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        -webkit-appearance: none;
+        appearance: none;
+
+        &:focus-visible {
+            outline: 2px solid $color-accent;
+            outline-offset: 1px;
+            border-color: $color-primary;
+        }
+
+        &--select {
+            padding-right: 34px;
+            background-image: $calc-select-arrow;
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            text-overflow: ellipsis;
+        }
+    }
+
+    &__result {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgba($color-bg-secondary, 0.35);
+        color: $color-dark;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    &__hint {
+        margin: 0;
+        color: rgba($color-dark, 0.75);
+        text-align: center;
+    }
+
+    &__title-line {
+        margin: 0 0 8px;
+        color: $color-primary;
+        font-weight: $font-weight-semibold;
+    }
+
+    &__line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 4px;
+
+        b {
+            flex: 0 0 auto;
+            font-weight: $font-weight-semibold;
+        }
+    }
+
+    &__total {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 10px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid rgba($color-primary, 0.2);
+        color: $color-primary;
+        font-weight: $font-weight-bold;
+
+        b {
+            font-size: 1.5rem;
+            line-height: 1.1;
+        }
+    }
+
+    &__note {
+        margin: 8px 0 0;
+        color: rgba($color-dark, 0.75);
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+
+    &__warn {
+        margin: 0;
+        color: $color-primary;
+        font-weight: $font-weight-semibold;
+        text-align: center;
+    }
+}

@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=100" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=100"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=101" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=101"></noscript>
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
@@ -63,7 +63,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/js/consent.js?v=3"></script>
     <script defer src="/js/pixel.js?v=4"></script>
-    <script defer src="/js/yoga.js?v=30"></script>
+    <script defer src="/js/yoga.js?v=31"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22"></script>
 
     <!-- Structured Data: LodgingBusiness -->
@@ -478,6 +478,43 @@
                     </ul>
                 </article>
             </div>
+        </div>
+    </section>
+
+    <!-- 07a-0. Калькулятор стоимости проживания. Тарифы и правила — в initPriceCalculator (js/yoga.js),
+         цены из прайса SatvaSamui_рус_2026.pdf. Кнопка открывает форму заявки с подставленными датами и расчётом. -->
+    <section id="yogaCalc" class="yoga-rooms-veg yoga-calc" aria-labelledby="yogaCalcTitle">
+        <div class="yoga-rooms-veg__container">
+            <h2 id="yogaCalcTitle" class="yoga-rooms-veg__title yoga-fade-in">Рассчитайте стоимость</h2>
+            <form class="yoga-calc__form yoga-fade-in" id="yogaCalcForm" novalidate>
+                <div class="yoga-calc__row">
+                    <label class="yoga-calc__field" for="yogaCalcArrival">
+                        <span class="yoga-calc__label">Заезд</span>
+                        <input class="yoga-calc__input" type="date" id="yogaCalcArrival" autocomplete="off">
+                    </label>
+                    <label class="yoga-calc__field" for="yogaCalcDeparture">
+                        <span class="yoga-calc__label">Выезд</span>
+                        <input class="yoga-calc__input" type="date" id="yogaCalcDeparture" autocomplete="off">
+                    </label>
+                </div>
+                <div class="yoga-calc__row yoga-calc__row--guests">
+                    <label class="yoga-calc__field" for="yogaCalcGuests">
+                        <span class="yoga-calc__label">Гостей</span>
+                        <select class="yoga-calc__input yoga-calc__input--select" id="yogaCalcGuests">
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </label>
+                    <label class="yoga-calc__field" for="yogaCalcRoom">
+                        <span class="yoga-calc__label">Номер</span>
+                        <select class="yoga-calc__input yoga-calc__input--select" id="yogaCalcRoom"></select>
+                    </label>
+                </div>
+                <div class="yoga-calc__result" id="yogaCalcResult" aria-live="polite"></div>
+                <button type="button" class="btn-yoga-primary btn-yoga-primary--block" id="yogaCalcCta" data-open-modal="modal-lead">Оставить заявку</button>
+            </form>
         </div>
     </section>
 

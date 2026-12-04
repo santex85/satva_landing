@@ -5144,6 +5144,120 @@ html.satva-consent-modal-open {
   margin-bottom: 0;
 }
 
+.yoga-calc__form {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 76, 92, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 6px 24px rgba(15, 76, 92, 0.12);
+  box-sizing: border-box;
+}
+.yoga-calc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.yoga-calc__row--guests {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.yoga-calc__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.yoga-calc__label {
+  color: #0f4c5c;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.yoga-calc__input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(15, 76, 92, 0.28);
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #2d3436;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.yoga-calc__input:focus-visible {
+  outline: 2px solid #ff8e72;
+  outline-offset: 1px;
+  border-color: #0f4c5c;
+}
+.yoga-calc__input--select {
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%230f4c5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  text-overflow: ellipsis;
+}
+.yoga-calc__result {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(190, 227, 219, 0.35);
+  color: #2d3436;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.yoga-calc__hint {
+  margin: 0;
+  color: rgba(45, 52, 54, 0.75);
+  text-align: center;
+}
+.yoga-calc__title-line {
+  margin: 0 0 8px;
+  color: #0f4c5c;
+  font-weight: 600;
+}
+.yoga-calc__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 4px;
+}
+.yoga-calc__line b {
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+.yoga-calc__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 76, 92, 0.2);
+  color: #0f4c5c;
+  font-weight: 700;
+}
+.yoga-calc__total b {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.yoga-calc__note {
+  margin: 8px 0 0;
+  color: rgba(45, 52, 54, 0.75);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.yoga-calc__warn {
+  margin: 0;
+  color: #0f4c5c;
+  font-weight: 600;
+  text-align: center;
+}
+
 @media (max-width: 768px) {
   html.veg-page {
     --veg-text: 16px;
@@ -5843,6 +5957,19 @@ html.satva-consent-modal-open {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .veg-page #yogaCalc {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - 96px);
+    min-height: calc(100lvh - 96px);
+    justify-content: flex-start;
+    padding: 24px 24px;
+    box-sizing: border-box;
+  }
+  .veg-page #yogaCalc .yoga-rooms-veg__title {
+    margin: 0 0 20px;
   }
   .veg-page .yoga-activities__photo.yoga-activities__photo--carousel {
     min-height: 120px;

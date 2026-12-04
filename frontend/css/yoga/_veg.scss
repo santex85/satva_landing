@@ -638,6 +638,18 @@ $veg-photo-min: 120px;
 
         .yoga-activities__photo { @include veg-fill-photo; }
 
+        // Калькулятор: один экран — заголовок и карточка с полями и расчётом, прижаты к верху
+        #yogaCalc {
+            @include veg-screen;
+            justify-content: flex-start;
+            padding: 24px $space-h;
+            box-sizing: border-box;
+        }
+
+        #yogaCalc .yoga-rooms-veg__title {
+            margin: 0 0 20px;
+        }
+
         // «Про экскурсии»: вертикальное видео — фото-колонка выше квадрата (до 4:5), список под текстом
         .yoga-activities__photo.yoga-activities__photo--carousel {
             min-height: $veg-photo-min;
