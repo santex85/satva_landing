@@ -187,14 +187,19 @@ body:not(.veg-v2) {
             }
         }
 
-        // Кнопка и сноска прямо на фото, без бордовой панели
+        // Полоса внизу фото во всю ширину, цвет как у шапки: закрывает стулья и ноги, на ней кнопка и сноска
+        // (возвращена 04.12.2026; с 19.11 была без панели, кнопка лежала прямо на фото)
         .yoga-hero__dock {
-            background: none;
+            left: 0;
+            transform: none;
+            width: 100%;
+            min-height: 0;
+            padding: 15px 16px max(15px, env(safe-area-inset-bottom, 0px));
+            gap: 6px;
+            background: $veg2-header;
             border: 0;
-            box-shadow: none;
             border-radius: 0;
-            gap: 8px;
-            width: min(400px, calc(100% - 32px));
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
         }
 
         .yoga-hero__dock .btn-yoga-primary {
@@ -202,8 +207,20 @@ body:not(.veg-v2) {
             align-items: center;
             justify-content: center;
             gap: 14px;
-            width: 100%;
-            box-shadow: 0 10px 28px rgba(60, 20, 20, 0.35);
+            width: min(400px, 100%);
+            min-height: 0;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+
+            // 320px: надпись с стрелкой не влезала в одну строку и кнопка раздувалась
+            @media (max-width: 360px) {
+                gap: 8px;
+                padding: 12px 14px;
+                font-size: 0.82rem;
+                letter-spacing: 0.02em;
+            }
         }
 
         .yoga-hero__btn-arrow {
@@ -213,9 +230,8 @@ body:not(.veg-v2) {
         }
 
         .yoga-hero__dock .yoga-hero__footnote {
-            // Низ фото тёмный (столик, стулья) — сноска светлая на мягкой тени
+            // Сноска светлая на бордовой полосе
             color: rgba($color-white, 0.88);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 10px rgba(0, 0, 0, 0.5);
         }
     }
 }
