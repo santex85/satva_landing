@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=97" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=97"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=100" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=100"></noscript>
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
@@ -63,7 +63,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/js/consent.js?v=3"></script>
     <script defer src="/js/pixel.js?v=4"></script>
-    <script defer src="/js/yoga.js?v=24"></script>
+    <script defer src="/js/yoga.js?v=30"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22"></script>
 
     <!-- Structured Data: LodgingBusiness -->
@@ -379,11 +379,33 @@
             <div class="yoga-room-types__list">
                 <article class="yoga-room-type yoga-fade-in">
                     <h3 class="yoga-room-type__name">Вилла</h3>
-                    <figure class="yoga-room-type__photo">
-                        <picture>
-                            <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_04.webp">
-                            <img src="/img/yoga_tour/rooms_veg_04.jpg" alt="Вилла: спальня с большой кроватью под пологом и тёплыми напольными светильниками" loading="lazy" width="1280" height="854" decoding="async">
-                        </picture>
+                    <figure class="yoga-room-type__photo" data-room-carousel>
+                        <div class="yoga-room-type__track">
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_04.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_04.jpg" alt="Вилла: спальня с большой кроватью под пологом и тёплыми напольными светильниками" loading="lazy" width="1280" height="854" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_villa_02.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_villa_02.jpg" alt="Вилла: две раздельные кровати с белым бельём и окнами в сад" loading="lazy" width="1280" height="854" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_villa_03.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_villa_03.jpg" alt="Вилла: гостиная с диваном, журнальным столиком и чайным уголком" loading="lazy" width="1280" height="854" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_villa_04.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_villa_04.jpg" alt="Бассейн отеля с кокосом и соком на бортике, на фоне бунгало и пальм" loading="lazy" width="1280" height="854" decoding="async">
+                                </picture>
+                            </div>
+                        </div>
                     </figure>
                     <ul class="yoga-room-type__list yoga-program__list">
                         <li>Просторная спальня с&nbsp;большой кроватью</li>
@@ -393,27 +415,60 @@
                     </ul>
                 </article>
                 <article class="yoga-room-type yoga-fade-in">
-                    <h3 class="yoga-room-type__name">Бунгало одноместное</h3>
-                    <figure class="yoga-room-type__photo">
-                        <picture>
-                            <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_net.webp">
-                            <img src="/img/yoga_tour/rooms_veg_net.jpg" alt="Одноместное бунгало: большая кровать под москитной сеткой и окна в сад" loading="lazy" width="1280" height="854" decoding="async">
-                        </picture>
+                    <h3 class="yoga-room-type__name">Стандарт</h3>
+                    <figure class="yoga-room-type__photo" data-room-carousel>
+                        <div class="yoga-room-type__track">
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_net.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_net.jpg" alt="Стандарт: большая кровать под москитной сеткой и окна в сад" loading="lazy" width="1280" height="854" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_standard_02.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_standard_02.jpg" alt="Стандарт: общая веранда с деревянными стульями и окнами номеров" loading="lazy" width="1024" height="683" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_standard_03.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_standard_03.jpg" alt="Стандарт: домик с верандой в тропическом саду" loading="lazy" width="1024" height="683" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 4</span></div>
+                        </div>
                     </figure>
                     <ul class="yoga-room-type__list yoga-program__list">
-                        <li>Для одного гостя, большая кровать</li>
-                        <li>Москитная сетка над кроватью</li>
+                        <li>Большая кровать под москитной сеткой</li>
                         <li>Окна в&nbsp;тропический сад</li>
                         <li>Кондиционер, Wi-Fi, душ, фен</li>
                     </ul>
                 </article>
                 <article class="yoga-room-type yoga-fade-in">
-                    <h3 class="yoga-room-type__name">Бунгало двуместное</h3>
-                    <figure class="yoga-room-type__photo">
-                        <picture>
-                            <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_03.webp">
-                            <img src="/img/yoga_tour/rooms_veg_03.jpg" alt="Двуместное бунгало: две раздельные кровати и окна в сад" loading="lazy" width="1280" height="854" decoding="async">
-                        </picture>
+                    <h3 class="yoga-room-type__name">Бунгало</h3>
+                    <figure class="yoga-room-type__photo" data-room-carousel>
+                        <div class="yoga-room-type__track">
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_03.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_03.jpg" alt="Бунгало: две раздельные кровати и окна в сад" loading="lazy" width="1280" height="854" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_bungalow2_02.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_bungalow2_02.jpg" alt="Бунгало: большая кровать под москитной сеткой, синие шторы и окно в сад" loading="lazy" width="1280" height="960" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_bungalow2_03.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_bungalow2_03.jpg" alt="Бунгало: рабочий стол, кондиционер, шкаф с мини-холодильником и чайным уголком" loading="lazy" width="1280" height="960" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 4</span></div>
+                        </div>
                     </figure>
                     <ul class="yoga-room-type__list yoga-program__list">
                         <li>Две раздельные кровати</li>
@@ -573,7 +628,47 @@
                     <p class="yoga-activities__optional-note"><span class="yoga-includes__optional">*</span> Индивидуальные экскурсии оплачиваются отдельно.</p>
                 </div>
             </div>
-            <div class="yoga-activities__block yoga-activities__block--mint yoga-activities__block--reverse">
+            <!-- Про экскурсии: карусель из видео (водопады, звук включается кнопкой) и фото (Большой Будда).
+                 Видео играет без звука по кругу, только пока на экране (initAmbientVideos в yoga.js);
+                 свайп, счётчик «1 / 2» и подсказка-«подмиг» — общий код каруселей (initRoomTypeCarousels). -->
+            <div class="yoga-activities__block yoga-activities__block--reverse yoga-activities__block--excursions" id="hotelExcursions">
+                <div class="yoga-activities__photo yoga-activities__photo--carousel" data-room-carousel>
+                    <div class="yoga-room-type__track">
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <video class="yoga-exc__video" data-ambient-video
+                                   src="/video/excursions_waterfalls_9x16.mp4"
+                                   poster="/img/yoga_tour/excursions_waterfalls_poster.jpg"
+                                   muted loop playsinline preload="none" disablepictureinpicture
+                                   width="720" height="1280"
+                                   aria-label="Водопады среди тропических джунглей Самуи"></video>
+                            <span class="yoga-exc__caption">Водопады среди джунглей</span>
+                            <button type="button" class="yoga-exc__sound" data-video-sound aria-pressed="false" aria-label="Включить звук">
+                                <svg class="yoga-exc__sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+                                <svg class="yoga-exc__sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                            </button>
+                        </div>
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/excursions_big_buddha.webp">
+                                <img src="/img/yoga_tour/excursions_big_buddha.jpg" alt="Гости отеля сидят на ступенях у золотой статуи Большого Будды на закате" loading="lazy" width="959" height="1280" decoding="async">
+                            </picture>
+                            <span class="yoga-exc__caption">Большой Будда на закате</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="yoga-activities__text">
+                    <h2>Про экскурсии</h2>
+                    <p>
+                        Прохладные водопады в&nbsp;джунглях, золотые храмы и&nbsp;виды, ради которых стоит выбраться за&nbsp;пределы пляжа.
+                    </p>
+                    <ul class="yoga-exc__list yoga-program__list">
+                        <li>Более 10&nbsp;экскурсий на&nbsp;выбор</li>
+                        <li>Группой или индивидуально</li>
+                        <li>Заказать можно прямо в&nbsp;отеле</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="yoga-activities__block yoga-activities__block--mint">
                 <div class="yoga-activities__photo">
                     <picture>
                         <source type="image/webp" srcset="/img/yoga_tour/evening.webp">

@@ -211,6 +211,113 @@
         }
     }
 
+    /** Карусели фото в «Типах размещения»: счётчик «1 / N» и подсказка-«подмигивание», пока человек ни разу не свайпнул (сам свайп — CSS scroll-snap). */
+    function initRoomTypeCarousels() {
+        var userSwiped = false;
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var NUDGE_PAUSE_MS = 3500;
+        var stoppers = [];
+
+        function markSwiped() {
+            if (userSwiped) return;
+            userSwiped = true;
+            stoppers.forEach(function (stop) { stop(); });
+        }
+
+        // Один «подмиг»: 0 → dist → 0 плавной волной. Возвращает функцию отмены.
+        function nudge(track, onDone) {
+            var dist = Math.min(56, track.clientWidth * 0.15);
+            var dur = 1000;
+            var start = null;
+            var cancelled = false;
+            track.style.scrollSnapType = 'none';
+            function finish() {
+                track.style.scrollSnapType = '';
+            }
+            function step(ts) {
+                if (cancelled) return;
+                if (start === null) start = ts;
+                var t = Math.min((ts - start) / dur, 1);
+                track.scrollLeft = dist * Math.sin(Math.PI * t);
+                if (t < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    track.scrollLeft = 0;
+                    finish();
+                    if (onDone) onDone();
+                }
+            }
+            requestAnimationFrame(step);
+            return function cancel() {
+                if (cancelled) return;
+                cancelled = true;
+                finish();
+            };
+        }
+
+        document.querySelectorAll('[data-room-carousel]').forEach(function (fig) {
+            var track = fig.querySelector('.yoga-room-type__track');
+            var slides = track ? track.children : [];
+            var total = slides.length;
+            if (!track || total < 2) return;
+            var counter = document.createElement('div');
+            counter.className = 'yoga-room-type__counter';
+            counter.setAttribute('aria-hidden', 'true');
+            counter.textContent = '1 / ' + total;
+            fig.appendChild(counter);
+            var raf = 0;
+            track.addEventListener('scroll', function () {
+                if (raf) return;
+                raf = requestAnimationFrame(function () {
+                    raf = 0;
+                    var idx = Math.round(track.scrollLeft / (track.clientWidth || 1));
+                    counter.textContent = (Math.min(idx, total - 1) + 1) + ' / ' + total;
+                });
+            }, { passive: true });
+
+            ['touchstart', 'pointerdown', 'wheel'].forEach(function (evt) {
+                track.addEventListener(evt, markSwiped, { passive: true });
+            });
+
+            if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+            // Пока карусель на экране и свайпа ещё не было — «подмигиваем» с паузой
+            var visible = false;
+            var timer = 0;
+            var cancelNudge = null;
+
+            function stopLoop() {
+                clearTimeout(timer);
+                timer = 0;
+                if (cancelNudge) { cancelNudge(); cancelNudge = null; }
+            }
+            function schedule(delay) {
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                    if (userSwiped || !visible) return;
+                    if (track.scrollLeft > 0) { schedule(NUDGE_PAUSE_MS); return; }
+                    cancelNudge = nudge(track, function () {
+                        cancelNudge = null;
+                        schedule(NUDGE_PAUSE_MS);
+                    });
+                }, delay);
+            }
+            stoppers.push(stopLoop);
+
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    visible = entry.isIntersecting;
+                    if (userSwiped) return;
+                    if (visible) {
+                        schedule(600);
+                    } else {
+                        stopLoop();
+                    }
+                });
+            }, { threshold: 0.7 }).observe(fig);
+        });
+    }
+
     /** Синхронизирует контакт Tawk (login по email + event). Без email — только addEvent. */
     function setTawkVisitor(lead, tawkLogin) {
         if (!lead || typeof lead !== 'object') return;
@@ -617,6 +724,35 @@
         }, { rootMargin: '200px 0px', threshold: 0.01 });
 
         Array.prototype.forEach.call(videos, function (v) { io.observe(v); });
+    }
+
+    // --- 09c. Кнопка звука у видео-«гифки» (блок «Про экскурсии» на /veg/) --------
+    // Видео стартует без звука (так разрешён автозапуск); по нажатию звук включается.
+    // Состояние кнопки следует за событием volumechange: когда видео снова запускается
+    // и ambient-код возвращает muted, кнопка сама возвращается в «звук выключен».
+    function initVideoSoundToggles() {
+        var buttons = document.querySelectorAll('[data-video-sound]');
+        Array.prototype.forEach.call(buttons, function (btn) {
+            var video = btn.parentNode && btn.parentNode.querySelector('video');
+            if (!video) return;
+
+            function sync() {
+                var on = !video.muted;
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.setAttribute('aria-label', on ? 'Выключить звук' : 'Включить звук');
+            }
+
+            btn.addEventListener('click', function () {
+                video.muted = !video.muted;
+                if (!video.muted && video.paused) {
+                    var p = video.play();
+                    if (p && typeof p.catch === 'function') p.catch(function () { /* оставляем как есть */ });
+                }
+                sync();
+            });
+            video.addEventListener('volumechange', sync);
+            sync();
+        });
     }
 
     // --- 09a. Просмотр фото питания -------------------------------------------
@@ -2194,6 +2330,7 @@
         initFadeIn();
         initVideoThumbnails();
         initAmbientVideos();
+        initVideoSoundToggles();
         initFoodLightbox();
         initVideoModal();
         initTextReviewsShuffle();
@@ -2204,6 +2341,7 @@
         initPrivacyModal();
         initYogaOfferCancellationModals();
         initYogaLeadModal();
+        initRoomTypeCarousels();
         initYogaPanchaInfoModal();
         initForm();
         initYogaLeadForm();

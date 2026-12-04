@@ -637,6 +637,23 @@ $veg-photo-min: 120px;
         }
 
         .yoga-activities__photo { @include veg-fill-photo; }
+
+        // «Про экскурсии»: вертикальное видео — фото-колонка выше квадрата (до 4:5), список под текстом
+        .yoga-activities__photo.yoga-activities__photo--carousel {
+            min-height: $veg-photo-min;
+            max-height: 130vw;
+        }
+
+        .yoga-exc__list {
+            margin: 12px $space-h 0;
+            padding-bottom: 28px;
+        }
+
+        .yoga-exc__list li {
+            font-size: var(--veg-text);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
     }
 }
 
