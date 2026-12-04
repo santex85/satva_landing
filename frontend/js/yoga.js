@@ -767,7 +767,7 @@
             minNights: 3,
             // Новогодний период: ночи с 25 декабря по 15 января включительно (любой год)
             newYear: { from: [12, 25], to: [1, 15] },
-            // Надбавка за ночь: одноместное размещение +15 $, двое в номере +20 $ (за обоих)
+            // Надбавка за ночь (за номер): один гость +15 $, двое в номере +10 $ с человека (= +20 $); вилла — +20 $ при любом числе гостей
             newYearSurcharge: { 1: 15, 2: 20 },
             // Скидки и акции бывают с мая по ноябрь — в расчёт не входят, только подсказка
             discountMonths: [5, 11],
@@ -776,7 +776,7 @@
                 { id: 'standard', name: 'Стандарт', full: 'Номер Стандарт', prices: { 1: 95, 2: 140 } },
                 { id: 'standard-sea', name: 'Стандарт у моря', full: 'Номер Стандарт у моря', prices: { 1: 105, 2: 160 } },
                 { id: 'house', name: 'Домик Стандарт', full: 'Домик Стандарт', prices: { 1: 105, 2: 160 } },
-                { id: 'villa', name: 'Вилла', full: 'Вилла 2-комнатная', prices: { 2: 195, 3: 240, 4: 280 } },
+                { id: 'villa', name: 'Вилла', full: 'Вилла 2-комнатная', prices: { 2: 195, 3: 240, 4: 280 }, newYearSurcharge: { 2: 20, 3: 20, 4: 20 } },
                 { id: 'bungalow-garden', name: 'Бунгало, сад', full: 'Бунгало с видом в сад', prices: { 1: 115, 2: 170 }, bungalow: true },
                 { id: 'bungalow-sea', name: 'Бунгало, море', full: 'Бунгало с видом на море', prices: { 1: 125, 2: 180 }, bungalow: true }
             ]
@@ -890,24 +890,15 @@
             var html = '<p class="yoga-calc__title-line">' + room.full + ' · ' + guestsWord + '</p>' +
                 '<p class="yoga-calc__line"><span>' + nightsWord + ' × ' + money(rate) + '</span><b>' + money(base) + '</b></p>';
             var total = base;
-            var unknownNy = false;
-
             if (nyNights) {
-                var sur = PRICING.newYearSurcharge[guests];
-                if (sur != null) {
-                    var surTotal = nyNights * sur;
-                    total += surTotal;
-                    html += '<p class="yoga-calc__line"><span>Новогодний период: ' + nyNights + ' ' +
-                        plural(nyNights, 'ночь', 'ночи', 'ночей') + ' × ' + money(sur) + '</span><b>' + money(surTotal) + '</b></p>';
-                } else {
-                    unknownNy = true;
-                }
+                var sur = (room.newYearSurcharge || PRICING.newYearSurcharge)[guests] || 0;
+                var surTotal = nyNights * sur;
+                total += surTotal;
+                html += '<p class="yoga-calc__line"><span>Новогодний период: ' + nyNights + ' ' +
+                    plural(nyNights, 'ночь', 'ночи', 'ночей') + ' × ' + money(sur) + '</span><b>' + money(surTotal) + '</b></p>';
             }
 
-            html += '<p class="yoga-calc__total"><span>' + (unknownNy ? 'От' : 'Итого') + '</span><b>' + money(total) + '</b></p>';
-            if (unknownNy) {
-                html += '<p class="yoga-calc__note">На новогодние даты (с 25 декабря по 15 января) для этого размещения надбавку уточнит менеджер.</p>';
-            }
+            html += '<p class="yoga-calc__total"><span>Итого</span><b>' + money(total) + '</b></p>';
             if (discountPossible) {
                 html += '<p class="yoga-calc__note">На эти даты возможны скидки и акции — уточните у менеджера.</p>';
             }
@@ -921,7 +912,7 @@
                 arrival: arrival.value,
                 departure: departure.value,
                 comment: 'Расчёт с сайта: ' + room.full + ', ' + guestsWord + ', ' + nightsWord + ', ' +
-                    (unknownNy ? 'от ' : '') + money(total) + ' (предварительно)'
+                    money(total) + ' (предварительно)'
             };
         }
 
