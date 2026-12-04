@@ -715,13 +715,16 @@
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 var v = entry.target;
-                if (entry.isIntersecting) {
+                // data-ambient-min: какая доля видео должна быть видна, чтобы оно играло
+                // (видео во втором слайде карусели не должно стартовать от «подмига» в 56px)
+                var min = parseFloat(v.getAttribute('data-ambient-min')) || 0.01;
+                if (entry.isIntersecting && entry.intersectionRatio >= min) {
                     play(v);
                 } else if (!v.paused) {
                     v.pause();
                 }
             });
-        }, { rootMargin: '200px 0px', threshold: 0.01 });
+        }, { rootMargin: '200px 0px', threshold: [0.01, 0.25, 0.5, 0.75] });
 
         Array.prototype.forEach.call(videos, function (v) { io.observe(v); });
     }

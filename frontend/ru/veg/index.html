@@ -63,7 +63,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/js/consent.js?v=3"></script>
     <script defer src="/js/pixel.js?v=4"></script>
-    <script defer src="/js/yoga.js?v=32"></script>
+    <script defer src="/js/yoga.js?v=33"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22"></script>
 
     <!-- Structured Data: LodgingBusiness -->
@@ -672,7 +672,14 @@
                 <div class="yoga-activities__photo yoga-activities__photo--carousel" data-room-carousel>
                     <div class="yoga-room-type__track">
                         <div class="yoga-room-type__slide yoga-exc__slide">
-                            <video class="yoga-exc__video" data-ambient-video
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/excursions_big_buddha.webp">
+                                <img src="/img/yoga_tour/excursions_big_buddha.jpg" alt="Гости отеля сидят на ступенях у золотой статуи Большого Будды на закате" loading="lazy" width="959" height="1280" decoding="async">
+                            </picture>
+                            <span class="yoga-exc__caption">Большой Будда на закате</span>
+                        </div>
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <video class="yoga-exc__video" data-ambient-video data-ambient-min="0.5"
                                    src="/video/excursions_waterfalls_9x16.mp4"
                                    poster="/img/yoga_tour/excursions_waterfalls_poster.jpg"
                                    muted loop playsinline preload="none" disablepictureinpicture
@@ -683,13 +690,6 @@
                                 <svg class="yoga-exc__sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
                                 <svg class="yoga-exc__sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
                             </button>
-                        </div>
-                        <div class="yoga-room-type__slide yoga-exc__slide">
-                            <picture>
-                                <source type="image/webp" srcset="/img/yoga_tour/excursions_big_buddha.webp">
-                                <img src="/img/yoga_tour/excursions_big_buddha.jpg" alt="Гости отеля сидят на ступенях у золотой статуи Большого Будды на закате" loading="lazy" width="959" height="1280" decoding="async">
-                            </picture>
-                            <span class="yoga-exc__caption">Большой Будда на закате</span>
                         </div>
                     </div>
                 </div>
