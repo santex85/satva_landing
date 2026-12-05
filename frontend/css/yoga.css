@@ -5262,28 +5262,31 @@ html.satva-consent-modal-open {
   text-align: center;
 }
 
-.yoga-health .yoga-room-types__list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 24px;
+.yoga-health__photo {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  max-width: 840px;
+  margin-inline: auto;
 }
-@media (max-width: 960px) {
-  .yoga-health .yoga-room-types__list {
-    grid-template-columns: 1fr;
-  }
+.yoga-health__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e9e3dd 0%, #d8d0c8 100%);
+  color: rgba(26, 29, 30, 0.45);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  user-select: none;
 }
-.yoga-health__text {
-  margin: 16px 0 0;
-  color: #2d3436;
-  line-height: 1.5;
-}
-@media (min-width: 769px) {
-  .yoga-health__text {
-    flex: 1 1 auto;
-  }
-}
-.yoga-health__more {
-  align-self: center;
-  margin-top: 16px;
+.yoga-health__action {
+  margin-top: 24px;
+  text-align: center;
 }
 
 @media (max-width: 768px) {
@@ -5500,13 +5503,11 @@ html.satva-consent-modal-open {
 @media (max-width: 768px) {
   .veg-page #yogaFood,
   .veg-page #yogaRoomTypes,
-  .veg-page #yogaHealth,
   .veg-page #hotelActivities {
     scroll-snap-align: none;
   }
   .veg-page #yogaFood .yoga-food__intro,
   .veg-page #yogaRoomTypes .yoga-rooms-veg__title,
-  .veg-page #yogaHealth .yoga-rooms-veg__title,
   .veg-page .yoga-activities__block {
     scroll-snap-align: start;
   }
@@ -5516,7 +5517,6 @@ html.satva-consent-modal-open {
   .veg-page #yogaFood .yoga-food__intro,
   .veg-page #yogaFood .yoga-food__plates,
   .veg-page #yogaRoomTypes .yoga-rooms-veg__title,
-  .veg-page #yogaHealth .yoga-rooms-veg__title,
   .veg-page .yoga-room-type,
   .veg-page #yogaIncludes .yoga-includes__step,
   .veg-page .yoga-activities__block,
@@ -5670,8 +5670,7 @@ html.satva-consent-modal-open {
     width: 100%;
     height: 100%;
   }
-  .veg-page #yogaRoomTypes,
-  .veg-page #yogaHealth {
+  .veg-page #yogaRoomTypes {
     padding-top: 0;
     padding-bottom: 0;
   }
@@ -5681,27 +5680,58 @@ html.satva-consent-modal-open {
     line-height: 29px;
     white-space: nowrap;
   }
-  .veg-page #yogaHealth .yoga-rooms-veg__title {
+  .veg-page #yogaHealth {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
+    min-height: calc(100vh - 96px);
+    min-height: calc(100lvh - 96px);
+    justify-content: flex-start;
+    padding-top: 0;
+    padding-bottom: 0;
+    box-sizing: border-box;
+  }
+  .veg-page #yogaHealth .yoga-rooms-veg__container {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  .veg-page #yogaHealth .yoga-rooms-veg__title {
     margin: 0;
     padding: 24px 0 20px;
-    min-height: 58px;
-    line-height: 29px;
+    line-height: 1.2;
     text-wrap: balance;
   }
-  .veg-page #yogaHealth .yoga-room-type:first-child {
-    min-height: calc(100vh - 96px - 102px);
-    min-height: calc(100lvh - 96px - 102px);
+  .veg-page #yogaHealth .yoga-health__photo {
+    flex: 1 1 0;
+    align-self: stretch;
+    min-height: 120px;
+    max-height: 100vw;
+    aspect-ratio: auto;
   }
-  .veg-page .yoga-health__text {
-    margin: 20px 0 0;
-    font-size: var(--veg-text);
-    line-height: 1.4;
+  .veg-page #yogaHealth .yoga-health__photo picture,
+  .veg-page #yogaHealth .yoga-health__photo img,
+  .veg-page #yogaHealth .yoga-health__photo video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .veg-page .yoga-health__more {
-    margin-top: 16px;
+  .veg-page #yogaHealth .yoga-health__photo {
+    max-height: none;
+    margin-left: -24px;
+    margin-right: -24px;
+    max-width: none;
+    border-radius: 0;
+  }
+  .veg-page #yogaHealth .yoga-health__action {
+    margin: 0;
+    padding: 20px 0 24px;
   }
   .veg-page .yoga-room-type {
     display: flex;

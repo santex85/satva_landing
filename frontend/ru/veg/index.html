@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=108" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=108"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=110" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=110"></noscript>
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
@@ -641,44 +641,15 @@
         </div>
     </section>
 
-    <!-- 06a. Как я буду оздоравливаться?: четыре шага (карточки как в «Типах размещения»), пока с заглушками фото.
-         Кнопки «Узнать подробнее» — заглушки (data-health-more), обработчика пока нет. -->
-    <section id="yogaHealth" class="yoga-rooms-veg yoga-room-types yoga-health" aria-labelledby="yogaHealthTitle">
+    <!-- 06a. Как я буду оздоравливаться?: один экран — заголовок, фото (пока заглушка), кнопка «Узнать подробнее» (пока заглушка, обработчика нет) -->
+    <section id="yogaHealth" class="yoga-rooms-veg yoga-health" aria-labelledby="yogaHealthTitle">
         <div class="yoga-rooms-veg__container">
             <h2 id="yogaHealthTitle" class="yoga-rooms-veg__title yoga-fade-in">Как я буду оздоравливаться?</h2>
-            <div class="yoga-room-types__list">
-                <article class="yoga-room-type yoga-fade-in">
-                    <h3 class="yoga-room-type__name">Диагностика «Веда Пульс»</h3>
-                    <figure class="yoga-room-type__photo">
-                        <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото</span></div>
-                    </figure>
-                    <p class="yoga-health__text">Диагностика по пульсу определяет вашу конституцию (вата, питта, капха) и состояние систем организма. По результатам составляется индивидуальная программа.</p>
-                    <button type="button" class="btn-yoga-primary yoga-health__more" data-health-more="veda-pulse">Узнать подробнее</button>
-                </article>
-                <article class="yoga-room-type yoga-fade-in">
-                    <h3 class="yoga-room-type__name">Панчакарма</h3>
-                    <figure class="yoga-room-type__photo">
-                        <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото</span></div>
-                    </figure>
-                    <p class="yoga-health__text">Аюрведический детокс: один из древнейших способов мягко очистить организм от токсинов.</p>
-                    <button type="button" class="btn-yoga-primary yoga-health__more" data-health-more="panchakarma">Узнать подробнее</button>
-                </article>
-                <article class="yoga-room-type yoga-fade-in">
-                    <h3 class="yoga-room-type__name">Аюрведические процедуры</h3>
-                    <figure class="yoga-room-type__photo">
-                        <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото</span></div>
-                    </figure>
-                    <p class="yoga-health__text">Абхьянга, широдхара, удвартана и другие процедуры для расслабления и восстановления.</p>
-                    <button type="button" class="btn-yoga-primary yoga-health__more" data-health-more="ayurveda-care">Узнать подробнее</button>
-                </article>
-                <article class="yoga-room-type yoga-fade-in">
-                    <h3 class="yoga-room-type__name">Питание по конституции</h3>
-                    <figure class="yoga-room-type__photo">
-                        <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото</span></div>
-                    </figure>
-                    <p class="yoga-health__text">Индивидуальная диета подбирается по результатам диагностики и вашей конституции.</p>
-                    <button type="button" class="btn-yoga-primary yoga-health__more" data-health-more="nutrition">Узнать подробнее</button>
-                </article>
+            <figure class="yoga-health__photo yoga-fade-in">
+                <div class="yoga-health__placeholder" aria-hidden="true"><span>Фото</span></div>
+            </figure>
+            <div class="yoga-health__action yoga-fade-in">
+                <button type="button" class="btn-yoga-primary" data-health-more>Узнать подробнее</button>
             </div>
         </div>
     </section>

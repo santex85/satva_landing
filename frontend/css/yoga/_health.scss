@@ -1,30 +1,34 @@
 @use '../core' as *;
 
-// «Как я буду оздоравливаться?» (/veg/): карточки как в «Типах размещения» (yoga-room-type__*, см. _rooms-veg.scss),
-// но на десктопе по две в ряд; под фото — текст и кнопка «Узнать подробнее» (пока заглушка).
+// «Как я буду оздоравливаться?» (/veg/): заголовок, одно фото (пока заглушка) и кнопка «Узнать подробнее» (пока заглушка).
+// Заглушка выглядит как заглушки в каруселях номеров (_rooms-veg.scss).
 .yoga-health {
-    .yoga-room-types__list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 40px 24px;
-
-        @media (max-width: 960px) {
-            grid-template-columns: 1fr;
-        }
+    &__photo {
+        margin: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 3 / 2;
+        max-width: 840px;
+        margin-inline: auto;
     }
 
-    &__text {
-        margin: 16px 0 0;
-        color: $color-dark;
-        line-height: 1.5;
-
-        // Десктоп: тексты разной длины, кнопки в ряду выровнены по низу карточки
-        @media (min-width: 769px) {
-            flex: 1 1 auto;
-        }
+    &__placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #e9e3dd 0%, #d8d0c8 100%);
+        color: rgba(26, 29, 30, 0.45);
+        font-size: 1.1rem;
+        font-weight: $font-weight-semibold;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        user-select: none;
     }
 
-    &__more {
-        align-self: center;
-        margin-top: 16px;
+    &__action {
+        margin-top: 24px;
+        text-align: center;
     }
 }
