@@ -729,35 +729,6 @@
         Array.prototype.forEach.call(videos, function (v) { io.observe(v); });
     }
 
-    // --- 09c. Кнопка звука у видео-«гифки» (блок «Про экскурсии» на /veg/) --------
-    // Видео стартует без звука (так разрешён автозапуск); по нажатию звук включается.
-    // Состояние кнопки следует за событием volumechange: когда видео снова запускается
-    // и ambient-код возвращает muted, кнопка сама возвращается в «звук выключен».
-    function initVideoSoundToggles() {
-        var buttons = document.querySelectorAll('[data-video-sound]');
-        Array.prototype.forEach.call(buttons, function (btn) {
-            var video = btn.parentNode && btn.parentNode.querySelector('video');
-            if (!video) return;
-
-            function sync() {
-                var on = !video.muted;
-                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-                btn.setAttribute('aria-label', on ? 'Выключить звук' : 'Включить звук');
-            }
-
-            btn.addEventListener('click', function () {
-                video.muted = !video.muted;
-                if (!video.muted && video.paused) {
-                    var p = video.play();
-                    if (p && typeof p.catch === 'function') p.catch(function () { /* оставляем как есть */ });
-                }
-                sync();
-            });
-            video.addEventListener('volumechange', sync);
-            sync();
-        });
-    }
-
     // --- 09d. Калькулятор стоимости проживания (/veg/, блок #yogaCalc) -------------
     // Тарифы — из прайса SatvaSamui_рус_2026.pdf, правила — от менеджера (декабрь 2026).
     // Меняются цены или правила — правится только объект PRICING ниже.
@@ -2533,7 +2504,6 @@
         initFadeIn();
         initVideoThumbnails();
         initAmbientVideos();
-        initVideoSoundToggles();
         initPriceCalculator();
         initFoodLightbox();
         initVideoModal();

@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=110" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=110"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=111" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=111"></noscript>
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
@@ -63,7 +63,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/js/consent.js?v=3"></script>
     <script defer src="/js/pixel.js?v=4"></script>
-    <script defer src="/js/yoga.js?v=33"></script>
+    <script defer src="/js/yoga.js?v=34"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22"></script>
 
     <!-- Structured Data: LodgingBusiness -->
@@ -716,9 +716,8 @@
                     <p class="yoga-activities__optional-note"><span class="yoga-includes__optional">*</span> Индивидуальные экскурсии оплачиваются отдельно.</p>
                 </div>
             </div>
-            <!-- Про экскурсии: карусель из видео (водопады, звук включается кнопкой) и фото (Большой Будда).
-                 Видео играет без звука по кругу, только пока на экране (initAmbientVideos в yoga.js);
-                 свайп, счётчик «1 / 2» и подсказка-«подмиг» — общий код каруселей (initRoomTypeCarousels). -->
+            <!-- Экскурсии: карусель из четырёх фото (Большой Будда, красный храм, слоны, золотой храм).
+                 Свайп, счётчик и подсказка-«подмиг» — общий код каруселей (initRoomTypeCarousels). -->
             <div class="yoga-activities__block yoga-activities__block--reverse yoga-activities__block--excursions" id="hotelExcursions">
                 <div class="yoga-activities__photo yoga-activities__photo--carousel" data-room-carousel>
                     <div class="yoga-room-type__track">
@@ -730,17 +729,25 @@
                             <span class="yoga-exc__caption">Большой Будда на закате</span>
                         </div>
                         <div class="yoga-room-type__slide yoga-exc__slide">
-                            <video class="yoga-exc__video" data-ambient-video data-ambient-min="0.5"
-                                   src="/video/excursions_waterfalls_9x16.mp4"
-                                   poster="/img/yoga_tour/excursions_waterfalls_poster.jpg"
-                                   muted loop playsinline preload="none" disablepictureinpicture
-                                   width="720" height="1280"
-                                   aria-label="Водопады среди тропических джунглей Самуи"></video>
-                            <span class="yoga-exc__caption">Водопады среди джунглей</span>
-                            <button type="button" class="yoga-exc__sound" data-video-sound aria-pressed="false" aria-label="Включить звук">
-                                <svg class="yoga-exc__sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-                                <svg class="yoga-exc__sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-                            </button>
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/excursions_red_temple.webp">
+                                <img src="/img/yoga_tour/excursions_red_temple.jpg" alt="Гостья в зелёном платье у красного резного храма с драконами и золочёной крышей" loading="lazy" width="960" height="1280" decoding="async">
+                            </picture>
+                            <span class="yoga-exc__caption">Красный храм</span>
+                        </div>
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/excursions_elephant.webp">
+                                <img src="/img/yoga_tour/excursions_elephant.jpg" alt="Гостья кормит слона бананом через ограждение в джунглях" loading="lazy" width="900" height="1205" decoding="async">
+                            </picture>
+                            <span class="yoga-exc__caption">Встреча со слонами</span>
+                        </div>
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/excursions_golden_temple.webp">
+                                <img src="/img/yoga_tour/excursions_golden_temple.jpg" alt="Пара у входа в храм со стражами-великанами и золотым декором фасада" loading="lazy" width="959" height="1280" decoding="async">
+                            </picture>
+                            <span class="yoga-exc__caption">Золотой храм</span>
                         </div>
                     </div>
                 </div>
