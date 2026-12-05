@@ -200,3 +200,8 @@
         margin: 16px 0 0;
     }
 }
+
+// «Бассейны» (/veg/): та же карусель, что в «Экскурсиях»; кадры без привязки к верху (не Будда на фоне неба)
+.yoga-activities--pools .yoga-exc__slide img {
+    object-position: 50% 50%;
+}

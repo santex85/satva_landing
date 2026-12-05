@@ -251,7 +251,8 @@ $veg-header-height-mobile: 96px;
         }
 
         // Под экскурсиями сразу бордовая панель с e-mail (#yogaInfo) — без белой полосы между ними
-        #hotelActivities {
+        #hotelActivities,
+        #hotelPools {
             padding-bottom: 0;
         }
 
@@ -345,12 +346,14 @@ $veg-photo-min: 120px;
         // и свайп внутри неё «доезжал» медленно. Привязка — на каждом экране внутри.
         #yogaFood,
         #yogaRoomTypes,
+        #yogaHealth,
         #hotelActivities {
             scroll-snap-align: none;
         }
 
         #yogaFood .yoga-food__intro,
         #yogaRoomTypes .yoga-rooms-veg__title,
+        #yogaHealth .yoga-rooms-veg__title,
         .yoga-activities__block {
             scroll-snap-align: start;
         }
@@ -365,6 +368,7 @@ $veg-photo-min: 120px;
         #yogaFood .yoga-food__intro,
         #yogaFood .yoga-food__plates,
         #yogaRoomTypes .yoga-rooms-veg__title,
+        #yogaHealth .yoga-rooms-veg__title,
         .yoga-room-type,
         #yogaIncludes .yoga-includes__step,
         .yoga-activities__block,
@@ -437,7 +441,8 @@ $veg-photo-min: 120px;
         // Каждый шаг: подзаголовок → фото → список. Общий заголовок «Типы размещения» стоит
         // над первым шагом; его высота фиксирована (24 + 29 + 20 = 73px), и первый шаг
         // короче на неё, чтобы заголовок с виллой вместе заняли ровно один экран.
-        #yogaRoomTypes {
+        #yogaRoomTypes,
+        #yogaHealth {
             padding-top: 0;
             padding-bottom: 0;
         }
@@ -447,6 +452,34 @@ $veg-photo-min: 120px;
             padding: 24px 0 20px;
             line-height: 29px;
             white-space: nowrap;
+        }
+
+        // «Как я буду оздоравливаться?»: заголовок в две строки (на любой ширине занимает 102px:
+        // 24 + 2×29 + 20), первый шаг короче на эту высоту, чтобы заголовок и шаг заняли один экран
+        #yogaHealth .yoga-rooms-veg__title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 24px 0 20px;
+            min-height: 58px;
+            line-height: 29px;
+            text-wrap: balance;
+        }
+
+        #yogaHealth .yoga-room-type:first-child {
+            min-height: calc(100vh - #{$veg-header-height-mobile} - 102px);
+            min-height: calc(100lvh - #{$veg-header-height-mobile} - 102px);
+        }
+
+        .yoga-health__text {
+            margin: 20px 0 0;
+            font-size: var(--veg-text);
+            line-height: 1.4;
+        }
+
+        .yoga-health__more {
+            margin-top: 16px;
         }
 
         // Шаг прижат к верху: над подзаголовком и под ним по 24px на любом телефоне

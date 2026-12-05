@@ -1,0 +1,30 @@
+@use '../core' as *;
+
+// «Как я буду оздоравливаться?» (/veg/): карточки как в «Типах размещения» (yoga-room-type__*, см. _rooms-veg.scss),
+// но на десктопе по две в ряд; под фото — текст и кнопка «Узнать подробнее» (пока заглушка).
+.yoga-health {
+    .yoga-room-types__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 24px;
+
+        @media (max-width: 960px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__text {
+        margin: 16px 0 0;
+        color: $color-dark;
+        line-height: 1.5;
+
+        // Десктоп: тексты разной длины, кнопки в ряду выровнены по низу карточки
+        @media (min-width: 769px) {
+            flex: 1 1 auto;
+        }
+    }
+
+    &__more {
+        align-self: center;
+        margin-top: 16px;
+    }
+}
