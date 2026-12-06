@@ -168,3 +168,32 @@
 .yoga-activities--pools .yoga-exc__slide img {
     object-position: 50% 50%;
 }
+
+// «Чем ещё заняться в отеле» (/veg/): вертикальное видео в фото-колонке, слева от заголовка
+.yoga-activities__photo--video {
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    background: $color-dark;
+
+    @media (min-width: 800px) {
+        min-height: 520px;
+    }
+
+    video {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// В карточке только заголовок: на десктопе он по центру высоты видео
+.yoga-activities__block--more .yoga-activities__text {
+    @media (min-width: 800px) {
+        display: flex;
+        align-items: center;
+    }
+}

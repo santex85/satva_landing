@@ -686,7 +686,13 @@ $veg-photo-min: 120px;
             margin: 0 0 20px;
         }
 
-        // «Про экскурсии»: вертикальное видео — фото-колонка выше квадрата (до 4:5), список под текстом
+        // «Чем ещё заняться в отеле»: вертикальное видео — фото-колонка забирает всё место под заголовком
+        .yoga-activities__photo.yoga-activities__photo--video {
+            min-height: $veg-photo-min;
+            max-height: none;
+        }
+
+        // «Экскурсии» и «Бассейны»: карусель с портретными кадрами — фото-колонка выше квадрата (до 4:5), список под текстом
         .yoga-activities__photo.yoga-activities__photo--carousel {
             min-height: $veg-photo-min;
             max-height: 130vw;

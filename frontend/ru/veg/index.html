@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=111" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=111"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=112" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=112"></noscript>
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
@@ -763,7 +763,22 @@
                     </ul>
                 </div>
             </div>
-            <div class="yoga-activities__block yoga-activities__block--mint">
+            <!-- Чем ещё заняться в отеле: вертикальное видео без звука по кругу (initAmbientVideos в yoga.js).
+                 Исходник — IMG_8125.MOV (27 с), сжат до 576×1024 без звука. -->
+            <div class="yoga-activities__block yoga-activities__block--more" id="hotelMore">
+                <div class="yoga-activities__photo yoga-activities__photo--video">
+                    <video class="yoga-activities__video" data-ambient-video
+                           src="/video/hotel_activities_9x16.mp4"
+                           poster="/img/yoga_tour/hotel_activities_poster.jpg"
+                           muted loop playsinline preload="none" disablepictureinpicture
+                           width="576" height="1024"
+                           aria-label="Чем заняться в отеле: тренажёрный зал, сауна, бассейны, тренировки и обед с видом на море"></video>
+                </div>
+                <div class="yoga-activities__text">
+                    <h2>Чем ещё заняться в&nbsp;отеле Сатва Самуи?</h2>
+                </div>
+            </div>
+            <div class="yoga-activities__block yoga-activities__block--mint yoga-activities__block--reverse">
                 <div class="yoga-activities__photo">
                     <picture>
                         <source type="image/webp" srcset="/img/yoga_tour/evening.webp">

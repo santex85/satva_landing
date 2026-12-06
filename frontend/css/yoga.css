@@ -3870,6 +3870,33 @@ section[id^=yoga] h2 {
   object-position: 50% 50%;
 }
 
+.yoga-activities__photo--video {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  background: #2d3436;
+}
+@media (min-width: 800px) {
+  .yoga-activities__photo--video {
+    min-height: 520px;
+  }
+}
+.yoga-activities__photo--video video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 800px) {
+  .yoga-activities__block--more .yoga-activities__text {
+    display: flex;
+    align-items: center;
+  }
+}
+
 .yoga-contacts {
   background: #f7f5f2;
   padding: clamp(60px, 8vw, 100px) 24px;
@@ -6024,6 +6051,10 @@ html.satva-consent-modal-open {
   }
   .veg-page #yogaCalc .yoga-rooms-veg__title {
     margin: 0 0 20px;
+  }
+  .veg-page .yoga-activities__photo.yoga-activities__photo--video {
+    min-height: 120px;
+    max-height: none;
   }
   .veg-page .yoga-activities__photo.yoga-activities__photo--carousel {
     min-height: 120px;
