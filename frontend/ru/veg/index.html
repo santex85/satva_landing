@@ -711,7 +711,7 @@
     <!-- 07a. Экскурсии и отдых -->
     <section id="hotelActivities" class="yoga-activities" aria-label="Экскурсии по острову и вечерний отдых">
         <div class="yoga-activities__container">
-            <!-- Самуи — это другая планета (бывшие блоки «Самуи…» и «Экскурсии» вместе): слайдер из пяти фото без подписей и текст.
+            <!-- Самуи — это другая планета (бывшие блоки «Самуи…» и «Экскурсии» вместе): слайдер из семи фото без подписей и текст.
                  Свайп, счётчик и подсказка-«подмиг» — общий код каруселей (initRoomTypeCarousels). -->
             <div class="yoga-activities__block yoga-activities__block--beige" id="hotelExcursions">
                 <div class="yoga-activities__photo yoga-activities__photo--carousel" data-room-carousel>
@@ -744,6 +744,18 @@
                             <picture>
                                 <source type="image/webp" srcset="/img/yoga_tour/excursions_golden_temple.webp">
                                 <img src="/img/yoga_tour/excursions_golden_temple.jpg" alt="Пара у входа в храм со стражами-великанами и золотым декором фасада" loading="lazy" width="959" height="1280" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/excursions_viewpoint.webp">
+                                <img src="/img/yoga_tour/excursions_viewpoint.jpg" alt="Гостья в соломенной шляпе смотрит с обзорной площадки на бухту и пляж Самуи" loading="lazy" width="1000" height="1340" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/excursions_waterfall.webp">
+                                <img src="/img/yoga_tour/excursions_waterfall.jpg" alt="Три гостьи смеются в природном бассейне у водопада в джунглях" loading="lazy" width="1000" height="1168" decoding="async">
                             </picture>
                         </div>
                     </div>
@@ -784,25 +796,6 @@
                     </p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- 07b. Бордовая панель «Получить всю информацию»: только e-mail на /api/info-request (до 09.11.2026 стояла во втором блоке) -->
-    <section id="yogaInfo" class="yoga-rooms-veg yoga-info-veg" aria-label="Получить подробную информацию об отеле на e-mail">
-        <div class="yoga-rooms-veg__container">
-            <form class="yoga-rooms-veg__info yoga-fade-in" id="yogaInfoForm" novalidate>
-                <div class="yoga-rooms-veg__info-body" id="yogaInfoFormBody">
-                    <p class="yoga-rooms-veg__info-text">Оставьте ваш e-mail, и&nbsp;менеджер отправит вам подробную информацию о&nbsp;нашем отеле.</p>
-                    <input type="text" name="website" class="yoga-form__hp" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
-                    <label class="yoga-rooms-veg__info-label" for="yogaInfoEmail">Ваш e-mail</label>
-                    <input class="yoga-rooms-veg__info-input" type="email" id="yogaInfoEmail" name="email" placeholder="Ваш e-mail" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="yogaInfoError">
-                    <div class="yoga-rooms-veg__info-captcha" id="yogaTurnstileWidgetInfo"></div>
-                    <button type="submit" class="btn-yoga-primary" id="yogaInfoSubmit">Получить всю информацию</button>
-                    <p class="yoga-rooms-veg__info-error" id="yogaInfoError" role="alert" hidden></p>
-                    <p class="yoga-rooms-veg__info-consent">Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<button type="button" class="js-open-yoga-privacy yoga-rooms-veg__info-link">политикой конфиденциальности</button></p>
-                </div>
-                <p class="yoga-rooms-veg__info-success" id="yogaInfoSuccess" role="status" hidden>Спасибо! Менеджер отправит подробную информацию на&nbsp;ваш e-mail.</p>
-            </form>
         </div>
     </section>
 
