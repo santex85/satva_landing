@@ -5274,9 +5274,6 @@ html.satva-consent-modal-open {
   height: 100%;
   object-fit: cover;
 }
-.yoga-massage__img--top {
-  object-position: 50% 25%;
-}
 .yoga-massage__text {
   max-width: 840px;
   margin: 24px auto 0;

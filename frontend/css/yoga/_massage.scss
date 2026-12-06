@@ -21,11 +21,6 @@
         object-fit: cover;
     }
 
-    // Портретный кадр: в обрезке остаётся лицо
-    &__img--top {
-        object-position: 50% 25%;
-    }
-
     &__text {
         max-width: 840px;
         margin: 24px auto 0;
