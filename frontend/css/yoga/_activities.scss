@@ -123,8 +123,8 @@
         position: relative;
         background: $color-dark;
 
-        // Тёмный низ под подписью и счётчиком
-        &::after {
+        // Тёмный низ под подписью (если она есть; у слайдов без подписи затемнения нет)
+        &:has(.yoga-exc__caption)::after {
             content: '';
             position: absolute;
             inset: auto 0 0;

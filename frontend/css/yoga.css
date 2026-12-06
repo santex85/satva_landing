@@ -3831,7 +3831,7 @@ section[id^=yoga] h2 {
   position: relative;
   background: #2d3436;
 }
-.yoga-exc__slide::after {
+.yoga-exc__slide:has(.yoga-exc__caption)::after {
   content: "";
   position: absolute;
   inset: auto 0 0;

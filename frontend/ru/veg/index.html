@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=112" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=112"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=113" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=113"></noscript>
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
@@ -264,7 +264,7 @@
     <!-- 02a-1. Пляж (после блока о размещении, перед кухней) -->
     <section id="yogaBeach" class="yoga-beach" aria-labelledby="yogaBeachTitle">
         <div class="yoga-beach__container">
-            <h2 id="yogaBeachTitle" class="yoga-beach__heading yoga-fade-in">Отель расположен на берегу моря</h2>
+            <h2 id="yogaBeachTitle" class="yoga-beach__heading yoga-fade-in">Отель расположен на самом красивом пляже самого лучшего острова</h2>
             <p class="yoga-beach__intro yoga-fade-in">Остров Самуи официально признан лучшим островом в&nbsp;мире в&nbsp;2026&nbsp;году по&nbsp;версии авторитетной премии Travel&nbsp;+&nbsp;Leisure.</p>
             <div class="yoga-beach__block yoga-fade-in">
                 <div class="yoga-beach__photo">
@@ -353,6 +353,28 @@
         </div>
     </section>
 
+    <!-- 02a-2. Мастер-класс шеф-повара -->
+    <section id="hotelChef" class="yoga-program" aria-labelledby="hotelChefTitle">
+        <div class="yoga-program__header yoga-program__header--top yoga-fade-in">
+            <h2 id="hotelChefTitle">Мастер-классы от&nbsp;нашего <span style="white-space: nowrap">шеф-повара</span></h2>
+        </div>
+        <div class="yoga-program__container">
+            <div class="yoga-program__block yoga-fade-in">
+                <div class="yoga-program__photo yoga-program__photo--portrait">
+                    <picture>
+                        <source type="image/webp" srcset="/img/yoga_tour/chef_master_class.webp">
+                        <img src="/img/yoga_tour/chef_master_class.jpg"
+                             alt="Шеф-повар на мастер-классе показывает гостям, как подавать блюда"
+                             loading="lazy" width="1493" height="2000" decoding="async">
+                    </picture>
+                </div>
+                <div class="yoga-program__text">
+                    <p>На&nbsp;мастер-классах наш <span style="white-space: nowrap">шеф-повар</span> Тарас с&nbsp;удовольствием поделится с&nbsp;вами рецептами своих фирменных невероятно вкусных блюд.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 02a-3. Рецепты от шеф-повара (сразу после фото блюд, с 13.11.2026): заголовок, фото с мастер-класса, текст, кнопка → попап с e-mail и телефоном (/api/recipes-request) -->
     <section id="yogaRecipes" class="yoga-rooms-veg yoga-recipes" aria-labelledby="yogaRecipesTitle">
         <div class="yoga-rooms-veg__container">
@@ -430,7 +452,12 @@
                                     <img src="/img/yoga_tour/rooms_veg_standard_02.jpg" alt="Стандарт: общая веранда с деревянными стульями и окнами номеров" loading="lazy" width="1024" height="683" decoding="async">
                                 </picture>
                             </div>
-                            <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 3</span></div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_standard_sea.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_standard_sea.jpg" alt="Стандарт: веранда с деревянным креслом, кокосом и соком, вид на море и остров" loading="lazy" width="1280" height="854" decoding="async">
+                                </picture>
+                            </div>
                         </div>
                     </figure>
                     <ul class="yoga-room-type__list yoga-program__list">
@@ -461,7 +488,12 @@
                                     <img src="/img/yoga_tour/rooms_veg_bungalow2_03.jpg" alt="Бунгало: рабочий стол, кондиционер, шкаф с мини-холодильником и чайным уголком" loading="lazy" width="1280" height="960" decoding="async">
                                 </picture>
                             </div>
-                            <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 4</span></div>
+                            <div class="yoga-room-type__slide">
+                                <picture>
+                                    <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_bungalow_garden.webp">
+                                    <img src="/img/yoga_tour/rooms_veg_bungalow_garden.jpg" alt="Бунгало: домик с голубой крышей в саду среди пальм и цветов" loading="lazy" width="1280" height="956" decoding="async">
+                                </picture>
+                            </div>
                         </div>
                     </figure>
                     <ul class="yoga-room-type__list yoga-program__list">
@@ -471,6 +503,69 @@
                         <li>Душ, фен, чайник, полотенца</li>
                     </ul>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06b. Бассейны: карусель из трёх фото (два бассейна для релакса, один для фитнеса). Свайп, счётчик и подсказка — общий код каруселей (initRoomTypeCarousels) -->
+    <section id="hotelPools" class="yoga-activities yoga-activities--pools" aria-labelledby="hotelPoolsTitle">
+        <div class="yoga-activities__container">
+            <div class="yoga-activities__block yoga-activities__block--reverse">
+                <div class="yoga-activities__photo yoga-activities__photo--carousel" data-room-carousel>
+                    <div class="yoga-room-type__track">
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/pools_relax_curved.webp">
+                                <img src="/img/yoga_tour/pools_relax_curved.jpg" alt="Бассейн с изогнутыми бортами среди тропического сада, шезлонги и пляж с беседкой вдали" loading="lazy" width="1280" height="893" decoding="async">
+                            </picture>
+                            <span class="yoga-exc__caption">Бассейн для релакса</span>
+                        </div>
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_villa_pool.webp">
+                                <img src="/img/yoga_tour/rooms_veg_villa_pool.jpg" alt="Бассейн с надувным фламинго, кокосом и соком на бортике, бунгало среди пальм" loading="lazy" width="1600" height="1067" decoding="async">
+                            </picture>
+                            <span class="yoga-exc__caption">Бассейн для релакса</span>
+                        </div>
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/pools_fitness.webp">
+                                <img src="/img/yoga_tour/pools_fitness.jpg" alt="Бассейн для плавания среди кокосовых пальм на рассвете, в воде плывёт гость" loading="lazy" width="1280" height="1181" decoding="async">
+                            </picture>
+                            <span class="yoga-exc__caption">Бассейн для фитнеса</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="yoga-activities__text">
+                    <h2 id="hotelPoolsTitle">Бассейны</h2>
+                    <p>
+                        На&nbsp;территории отеля три бассейна: два для спокойного отдыха и&nbsp;один для плавания и&nbsp;фитнеса.
+                    </p>
+                    <ul class="yoga-exc__list yoga-program__list">
+                        <li>Два бассейна для релакса</li>
+                        <li>Бассейн для фитнеса</li>
+                        <li>Для гостей бесплатно</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07a-1. Быстро бронируется: текст, фото (пока заглушка), кнопка «Забронировать» -->
+    <section id="yogaBookFast" class="yoga-rooms-veg yoga-book-fast" aria-labelledby="yogaBookFastTitle">
+        <div class="yoga-rooms-veg__container">
+            <div class="yoga-book-fast__head yoga-fade-in">
+                <h2 id="yogaBookFastTitle" class="yoga-rooms-veg__title yoga-book-fast__title">Наш уютный отель очень быстро бронируется</h2>
+                <p class="yoga-book-fast__sub">Успейте забронировать свой номер.</p>
+            </div>
+            <div class="yoga-book-fast__photo yoga-fade-in">
+                <picture>
+                    <source type="image/webp" srcset="/img/yoga_tour/room_garden_door-800.webp 800w, /img/yoga_tour/room_garden_door-1280.webp 1280w, /img/yoga_tour/room_garden_door.webp 2000w" sizes="(max-width: 768px) 100vw, 1100px">
+                    <img src="/img/yoga_tour/room_garden_door.jpg" alt="Номер с кроватью под москитной сеткой и открытой дверью в тропический сад" loading="lazy" width="1600" height="1194" decoding="async">
+                </picture>
+            </div>
+            <div class="yoga-book-fast__action yoga-fade-in">
+                <button type="button" class="btn-yoga-primary" data-open-modal="modal-lead">Забронировать</button>
             </div>
         </div>
     </section>
@@ -509,47 +604,6 @@
                 <div class="yoga-calc__result" id="yogaCalcResult" aria-live="polite"></div>
                 <button type="button" class="btn-yoga-primary btn-yoga-primary--block" id="yogaCalcCta" data-open-modal="modal-lead">Оставить заявку</button>
             </form>
-        </div>
-    </section>
-
-    <!-- 07a-1. Быстро бронируется: текст, фото (пока заглушка), кнопка «Забронировать» -->
-    <section id="yogaBookFast" class="yoga-rooms-veg yoga-book-fast" aria-labelledby="yogaBookFastTitle">
-        <div class="yoga-rooms-veg__container">
-            <div class="yoga-book-fast__head yoga-fade-in">
-                <h2 id="yogaBookFastTitle" class="yoga-rooms-veg__title yoga-book-fast__title">Наш уютный отель очень быстро бронируется</h2>
-                <p class="yoga-book-fast__sub">Успейте забронировать свой номер.</p>
-            </div>
-            <div class="yoga-book-fast__photo yoga-fade-in">
-                <picture>
-                    <source type="image/webp" srcset="/img/yoga_tour/room_garden_door-800.webp 800w, /img/yoga_tour/room_garden_door-1280.webp 1280w, /img/yoga_tour/room_garden_door.webp 2000w" sizes="(max-width: 768px) 100vw, 1100px">
-                    <img src="/img/yoga_tour/room_garden_door.jpg" alt="Номер с кроватью под москитной сеткой и открытой дверью в тропический сад" loading="lazy" width="1600" height="1194" decoding="async">
-                </picture>
-            </div>
-            <div class="yoga-book-fast__action yoga-fade-in">
-                <button type="button" class="btn-yoga-primary" data-open-modal="modal-lead">Забронировать</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- 02a-2. Мастер-класс шеф-повара -->
-    <section id="hotelChef" class="yoga-program" aria-labelledby="hotelChefTitle">
-        <div class="yoga-program__header yoga-program__header--top yoga-fade-in">
-            <h2 id="hotelChefTitle">Мастер-классы от&nbsp;нашего <span style="white-space: nowrap">шеф-повара</span></h2>
-        </div>
-        <div class="yoga-program__container">
-            <div class="yoga-program__block yoga-fade-in">
-                <div class="yoga-program__photo yoga-program__photo--portrait">
-                    <picture>
-                        <source type="image/webp" srcset="/img/yoga_tour/chef_master_class.webp">
-                        <img src="/img/yoga_tour/chef_master_class.jpg"
-                             alt="Шеф-повар на мастер-классе показывает гостям, как подавать блюда"
-                             loading="lazy" width="1493" height="2000" decoding="async">
-                    </picture>
-                </div>
-                <div class="yoga-program__text">
-                    <p>На&nbsp;мастер-классах наш <span style="white-space: nowrap">шеф-повар</span> Тарас с&nbsp;удовольствием поделится с&nbsp;вами рецептами своих фирменных невероятно вкусных блюд.</p>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -654,118 +708,56 @@
         </div>
     </section>
 
-    <!-- 06b. Бассейны: карусель из трёх фото (два бассейна для релакса, один для фитнеса). Свайп, счётчик и подсказка — общий код каруселей (initRoomTypeCarousels) -->
-    <section id="hotelPools" class="yoga-activities yoga-activities--pools" aria-labelledby="hotelPoolsTitle">
-        <div class="yoga-activities__container">
-            <div class="yoga-activities__block yoga-activities__block--reverse">
-                <div class="yoga-activities__photo yoga-activities__photo--carousel" data-room-carousel>
-                    <div class="yoga-room-type__track">
-                        <div class="yoga-room-type__slide yoga-exc__slide">
-                            <picture>
-                                <source type="image/webp" srcset="/img/yoga_tour/pools_relax_curved.webp">
-                                <img src="/img/yoga_tour/pools_relax_curved.jpg" alt="Бассейн с изогнутыми бортами среди тропического сада, шезлонги и пляж с беседкой вдали" loading="lazy" width="1280" height="893" decoding="async">
-                            </picture>
-                            <span class="yoga-exc__caption">Бассейн для релакса</span>
-                        </div>
-                        <div class="yoga-room-type__slide yoga-exc__slide">
-                            <picture>
-                                <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_villa_pool.webp">
-                                <img src="/img/yoga_tour/rooms_veg_villa_pool.jpg" alt="Бассейн с надувным фламинго, кокосом и соком на бортике, бунгало среди пальм" loading="lazy" width="1600" height="1067" decoding="async">
-                            </picture>
-                            <span class="yoga-exc__caption">Бассейн для релакса</span>
-                        </div>
-                        <div class="yoga-room-type__slide yoga-exc__slide">
-                            <picture>
-                                <source type="image/webp" srcset="/img/yoga_tour/pools_fitness.webp">
-                                <img src="/img/yoga_tour/pools_fitness.jpg" alt="Бассейн для плавания среди кокосовых пальм на рассвете, в воде плывёт гость" loading="lazy" width="1280" height="1181" decoding="async">
-                            </picture>
-                            <span class="yoga-exc__caption">Бассейн для фитнеса</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="yoga-activities__text">
-                    <h2 id="hotelPoolsTitle">Бассейны</h2>
-                    <p>
-                        На&nbsp;территории отеля три бассейна: два для спокойного отдыха и&nbsp;один для плавания и&nbsp;фитнеса.
-                    </p>
-                    <ul class="yoga-exc__list yoga-program__list">
-                        <li>Два бассейна для релакса</li>
-                        <li>Бассейн для фитнеса</li>
-                        <li>Для гостей бесплатно</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- 07a. Экскурсии и отдых -->
     <section id="hotelActivities" class="yoga-activities" aria-label="Экскурсии по острову и вечерний отдых">
         <div class="yoga-activities__container">
-            <div class="yoga-activities__block yoga-activities__block--beige">
-                <div class="yoga-activities__photo">
-                    <picture>
-                        <source type="image/webp" srcset="/img/yoga_tour/tour.webp">
-                        <img src="/img/yoga_tour/tour.webp" alt="Природа и достопримечательности Самуи" loading="lazy" width="1600" height="1280">
-                    </picture>
-                </div>
-                <div class="yoga-activities__text">
-                    <h2>Самуи — это другая планета</h2>
-                    <p>
-                        Вас ждёт погружение в&nbsp;первозданную природу и&nbsp;в&nbsp;красочную культуру Таиланда. В&nbsp;нашем отеле вы можете заказать более 10&nbsp;удивительных экскурсий.
-                    </p>
-                    <p class="yoga-activities__optional-note"><span class="yoga-includes__optional">*</span> Индивидуальные экскурсии оплачиваются отдельно.</p>
-                </div>
-            </div>
-            <!-- Экскурсии: карусель из четырёх фото (Большой Будда, красный храм, слоны, золотой храм).
+            <!-- Самуи — это другая планета (бывшие блоки «Самуи…» и «Экскурсии» вместе): слайдер из пяти фото без подписей и текст.
                  Свайп, счётчик и подсказка-«подмиг» — общий код каруселей (initRoomTypeCarousels). -->
-            <div class="yoga-activities__block yoga-activities__block--reverse yoga-activities__block--excursions" id="hotelExcursions">
+            <div class="yoga-activities__block yoga-activities__block--beige" id="hotelExcursions">
                 <div class="yoga-activities__photo yoga-activities__photo--carousel" data-room-carousel>
                     <div class="yoga-room-type__track">
+                        <div class="yoga-room-type__slide yoga-exc__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/tour.webp">
+                                <img src="/img/yoga_tour/tour.webp" alt="Природа и достопримечательности Самуи" loading="lazy" width="1600" height="1280" decoding="async">
+                            </picture>
+                        </div>
                         <div class="yoga-room-type__slide yoga-exc__slide">
                             <picture>
                                 <source type="image/webp" srcset="/img/yoga_tour/excursions_big_buddha.webp">
                                 <img src="/img/yoga_tour/excursions_big_buddha.jpg" alt="Гости отеля сидят на ступенях у золотой статуи Большого Будды на закате" loading="lazy" width="959" height="1280" decoding="async">
                             </picture>
-                            <span class="yoga-exc__caption">Большой Будда на закате</span>
                         </div>
                         <div class="yoga-room-type__slide yoga-exc__slide">
                             <picture>
                                 <source type="image/webp" srcset="/img/yoga_tour/excursions_red_temple.webp">
                                 <img src="/img/yoga_tour/excursions_red_temple.jpg" alt="Гостья в зелёном платье у красного резного храма с драконами и золочёной крышей" loading="lazy" width="960" height="1280" decoding="async">
                             </picture>
-                            <span class="yoga-exc__caption">Красный храм</span>
                         </div>
                         <div class="yoga-room-type__slide yoga-exc__slide">
                             <picture>
                                 <source type="image/webp" srcset="/img/yoga_tour/excursions_elephant.webp">
                                 <img src="/img/yoga_tour/excursions_elephant.jpg" alt="Гостья кормит слона бананом через ограждение в джунглях" loading="lazy" width="900" height="1205" decoding="async">
                             </picture>
-                            <span class="yoga-exc__caption">Встреча со слонами</span>
                         </div>
                         <div class="yoga-room-type__slide yoga-exc__slide">
                             <picture>
                                 <source type="image/webp" srcset="/img/yoga_tour/excursions_golden_temple.webp">
                                 <img src="/img/yoga_tour/excursions_golden_temple.jpg" alt="Пара у входа в храм со стражами-великанами и золотым декором фасада" loading="lazy" width="959" height="1280" decoding="async">
                             </picture>
-                            <span class="yoga-exc__caption">Золотой храм</span>
                         </div>
                     </div>
                 </div>
                 <div class="yoga-activities__text">
-                    <h2>Экскурсии</h2>
+                    <h2>Самуи — это другая планета</h2>
                     <p>
-                        Прохладные водопады в&nbsp;джунглях, золотые храмы и&nbsp;виды, ради которых стоит выбраться за&nbsp;пределы пляжа.
+                        Вас ждёт погружение в&nbsp;первозданную природу и&nbsp;в&nbsp;красочную культуру Таиланда. В&nbsp;нашем отеле вы можете заказать более 10&nbsp;удивительных экскурсий.
                     </p>
-                    <ul class="yoga-exc__list yoga-program__list">
-                        <li>Более 10&nbsp;экскурсий на&nbsp;выбор</li>
-                        <li>Группой или индивидуально</li>
-                        <li>Заказать можно прямо в&nbsp;отеле</li>
-                    </ul>
                 </div>
             </div>
             <!-- Чем ещё заняться в отеле: вертикальное видео без звука по кругу (initAmbientVideos в yoga.js).
                  Исходник — IMG_8125.MOV (27 с), сжат до 576×1024 без звука. -->
-            <div class="yoga-activities__block yoga-activities__block--more" id="hotelMore">
+            <div class="yoga-activities__block yoga-activities__block--reverse yoga-activities__block--more" id="hotelMore">
                 <div class="yoga-activities__photo yoga-activities__photo--video">
                     <video class="yoga-activities__video" data-ambient-video
                            src="/video/hotel_activities_9x16.mp4"
@@ -778,7 +770,7 @@
                     <h2>Чем ещё заняться в&nbsp;отеле Сатва Самуи?</h2>
                 </div>
             </div>
-            <div class="yoga-activities__block yoga-activities__block--mint yoga-activities__block--reverse">
+            <div class="yoga-activities__block yoga-activities__block--mint">
                 <div class="yoga-activities__photo">
                     <picture>
                         <source type="image/webp" srcset="/img/yoga_tour/evening.webp">
