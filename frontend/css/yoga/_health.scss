@@ -1,34 +1,15 @@
 @use '../core' as *;
 
-// «Как я буду оздоравливаться?» (/veg/): заголовок, одно фото (пока заглушка) и кнопка «Узнать подробнее» (пока заглушка).
-// Заглушка выглядит как заглушки в каруселях номеров (_rooms-veg.scss).
+// «Как я буду оздоравливаться?» (/veg/): заголовок и слайдер из трёх фото (пока заглушки).
+// Дорожка, слайды, заглушки и счётчик — общие с каруселями номеров (yoga-room-type__*, см. _rooms-veg.scss).
 .yoga-health {
     &__photo {
+        position: relative;
         margin: 0;
         border-radius: 20px;
         overflow: hidden;
         aspect-ratio: 3 / 2;
         max-width: 840px;
         margin-inline: auto;
-    }
-
-    &__placeholder {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, #e9e3dd 0%, #d8d0c8 100%);
-        color: rgba(26, 29, 30, 0.45);
-        font-size: 1.1rem;
-        font-weight: $font-weight-semibold;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        user-select: none;
-    }
-
-    &__action {
-        margin-top: 24px;
-        text-align: center;
     }
 }

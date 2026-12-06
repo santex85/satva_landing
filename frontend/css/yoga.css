@@ -5259,30 +5259,13 @@ html.satva-consent-modal-open {
 }
 
 .yoga-health__photo {
+  position: relative;
   margin: 0;
   border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 3/2;
   max-width: 840px;
   margin-inline: auto;
-}
-.yoga-health__placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #e9e3dd 0%, #d8d0c8 100%);
-  color: rgba(26, 29, 30, 0.45);
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  user-select: none;
-}
-.yoga-health__action {
-  margin-top: 24px;
-  text-align: center;
 }
 
 @media (max-width: 768px) {
@@ -5724,10 +5707,6 @@ html.satva-consent-modal-open {
     margin-right: -24px;
     max-width: none;
     border-radius: 0;
-  }
-  .veg-page #yogaHealth .yoga-health__action {
-    margin: 0;
-    padding: 20px 0 24px;
   }
   .veg-page .yoga-room-type {
     display: flex;

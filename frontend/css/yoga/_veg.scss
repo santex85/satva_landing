@@ -450,7 +450,7 @@ $veg-photo-min: 120px;
             white-space: nowrap;
         }
 
-        // «Как я буду оздоравливаться?»: один экран — заголовок → фото во всю ширину (забирает свободное место) → кнопка
+        // «Как я буду оздоравливаться?»: один экран — заголовок → слайдер во всю ширину (забирает всё свободное место)
         #yogaHealth {
             @include veg-screen;
             justify-content: flex-start;
@@ -478,11 +478,6 @@ $veg-photo-min: 120px;
             margin-right: -$space-h;
             max-width: none;
             border-radius: 0;
-        }
-
-        #yogaHealth .yoga-health__action {
-            margin: 0;
-            padding: 20px 0 24px;
         }
 
         // Шаг прижат к верху: над подзаголовком и под ним по 24px на любом телефоне

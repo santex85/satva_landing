@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=113" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=113"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=114" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=114"></noscript>
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
@@ -695,16 +695,18 @@
         </div>
     </section>
 
-    <!-- 06a. Как я буду оздоравливаться?: один экран — заголовок, фото (пока заглушка), кнопка «Узнать подробнее» (пока заглушка, обработчика нет) -->
+    <!-- 06a. Как я буду оздоравливаться?: один экран — заголовок и слайдер из трёх фото (пока заглушки).
+         Свайп, счётчик и подсказка-«подмиг» — общий код каруселей (initRoomTypeCarousels). -->
     <section id="yogaHealth" class="yoga-rooms-veg yoga-health" aria-labelledby="yogaHealthTitle">
         <div class="yoga-rooms-veg__container">
             <h2 id="yogaHealthTitle" class="yoga-rooms-veg__title yoga-fade-in">Как я буду оздоравливаться?</h2>
-            <figure class="yoga-health__photo yoga-fade-in">
-                <div class="yoga-health__placeholder" aria-hidden="true"><span>Фото</span></div>
+            <figure class="yoga-health__photo yoga-fade-in" data-room-carousel>
+                <div class="yoga-room-type__track">
+                    <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 1</span></div>
+                    <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 2</span></div>
+                    <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 3</span></div>
+                </div>
             </figure>
-            <div class="yoga-health__action yoga-fade-in">
-                <button type="button" class="btn-yoga-primary" data-health-more>Узнать подробнее</button>
-            </div>
         </div>
     </section>
 
