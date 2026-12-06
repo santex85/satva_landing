@@ -5258,7 +5258,7 @@ html.satva-consent-modal-open {
   text-align: center;
 }
 
-.yoga-health__photo {
+.yoga-massage__photo {
   position: relative;
   margin: 0;
   border-radius: 20px;
@@ -5266,6 +5266,28 @@ html.satva-consent-modal-open {
   aspect-ratio: 3/2;
   max-width: 840px;
   margin-inline: auto;
+}
+.yoga-massage picture,
+.yoga-massage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.yoga-massage__img--top {
+  object-position: 50% 25%;
+}
+.yoga-massage__text {
+  max-width: 840px;
+  margin: 24px auto 0;
+}
+.yoga-massage__text p {
+  margin: 0 0 12px;
+  color: #2d3436;
+  line-height: 1.6;
+}
+.yoga-massage__text .yoga-program__list {
+  margin: 0;
 }
 
 @media (max-width: 768px) {
@@ -5659,7 +5681,7 @@ html.satva-consent-modal-open {
     line-height: 29px;
     white-space: nowrap;
   }
-  .veg-page #yogaHealth {
+  .veg-page #yogaMassage {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -5670,7 +5692,7 @@ html.satva-consent-modal-open {
     padding-bottom: 0;
     box-sizing: border-box;
   }
-  .veg-page #yogaHealth .yoga-rooms-veg__container {
+  .veg-page #yogaMassage .yoga-rooms-veg__container {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
@@ -5680,33 +5702,47 @@ html.satva-consent-modal-open {
     min-height: 0;
     justify-content: flex-start;
   }
-  .veg-page #yogaHealth .yoga-rooms-veg__title {
+  .veg-page #yogaMassage .yoga-rooms-veg__title {
     margin: 0;
     padding: 24px 0 20px;
     line-height: 1.2;
     text-wrap: balance;
   }
-  .veg-page #yogaHealth .yoga-health__photo {
+  .veg-page #yogaMassage .yoga-massage__photo {
     flex: 1 1 0;
     align-self: stretch;
     min-height: 120px;
     max-height: 100vw;
     aspect-ratio: auto;
   }
-  .veg-page #yogaHealth .yoga-health__photo picture,
-  .veg-page #yogaHealth .yoga-health__photo img,
-  .veg-page #yogaHealth .yoga-health__photo video {
+  .veg-page #yogaMassage .yoga-massage__photo picture,
+  .veg-page #yogaMassage .yoga-massage__photo img,
+  .veg-page #yogaMassage .yoga-massage__photo video {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .veg-page #yogaHealth .yoga-health__photo {
+  .veg-page #yogaMassage .yoga-massage__photo {
     max-height: none;
     margin-left: -24px;
     margin-right: -24px;
     max-width: none;
     border-radius: 0;
+  }
+  .veg-page #yogaMassage .yoga-massage__text {
+    margin: 0;
+    padding: 20px 0 24px;
+  }
+  .veg-page #yogaMassage .yoga-massage__text p {
+    font-size: var(--veg-text);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .veg-page #yogaMassage .yoga-massage__text .yoga-program__list li {
+    font-size: var(--veg-text);
+    line-height: 1.4;
+    margin-bottom: 6px;
   }
   .veg-page .yoga-room-type {
     display: flex;

@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=114" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=114"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=116" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=116"></noscript>
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
@@ -695,18 +695,41 @@
         </div>
     </section>
 
-    <!-- 06a. Как я буду оздоравливаться?: один экран — заголовок и слайдер из трёх фото (пока заглушки).
+    <!-- 06a. Три вида массажа: один экран — заголовок, слайдер из трёх фото и текст со списком.
          Свайп, счётчик и подсказка-«подмиг» — общий код каруселей (initRoomTypeCarousels). -->
-    <section id="yogaHealth" class="yoga-rooms-veg yoga-health" aria-labelledby="yogaHealthTitle">
+    <section id="yogaMassage" class="yoga-rooms-veg yoga-massage" aria-labelledby="yogaMassageTitle">
         <div class="yoga-rooms-veg__container">
-            <h2 id="yogaHealthTitle" class="yoga-rooms-veg__title yoga-fade-in">Как я буду оздоравливаться?</h2>
-            <figure class="yoga-health__photo yoga-fade-in" data-room-carousel>
+            <h2 id="yogaMassageTitle" class="yoga-rooms-veg__title yoga-fade-in">Три вида массажа</h2>
+            <figure class="yoga-massage__photo yoga-fade-in" data-room-carousel>
                 <div class="yoga-room-type__track">
-                    <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 1</span></div>
-                    <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 2</span></div>
-                    <div class="yoga-room-type__slide yoga-room-type__slide--placeholder" aria-hidden="true"><span>Фото 3</span></div>
+                    <div class="yoga-room-type__slide">
+                        <picture>
+                            <source type="image/webp" srcset="/img/yoga_tour/massage_herbal_compress.webp">
+                            <img src="/img/yoga_tour/massage_herbal_compress.jpg" alt="Массаж спины тёплыми травяными мешочками, рядом масло и цветок плюмерии" loading="lazy" width="1280" height="856" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="yoga-room-type__slide">
+                        <picture>
+                            <source type="image/webp" srcset="/img/yoga_tour/massage_thai_stretch.webp">
+                            <img src="/img/yoga_tour/massage_thai_stretch.jpg" alt="Мастер делает тайский массаж с растяжкой гостье в шёлковом халате" loading="lazy" width="1280" height="854" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="yoga-room-type__slide">
+                        <picture>
+                            <source type="image/webp" srcset="/img/yoga_tour/massage_meditation.webp">
+                            <img class="yoga-massage__img--top" src="/img/yoga_tour/massage_meditation.jpg" alt="Мастер в белой одежде сидит в позе лотоса у каменных статуй Будды" loading="lazy" width="1000" height="1340" decoding="async">
+                        </picture>
+                    </div>
                 </div>
             </figure>
+            <div class="yoga-massage__text yoga-fade-in">
+                <p>В&nbsp;нашем отеле работают первоклассные мастера разных видов массажа.</p>
+                <ul class="yoga-program__list">
+                    <li>Тайский массаж</li>
+                    <li>Китайский массаж</li>
+                    <li>Индийский массаж</li>
+                </ul>
+            </div>
         </div>
     </section>
 

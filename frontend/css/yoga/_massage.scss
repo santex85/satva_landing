@@ -1,0 +1,43 @@
+@use '../core' as *;
+
+// «Три вида массажа» (/veg/): заголовок, слайдер из трёх фото и текст со списком видов массажа.
+// Дорожка, слайды, заглушки и счётчик — общие с каруселями номеров (yoga-room-type__*, см. _rooms-veg.scss).
+.yoga-massage {
+    &__photo {
+        position: relative;
+        margin: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 3 / 2;
+        max-width: 840px;
+        margin-inline: auto;
+    }
+
+    picture,
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    // Портретный кадр: в обрезке остаётся лицо
+    &__img--top {
+        object-position: 50% 25%;
+    }
+
+    &__text {
+        max-width: 840px;
+        margin: 24px auto 0;
+
+        p {
+            margin: 0 0 12px;
+            color: $color-dark;
+            line-height: 1.6;
+        }
+
+        .yoga-program__list {
+            margin: 0;
+        }
+    }
+}

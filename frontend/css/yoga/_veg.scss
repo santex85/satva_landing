@@ -450,8 +450,8 @@ $veg-photo-min: 120px;
             white-space: nowrap;
         }
 
-        // «Как я буду оздоравливаться?»: один экран — заголовок → слайдер во всю ширину (забирает всё свободное место)
-        #yogaHealth {
+        // «Три вида массажа»: один экран — заголовок → слайдер во всю ширину (забирает свободное место) → текст и список
+        #yogaMassage {
             @include veg-screen;
             justify-content: flex-start;
             padding-top: 0;
@@ -459,25 +459,42 @@ $veg-photo-min: 120px;
             box-sizing: border-box;
         }
 
-        #yogaHealth .yoga-rooms-veg__container {
+        #yogaMassage .yoga-rooms-veg__container {
             @include veg-column;
             justify-content: flex-start;
         }
 
-        #yogaHealth .yoga-rooms-veg__title {
+        #yogaMassage .yoga-rooms-veg__title {
             margin: 0;
             padding: 24px 0 20px;
             line-height: 1.2;
             text-wrap: balance;
         }
 
-        #yogaHealth .yoga-health__photo {
+        #yogaMassage .yoga-massage__photo {
             @include veg-fill-photo;
             max-height: none;
             margin-left: -$space-h;
             margin-right: -$space-h;
             max-width: none;
             border-radius: 0;
+        }
+
+        #yogaMassage .yoga-massage__text {
+            margin: 0;
+            padding: 20px 0 24px;
+        }
+
+        #yogaMassage .yoga-massage__text p {
+            font-size: var(--veg-text);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        #yogaMassage .yoga-massage__text .yoga-program__list li {
+            font-size: var(--veg-text);
+            line-height: 1.4;
+            margin-bottom: 6px;
         }
 
         // Шаг прижат к верху: над подзаголовком и под ним по 24px на любом телефоне
