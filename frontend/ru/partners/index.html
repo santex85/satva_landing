@@ -39,7 +39,9 @@
     <link rel="preload" as="image" href="/img/yoga_tour/hero_sunset@1x.webp" type="image/webp">
 
     <link rel="stylesheet" href="/css/yoga.css?v=31e2252d">
+    <!-- @partial head-scripts -->
     <meta name="satva-meta-pixel-id" content="1358193522870162">
+    <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
     <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -56,6 +58,7 @@
     <script defer src="/js/pixel.js?v=1bd22c2a"></script>
     <script defer src="/js/yoga.js?v=0b987840"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22"></script>
+    <!-- @end -->
 
     <!-- Structured Data: LodgingBusiness (расширенная карточка) -->
     <script type="application/ld+json">
@@ -1097,6 +1100,7 @@
                 </div>
             </div>
         </div>
+        <!-- @partial modal-video.ru -->
         <div id="yogaVideoModal" class="yoga-video-modal" hidden aria-hidden="true">
             <div class="yoga-video-modal__overlay"></div>
             <div class="yoga-video-modal__inner">
@@ -1104,6 +1108,7 @@
                 <video id="yogaVideoPlayer" class="yoga-video-modal__player" controls playsinline></video>
             </div>
         </div>
+        <!-- @end -->
     </section>
 
     <!-- 11b. Добраться до Самуи -->
@@ -1117,6 +1122,7 @@
     </section>
 
     <!-- 12. Контакты и соцсети -->
+    <!-- @partial contacts.ru intro="Напишите нам удобным для вас способом — мы с&nbsp;радостью ответим на&nbsp;все вопросы и&nbsp;поможем с&nbsp;организацией тура." -->
     <section id="yogaContacts" class="yoga-contacts" aria-labelledby="yogaContactsTitle">
         <div class="yoga-contacts__container">
             <div class="yoga-contacts__header yoga-fade-in">
@@ -1183,6 +1189,7 @@
             </ul>
         </div>
     </section>
+    <!-- @end -->
 
     <!-- 13. Частые вопросы -->
     <section id="yogaFaq" class="yoga-faq" aria-labelledby="yogaFaqTitle" hidden>
@@ -1268,6 +1275,7 @@
     </section>
 
     <!-- 14. Финальная форма -->
+    <!-- @partial form.ru title="Заявка на йога-тур" lead="Оставьте ваши контакты – мы свяжемся с вами, ответим на все вопросы, поможем с бронированием и перелетом." procedure="Йога-тур в Таиланд" guests="1" -->
     <section id="yogaForm" class="yoga-form" aria-labelledby="yogaFormTitle">
         <span id="booking" class="yoga-form__anchor" aria-hidden="true"></span>
         <div class="yoga-form__bg" style="background-size: cover; background-repeat: no-repeat; background-position: center; background-image: url('/img/yoga_tour/beach_sunset.webp');" role="presentation"></div>
@@ -1457,6 +1465,7 @@
 
                     <div id="yogaTurnstileWidget" class="yoga-form__turnstile" role="group" aria-label="Проверка «Я не робот»"></div>
 
+
                     <label class="yoga-form__checkbox">
                         <input type="checkbox" id="yogaConsent" name="consent" value="true" required>
                         <span>Я согласен с <button type="button" class="js-open-yoga-privacy yoga-form__privacy-btn">политикой конфиденциальности</button>, <button type="button" class="js-open-yoga-offer yoga-form__privacy-btn">публичной офертой</button> и <button type="button" class="js-open-yoga-cancellation yoga-form__privacy-btn">условиями отмены бронирования</button></span>
@@ -1467,7 +1476,9 @@
             </div>
         </div>
     </section>
+    <!-- @end -->
 
+    <!-- @partial footer.ru copy="Satva Samui Retreat · Йога-тур" -->
     <footer class="yoga-site-footer" role="contentinfo">
         <div class="yoga-contacts__container yoga-site-footer__inner">
             <p class="yoga-site-footer__copy">&copy; <span id="yogaFooterYear">2026</span> Satva Samui Retreat · Йога-тур</p>
@@ -1479,7 +1490,9 @@
             </p>
         </div>
     </footer>
+    <!-- @end -->
 
+    <!-- @partial modal-lead.ru title="Заявка на йога-тур" procedure="Йога-тур в Таиланд" guests="1" -->
     <div id="modal-lead" class="yoga-modal" hidden aria-hidden="true">
         <div class="yoga-modal__overlay" tabindex="-1"></div>
         <div class="yoga-modal__content" role="dialog" aria-modal="true" aria-labelledby="yogaModalLeadTitle">
@@ -1670,7 +1683,9 @@
             </div>
         </div>
     </div>
+    <!-- @end -->
 
+    <!-- @partial modal-pancha.ru -->
     <div id="modal-pancha-info" class="yoga-modal" hidden aria-hidden="true">
         <div class="yoga-modal__overlay" tabindex="-1"></div>
         <div class="yoga-modal__content yoga-modal__content--compact" role="dialog" aria-modal="true" aria-labelledby="yogaModalPanchaInfoTitle">
@@ -1697,7 +1712,9 @@
             </div>
         </div>
     </div>
+    <!-- @end -->
 
+    <!-- @partial modal-privacy.ru-yoga -->
     <div id="yogaModalPrivacy" class="yoga-modal" hidden aria-hidden="true">
         <div class="yoga-modal__overlay" tabindex="-1"></div>
         <div class="yoga-modal__content yoga-modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="yogaModalPrivacyTitle">
@@ -1874,15 +1891,17 @@
             </div>
         </div>
     </div>
+    <!-- @end -->
 
+    <!-- @partial modal-offer.ru-yoga -->
     <div id="yogaModalOffer" class="yoga-modal" hidden aria-hidden="true">
         <div class="yoga-modal__overlay" tabindex="-1"></div>
         <div class="yoga-modal__content yoga-modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="yogaModalOfferTitle">
             <button type="button" class="yoga-modal__close" aria-label="Закрыть">&times;</button>
             <h2 class="yoga-modal__title" id="yogaModalOfferTitle">Публичная оферта</h2>
             <div class="yoga-modal__body yoga-modal__body--scroll">
-                <p><a href="/oferta.html" target="_blank" rel="noopener noreferrer">Полная версия на отдельной странице</a></p>
-                                <p class="meta"><strong>Версия:</strong> 2026-05-25 &nbsp;|&nbsp; <strong>Дата публикации:</strong> 25 мая 2026 г.</p>
+                <p><a href="/ru/oferta.html" target="_blank" rel="noopener noreferrer">Полная версия на отдельной странице</a></p>
+                                <p class="meta"><strong>Версия:</strong> 2026-08-08 &nbsp;|&nbsp; <strong>Дата публикации:</strong> 8 августа 2026 г.</p>
                 
                         <p>Настоящий документ является официальным предложением <strong>Satva Samui Retreat Hotel</strong> (йога-отель на острове Самуи, провинция Сураттхани, Королевство Таиланд; далее — <strong>«Исполнитель»</strong>, <strong>«отель»</strong>, <strong>«мы»</strong>) заключить договор на условиях ниже с любым дееспособным физическим лицом или уполномоченным представителем юридического лица (далее — <strong>«Заказчик»</strong>, <strong>«Гость»</strong>, <strong>«вы»</strong>).</p>
                         <p>Оферта размещена на сайте <a href="https://satvasamui.ru/">satvasamui.ru</a> (далее — <strong>«Сайт»</strong>) и действует до её отзыва или замены новой редакцией.</p>
@@ -1923,6 +1942,7 @@
                         <p>5.2. Тариф <strong>от 75 USD/сутки</strong> применяется при двухместном размещении в номере «Стандарт», если в подтверждении не указано иное. Стоимость одноместного размещения и других категорий номеров согласуется отдельно.</p>
                         <p>5.3. Исполнитель вправе изменять опубликованные на Сайте цены до момента акцепта. Подтверждённое бронирование фиксирует согласованную цену, если иное не предусмотрено законом или соглашением сторон.</p>
                         <p>5.4. Неоплаченное бронирование может быть аннулировано без уведомления по истечении срока, указанного Исполнителем при выставлении счёта на депозит.</p>
+                        <p>5.5. Исполнитель вправе проводить акции и специальные предложения на условиях, опубликованных на Сайте.</p>
                 
                         <h3>6. Изменение и отмена бронирования</h3>
                         <p>6.1. Условия отмены, переноса дат и сохранения депозита регулируются отдельным документом <strong>«Условия отмены бронирования»</strong>, являющимся неотъемлемой частью настоящей оферты:</p>
@@ -1988,13 +2008,14 @@
                         <h3>15. Срок действия и изменение оферты</h3>
                         <p>15.1. Оферта вступает в силу с даты публикации на Сайте и действует бессрочно до отзыва.</p>
                         <p>15.2. Исполнитель вправе изменить оферту в одностороннем порядке, разместив новую редакцию на Сайте. К уже подтверждённым бронированиям применяется редакция, действовавшая на момент акцепта, если иное не согласовано.</p>
-                        <p>15.3. Актуальная версия: <code>2026-05-25</code>.</p>
+                        <p>15.3. Актуальная версия: <code>2026-08-08</code>.</p>
                 
                         <h3>16. Реквизиты и контакты Исполнителя</h3>
                         <p><strong>Satva Samui Retreat Hotel</strong><br>
                         Koh Samui, Surat Thani Province, Thailand</p>
                         <ul>
                             <li>Сайт: <a href="https://satvasamui.ru/">satvasamui.ru</a></li>
+                            <li>Email: <a href="mailto:satvasamui@gmail.com">satvasamui@gmail.com</a></li>
                             <li>WhatsApp: <a href="https://wa.me/66950165058">+66 950 165 058</a></li>
                             <li>Telegram: <a href="https://t.me/OlgaSatva">@OlgaSatva</a></li>
                         </ul>
@@ -2003,7 +2024,9 @@
             </div>
         </div>
     </div>
+    <!-- @end -->
 
+    <!-- @partial modal-cancellation.ru-yoga -->
     <div id="yogaModalCancellation" class="yoga-modal" hidden aria-hidden="true">
         <div class="yoga-modal__overlay" tabindex="-1"></div>
         <div class="yoga-modal__content yoga-modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="yogaModalCancellationTitle">
@@ -2096,6 +2119,7 @@
             </div>
         </div>
     </div>
+    <!-- @end -->
 
     <div id="yogaFoodLightbox" class="yoga-food-lightbox" hidden aria-hidden="true">
         <div class="yoga-food-lightbox__overlay" data-food-lightbox-close></div>

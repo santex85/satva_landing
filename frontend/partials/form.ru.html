@@ -1,0 +1,202 @@
+<section id="yogaForm" class="yoga-form" aria-labelledby="yogaFormTitle">
+    <span id="booking" class="yoga-form__anchor" aria-hidden="true"></span>
+    <div class="yoga-form__bg" style="background-size: cover; background-repeat: no-repeat; background-position: center; background-image: url('/img/yoga_tour/beach_sunset.webp');" role="presentation"></div>
+    <div class="yoga-form__overlay" role="presentation"></div>
+    <div class="yoga-form__container">
+        <div class="yoga-form__panel yoga-fade-in">
+            <img class="yoga-form__logo" src="/img/satva-logo.png" alt="" width="180" height="120" loading="lazy">
+            <h2 id="yogaFormTitle">{{title}}</h2>
+            <p class="yoga-form__lead">{{lead}}</p>
+
+            <div id="yogaFormSuccess" class="yoga-form__status yoga-form__status--success is-hidden" role="status">
+                Спасибо, заявка принята. Свяжемся с вами в ближайшее время.
+            </div>
+            <div id="yogaFormError" class="yoga-form__status yoga-form__status--error is-hidden" role="alert" aria-live="assertive"></div>
+
+            <form id="yogaContactForm" action="/api/booking" method="post" novalidate data-source="landing">
+                <input type="hidden" name="procedure" value="{{procedure}}">
+                <input type="text" name="website" id="yogaWebsite" class="yoga-form__hp" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
+
+                <div class="yoga-form__row">
+                    <label class="yoga-form__label" for="yogaName">Имя</label>
+                    <input class="yoga-form__input" type="text" id="yogaName" name="name" required autocomplete="name" maxlength="200">
+                    <span id="yogaNameErr" class="yoga-form__error-text" role="alert"></span>
+                </div>
+                <div class="yoga-form__row">
+                    <label class="yoga-form__label" for="yogaPhoneNational">Телефон / WhatsApp / MAX / Telegram</label>
+                    <div class="yoga-form__phone-row">
+                        <label class="yoga-visually-hidden" for="yogaPhoneCode">Код страны</label>
+                        <select id="yogaPhoneCode" class="yoga-form__select yoga-form__select--phone-code" autocomplete="tel-country-code">
+                            <optgroup label="Часто выбирают">
+                                <option value="+7">+7 (RU/KZ)</option>
+                                <option value="+380">+380 (UA)</option>
+                                <option value="+375">+375 (BY)</option>
+                                <option value="+66">+66 (TH)</option>
+                                <option value="+1">+1 (US/CA/PR и др.)</option>
+                                <option value="+44">+44 (UK)</option>
+                                <option value="+49">+49 (DE)</option>
+                                <option value="+971">+971 (AE)</option>
+                                <option value="+972">+972 (IL)</option>
+                            </optgroup>
+                            <optgroup label="СНГ и соседи">
+                                <option value="+373">+373 (MD)</option>
+                                <option value="+374">+374 (AM)</option>
+                                <option value="+994">+994 (AZ)</option>
+                                <option value="+995">+995 (GE)</option>
+                                <option value="+996">+996 (KG)</option>
+                                <option value="+998">+998 (UZ)</option>
+                                <option value="+992">+992 (TJ)</option>
+                                <option value="+993">+993 (TM)</option>
+                            </optgroup>
+                            <optgroup label="Европа">
+                                <option value="+355">+355 (AL)</option>
+                                <option value="+43">+43 (AT)</option>
+                                <option value="+32">+32 (BE)</option>
+                                <option value="+387">+387 (BA)</option>
+                                <option value="+359">+359 (BG)</option>
+                                <option value="+385">+385 (HR)</option>
+                                <option value="+420">+420 (CZ)</option>
+                                <option value="+45">+45 (DK)</option>
+                                <option value="+372">+372 (EE)</option>
+                                <option value="+358">+358 (FI)</option>
+                                <option value="+33">+33 (FR)</option>
+                                <option value="+30">+30 (GR)</option>
+                                <option value="+36">+36 (HU)</option>
+                                <option value="+354">+354 (IS)</option>
+                                <option value="+353">+353 (IE)</option>
+                                <option value="+39">+39 (IT)</option>
+                                <option value="+383">+383 (XK)</option>
+                                <option value="+371">+371 (LV)</option>
+                                <option value="+423">+423 (LI)</option>
+                                <option value="+370">+370 (LT)</option>
+                                <option value="+352">+352 (LU)</option>
+                                <option value="+356">+356 (MT)</option>
+                                <option value="+377">+377 (MC)</option>
+                                <option value="+382">+382 (ME)</option>
+                                <option value="+389">+389 (MK)</option>
+                                <option value="+31">+31 (NL)</option>
+                                <option value="+47">+47 (NO)</option>
+                                <option value="+48">+48 (PL)</option>
+                                <option value="+351">+351 (PT)</option>
+                                <option value="+40">+40 (RO)</option>
+                                <option value="+381">+381 (RS)</option>
+                                <option value="+378">+378 (SM)</option>
+                                <option value="+421">+421 (SK)</option>
+                                <option value="+386">+386 (SI)</option>
+                                <option value="+34">+34 (ES)</option>
+                                <option value="+46">+46 (SE)</option>
+                                <option value="+41">+41 (CH)</option>
+                                <option value="+90">+90 (TR)</option>
+                                <option value="+357">+357 (CY)</option>
+                            </optgroup>
+                            <optgroup label="Азия и Океания">
+                                <option value="+61">+61 (AU)</option>
+                                <option value="+880">+880 (BD)</option>
+                                <option value="+975">+975 (BT)</option>
+                                <option value="+855">+855 (KH)</option>
+                                <option value="+86">+86 (CN)</option>
+                                <option value="+852">+852 (HK)</option>
+                                <option value="+91">+91 (IN)</option>
+                                <option value="+62">+62 (ID)</option>
+                                <option value="+81">+81 (JP)</option>
+                                <option value="+82">+82 (KR)</option>
+                                <option value="+856">+856 (LA)</option>
+                                <option value="+853">+853 (MO)</option>
+                                <option value="+60">+60 (MY)</option>
+                                <option value="+976">+976 (MN)</option>
+                                <option value="+95">+95 (MM)</option>
+                                <option value="+64">+64 (NZ)</option>
+                                <option value="+92">+92 (PK)</option>
+                                <option value="+63">+63 (PH)</option>
+                                <option value="+65">+65 (SG)</option>
+                                <option value="+94">+94 (LK)</option>
+                                <option value="+886">+886 (TW)</option>
+                                <option value="+84">+84 (VN)</option>
+                            </optgroup>
+                            <optgroup label="Ближний Восток и Африка">
+                                <option value="+213">+213 (DZ)</option>
+                                <option value="+20">+20 (EG)</option>
+                                <option value="+964">+964 (IQ)</option>
+                                <option value="+98">+98 (IR)</option>
+                                <option value="+962">+962 (JO)</option>
+                                <option value="+965">+965 (KW)</option>
+                                <option value="+961">+961 (LB)</option>
+                                <option value="+218">+218 (LY)</option>
+                                <option value="+212">+212 (MA)</option>
+                                <option value="+234">+234 (NG)</option>
+                                <option value="+968">+968 (OM)</option>
+                                <option value="+970">+970 (PS)</option>
+                                <option value="+974">+974 (QA)</option>
+                                <option value="+966">+966 (SA)</option>
+                                <option value="+27">+27 (ZA)</option>
+                                <option value="+249">+249 (SD)</option>
+                                <option value="+216">+216 (TN)</option>
+                                <option value="+967">+967 (YE)</option>
+                                <option value="+254">+254 (KE)</option>
+                            </optgroup>
+                            <optgroup label="Америка">
+                                <option value="+54">+54 (AR)</option>
+                                <option value="+591">+591 (BO)</option>
+                                <option value="+55">+55 (BR)</option>
+                                <option value="+56">+56 (CL)</option>
+                                <option value="+57">+57 (CO)</option>
+                                <option value="+506">+506 (CR)</option>
+                                <option value="+53">+53 (CU)</option>
+                                <option value="+593">+593 (EC)</option>
+                                <option value="+502">+502 (GT)</option>
+                                <option value="+504">+504 (HN)</option>
+                                <option value="+52">+52 (MX)</option>
+                                <option value="+505">+505 (NI)</option>
+                                <option value="+507">+507 (PA)</option>
+                                <option value="+595">+595 (PY)</option>
+                                <option value="+51">+51 (PE)</option>
+                                <option value="+597">+597 (SR)</option>
+                                <option value="+598">+598 (UY)</option>
+                                <option value="+58">+58 (VE)</option>
+                            </optgroup>
+                        </select>
+                        <input class="yoga-form__input yoga-form__input--phone-national" type="tel" id="yogaPhoneNational" autocomplete="tel-national" inputmode="tel" aria-describedby="yogaPhoneErr">
+                    </div>
+                    <input type="hidden" id="yogaPhone" name="phone" value="">
+                    <span id="yogaPhoneErr" class="yoga-form__error-text" role="alert"></span>
+                </div>
+                <div class="yoga-form__row">
+                    <label class="yoga-form__label" for="yogaEmail">Email <span class="yoga-form__label-hint">(если хотите получать от нас рассылки о скидках и акциях)</span></label>
+                    <input class="yoga-form__input" type="email" id="yogaEmail" name="email" autocomplete="email" maxlength="254" inputmode="email">
+                    <span id="yogaEmailErr" class="yoga-form__error-text" role="alert"></span>
+                </div>
+                <div class="yoga-form__row yoga-form__row--split">
+                    <div class="yoga-form__row-inner">
+                        <label class="yoga-form__label" for="yogaArrivalDate">Дата заезда <span class="yoga-form__label-hint">(необязательно)</span></label>
+                        <input class="yoga-form__input" type="date" id="yogaArrivalDate" name="preferred_date" autocomplete="off">
+                    </div>
+                    <div class="yoga-form__row-inner">
+                        <label class="yoga-form__label" for="yogaDepartureDate">Дата выезда <span class="yoga-form__label-hint">(необязательно)</span></label>
+                        <input class="yoga-form__input" type="date" id="yogaDepartureDate" name="departure_date" autocomplete="off">
+                    </div>
+                </div>
+                <div class="yoga-form__row">
+{{#if guests}}
+                    <label class="yoga-form__label" for="yogaGuestCount">Количество человек <span class="yoga-form__label-hint">(примерно, необязательно)</span></label>
+                    <input class="yoga-form__input" type="number" id="yogaGuestCount" name="guest_count" min="1" max="999" step="1" inputmode="numeric" placeholder="Например, 12">
+                </div>
+
+                <div class="yoga-form__row">
+{{/if}}
+                    <label class="yoga-form__label" for="yogaComment">Комментарий (необязательно)</label>
+                    <textarea class="yoga-form__textarea" id="yogaComment" name="comment" maxlength="2000" rows="3"></textarea>
+                </div>
+
+                <div id="yogaTurnstileWidget" class="yoga-form__turnstile" role="group" aria-label="Проверка «Я не робот»"></div>
+
+
+                <label class="yoga-form__checkbox">
+                    <input type="checkbox" id="yogaConsent" name="consent" value="true" required>
+                    <span>Я согласен с <button type="button" class="js-open-yoga-privacy yoga-form__privacy-btn">политикой конфиденциальности</button>, <button type="button" class="js-open-yoga-offer yoga-form__privacy-btn">публичной офертой</button> и <button type="button" class="js-open-yoga-cancellation yoga-form__privacy-btn">условиями отмены бронирования</button></span>
+                </label>
+
+                <button type="submit" class="btn-yoga-primary btn-yoga-primary--block" id="yogaSubmitBtn">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+</section>

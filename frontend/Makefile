@@ -10,7 +10,7 @@ PORT ?= 8765
 # Корень репозитория (frontend/Makefile → на уровень выше)
 GIT_ROOT := $(abspath $(CURDIR)/..)
 
-.PHONY: pull sync deploy-dev css build watch serve run stop-port clean build-prod hash check \
+.PHONY: pull sync deploy-dev css build watch serve run stop-port clean build-prod pages hash check \
         yoga-css yoga-watch yoga-build-prod build-all yoga-clean \
         yoga-webp yoga-beach-variants yoga-large-webp yoga-hero-variants help
 
@@ -26,8 +26,13 @@ sync: pull build-all
 deploy-dev:
 	$(MAKE) -C $(GIT_ROOT) deploy-dev
 
-# Собрать yoga.css и проставить версии кэша во всех HTML (по умолчанию)
-build: css hash
+# Собрать yoga.css, общие блоки страниц и версии кэша (по умолчанию)
+build: css
+	@python3 scripts/build_pages.py build
+
+# Общие блоки (шапка аналитики, формы, модалки документов, подвал…) из partials/ в страницы
+pages:
+	@python3 scripts/build_pages.py pages
 
 # Только yoga.css из SCSS
 css yoga-css:
@@ -141,7 +146,8 @@ help:
 	@echo "Satva Landing — команды:"
 	@echo ""
 	@echo "  Йога-тур (index.html):"
-	@echo "    make / make build    — yoga.css из SCSS + версии кэша (?v=хэш) во всех HTML"
+	@echo "    make / make build    — yoga.css + общие блоки из partials/ + версии кэша (?v=хэш)"
+	@echo "    make pages           — только общие блоки из partials/"
 	@echo "    make css             — только yoga.css"
 	@echo "    make hash            — только версии кэша"
 	@echo "    make check           — проверить, что всё собрано (перед коммитом)"
