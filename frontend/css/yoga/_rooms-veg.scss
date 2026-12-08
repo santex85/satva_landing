@@ -222,11 +222,11 @@
     }
 }
 
-#yogaTurnstileWidgetRecipes:empty {
+.yoga-recipes__captcha:empty {
     display: none;
 }
 
-#yogaRecipesForm .yoga-form__input.is-invalid {
+.yoga-recipes__form .yoga-form__input.is-invalid {
     border-color: $color-error-strong;
 }
 

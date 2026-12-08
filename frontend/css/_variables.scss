@@ -115,6 +115,11 @@ $space-section: clamp(60px, 8vw, 100px);
 $space-header-bottom: clamp(32px, 4vw, 48px);
 $space-h: 24px;
 
+// Непрозрачная шапка на телефоне (yoga-header--solid, /veg/): не сжимается при прокрутке
+$header-height-solid-mobile: 96px;
+// Фото в шаге-экране (sv-screen__fill) не сжимается ниже этого
+$screen-photo-min: 120px;
+
 $container-base: 900px;
 $container-wide: 1200px;
 $container-narrow: 720px;

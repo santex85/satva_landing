@@ -1869,17 +1869,17 @@ section[id^=yoga] h2 {
   line-height: 1.45;
 }
 
-#yoga-pricing-summer:checked ~ .yoga-pricing__tabs label[for=yoga-pricing-summer],
-#yoga-pricing-autumn:checked ~ .yoga-pricing__tabs label[for=yoga-pricing-autumn],
-#yoga-pricing-winter:checked ~ .yoga-pricing__tabs label[for=yoga-pricing-winter] {
+.yoga-pricing__radio--summer:checked ~ .yoga-pricing__tabs label[for=yoga-pricing-summer],
+.yoga-pricing__radio--autumn:checked ~ .yoga-pricing__tabs label[for=yoga-pricing-autumn],
+.yoga-pricing__radio--winter:checked ~ .yoga-pricing__tabs label[for=yoga-pricing-winter] {
   background: #0f4c5c;
   border-color: #0f4c5c;
   color: #ffffff;
 }
 
-#yoga-pricing-summer:checked ~ .yoga-pricing__panels .yoga-pricing__panel--summer,
-#yoga-pricing-autumn:checked ~ .yoga-pricing__panels .yoga-pricing__panel--autumn,
-#yoga-pricing-winter:checked ~ .yoga-pricing__panels .yoga-pricing__panel--winter {
+.yoga-pricing__radio--summer:checked ~ .yoga-pricing__panels .yoga-pricing__panel--summer,
+.yoga-pricing__radio--autumn:checked ~ .yoga-pricing__panels .yoga-pricing__panel--autumn,
+.yoga-pricing__radio--winter:checked ~ .yoga-pricing__panels .yoga-pricing__panel--winter {
   display: block;
 }
 
@@ -4662,7 +4662,7 @@ html.satva-consent-modal-open {
   overflow: hidden;
 }
 
-#booking.yoga-form__anchor {
+.yoga-form__anchor {
   display: block;
   height: 0;
   overflow: hidden;
@@ -4900,11 +4900,11 @@ html.satva-consent-modal-open {
   }
 }
 
-#yogaTurnstileWidgetRecipes:empty {
+.yoga-recipes__captcha:empty {
   display: none;
 }
 
-#yogaRecipesForm .yoga-form__input.is-invalid {
+.yoga-recipes__form .yoga-form__input.is-invalid {
   border-color: #dc3545;
 }
 
@@ -5097,6 +5097,51 @@ html.satva-consent-modal-open {
 }
 
 @media (max-width: 768px) {
+  .sv-screens .sv-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - 96px);
+    min-height: calc(100lvh - 96px);
+  }
+  .sv-screens .sv-screen--top {
+    justify-content: flex-start;
+  }
+  .sv-screens .sv-screen__column {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    min-height: 0;
+  }
+  .sv-screens .sv-screen__column--top {
+    justify-content: flex-start;
+  }
+  .sv-screens .sv-screen__fill {
+    flex: 1 1 0;
+    align-self: stretch;
+    min-height: 120px;
+    max-height: 100vw;
+    aspect-ratio: auto;
+  }
+  .sv-screens .sv-screen__fill picture,
+  .sv-screens .sv-screen__fill img,
+  .sv-screens .sv-screen__fill video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+@media (max-width: 768px) {
+  .sv-screens .sv-section-title {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 768px) {
   html.veg-page {
     --veg-text: 16px;
   }
@@ -5111,15 +5156,15 @@ html.satva-consent-modal-open {
   }
   .veg-page .yoga-beach,
   .veg-page .yoga-food,
-  .veg-page #hotelChef {
+  .veg-page .yoga-program--chef {
     padding-top: 32px;
   }
   .veg-page .yoga-food__lead,
   .veg-page .yoga-food__photos--stack .yoga-food__photo,
   .veg-page .yoga-beach__photo,
-  .veg-page #hotelChef .yoga-program__photo,
-  .veg-page #hotelAmenities .yoga-program__photo,
-  .veg-page #hotelYoga .yoga-program__photo {
+  .veg-page .yoga-program--chef .yoga-program__photo,
+  .veg-page .yoga-program--amenities .yoga-program__photo,
+  .veg-page .yoga-program--yoga .yoga-program__photo {
     margin-left: -24px;
     margin-right: -24px;
     border-radius: 0;
@@ -5137,150 +5182,137 @@ html.satva-consent-modal-open {
   .veg-page .yoga-rooms-gallery__stage-wrap {
     border-radius: 0;
   }
-  .veg-page #yogaRooms,
-  .veg-page #yogaBeach {
+  .veg-page .yoga-rooms-veg--intro,
+  .veg-page .yoga-beach {
     padding-top: 24px;
   }
-  .veg-page #yogaRooms .yoga-rooms-veg__title,
-  .veg-page #yogaBeach .yoga-beach__heading {
-    font-size: 24px;
-    line-height: 1.2;
+  .veg-page .yoga-rooms-veg--intro .yoga-rooms-veg__title,
+  .veg-page .yoga-beach .yoga-beach__heading {
     margin-bottom: 24px;
   }
-  .veg-page #yogaRooms {
+  .veg-page .yoga-rooms-veg--intro {
     padding-bottom: 24px;
   }
-  .veg-page #yogaRooms .yoga-rooms-veg__caption {
+  .veg-page .yoga-rooms-veg--intro .yoga-rooms-veg__caption {
     margin: 14px 0 0;
     font-size: 1rem;
     line-height: 1.35;
   }
-  .veg-page #yogaRooms .yoga-rooms-veg__text {
+  .veg-page .yoga-rooms-veg--intro .yoga-rooms-veg__text {
     margin: 14px 0 0;
   }
-  .veg-page #yogaRooms .yoga-rooms-veg__text p {
+  .veg-page .yoga-rooms-veg--intro .yoga-rooms-veg__text p {
     font-size: var(--veg-text);
     line-height: 1.55;
     margin-bottom: 10px;
   }
-  .veg-page #yogaRooms .yoga-rooms-veg__text p:last-child {
+  .veg-page .yoga-rooms-veg--intro .yoga-rooms-veg__text p:last-child {
     margin-bottom: 0;
   }
-  .veg-page #yogaBeach {
+  .veg-page .yoga-beach {
     padding-bottom: 24px;
   }
-  .veg-page #yogaBeach .yoga-beach__intro {
+  .veg-page .yoga-beach .yoga-beach__intro {
     margin-bottom: 20px;
     font-size: var(--veg-text);
     line-height: 1.5;
   }
-  .veg-page #yogaBeach .yoga-beach__block {
+  .veg-page .yoga-beach .yoga-beach__block {
     gap: 20px;
   }
-  .veg-page #yogaBeach .yoga-beach__photo {
+  .veg-page .yoga-beach .yoga-beach__photo {
     aspect-ratio: 3/2;
   }
-  .veg-page #yogaBeach .yoga-beach__text .yoga-beach__lead {
+  .veg-page .yoga-beach .yoga-beach__text .yoga-beach__lead {
     font-size: var(--veg-text);
     line-height: 1.45;
     margin-bottom: 10px;
   }
-  .veg-page #yogaBeach .yoga-beach__list li {
+  .veg-page .yoga-beach .yoga-beach__list li {
     font-size: var(--veg-text);
     line-height: 1.4;
     margin-bottom: 6px;
   }
-  .veg-page #yogaFood,
-  .veg-page #yogaBookFast,
-  .veg-page #hotelChef,
-  .veg-page #yogaRecipes,
-  .veg-page #hotelAmenities,
-  .veg-page #hotelYoga {
+  .veg-page .yoga-food,
+  .veg-page .yoga-book-fast,
+  .veg-page .yoga-program--chef,
+  .veg-page .yoga-recipes,
+  .veg-page .yoga-program--amenities,
+  .veg-page .yoga-program--yoga {
     padding-top: 24px;
   }
-  .veg-page #yogaFood h2,
-  .veg-page #yogaRoomTypes h2,
-  .veg-page #yogaBookFast h2,
-  .veg-page #hotelChef h2,
-  .veg-page #yogaRecipes h2,
-  .veg-page #hotelAmenities h2,
-  .veg-page #hotelYoga h2,
-  .veg-page .yoga-activities__text h2 {
-    font-size: 24px;
-    line-height: 1.2;
-  }
-  .veg-page #yogaFood .yoga-food__text p,
-  .veg-page #hotelChef .yoga-program__text p,
-  .veg-page #hotelAmenities .yoga-program__text p,
-  .veg-page #hotelYoga .yoga-program__text p,
-  .veg-page #yogaRecipes .yoga-recipes__text,
+  .veg-page .yoga-food .yoga-food__text p,
+  .veg-page .yoga-program--chef .yoga-program__text p,
+  .veg-page .yoga-program--amenities .yoga-program__text p,
+  .veg-page .yoga-program--yoga .yoga-program__text p,
+  .veg-page .yoga-recipes .yoga-recipes__text,
   .veg-page .yoga-activities__text p {
     font-size: var(--veg-text);
     line-height: 1.55;
   }
-  .veg-page #hotelAmenities .yoga-program__list li,
-  .veg-page #hotelYoga .yoga-program__list li {
+  .veg-page .yoga-program--amenities .yoga-program__list li,
+  .veg-page .yoga-program--yoga .yoga-program__list li {
     font-size: var(--veg-text);
     line-height: 1.4;
     margin-bottom: 6px;
   }
-  .veg-page #yogaFood .yoga-food__container {
+  .veg-page .yoga-food .yoga-food__container {
     gap: 20px;
   }
-  .veg-page #yogaFood .yoga-food__heading {
+  .veg-page .yoga-food .yoga-food__heading {
     margin-bottom: 0;
   }
-  .veg-page #yogaFood .yoga-food__text p {
+  .veg-page .yoga-food .yoga-food__text p {
     margin-bottom: 10px;
   }
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo {
+  .veg-page .yoga-food .yoga-food__photos--stack .yoga-food__photo {
     aspect-ratio: 7/4;
   }
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo picture,
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo img {
+  .veg-page .yoga-food .yoga-food__photos--stack .yoga-food__photo picture,
+  .veg-page .yoga-food .yoga-food__photos--stack .yoga-food__photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .veg-page #yogaRecipes .yoga-rooms-veg__title {
+  .veg-page .yoga-recipes .yoga-rooms-veg__title {
     margin-bottom: 24px;
   }
-  .veg-page #hotelChef .yoga-program__header--top,
-  .veg-page #hotelAmenities .yoga-program__header--top,
-  .veg-page #hotelYoga .yoga-program__header--top {
+  .veg-page .yoga-program--chef .yoga-program__header--top,
+  .veg-page .yoga-program--amenities .yoga-program__header--top,
+  .veg-page .yoga-program--yoga .yoga-program__header--top {
     margin-bottom: 24px;
   }
-  .veg-page #hotelChef .yoga-program__photo--portrait {
+  .veg-page .yoga-program--chef .yoga-program__photo--portrait {
     aspect-ratio: 1/1;
   }
-  .veg-page #hotelChef .yoga-program__block,
-  .veg-page #hotelAmenities .yoga-program__block,
-  .veg-page #hotelYoga .yoga-program__block {
+  .veg-page .yoga-program--chef .yoga-program__block,
+  .veg-page .yoga-program--amenities .yoga-program__block,
+  .veg-page .yoga-program--yoga .yoga-program__block {
     gap: 20px;
   }
-  .veg-page #yogaRecipes .yoga-recipes__text {
+  .veg-page .yoga-recipes .yoga-recipes__text {
     margin-top: 20px;
   }
-  .veg-page #yogaRecipes .yoga-recipes__action {
+  .veg-page .yoga-recipes .yoga-recipes__action {
     margin-top: 20px;
   }
-  .veg-page #yogaRecipes {
+  .veg-page .yoga-recipes {
     padding-bottom: 24px;
   }
-  .veg-page #hotelAmenities .yoga-program__photo,
-  .veg-page #hotelYoga .yoga-program__photo {
+  .veg-page .yoga-program--amenities .yoga-program__photo,
+  .veg-page .yoga-program--yoga .yoga-program__photo {
     aspect-ratio: 3/2;
   }
-  .veg-page #hotelAmenities .yoga-program__text p,
-  .veg-page #hotelYoga .yoga-program__text p {
+  .veg-page .yoga-program--amenities .yoga-program__text p,
+  .veg-page .yoga-program--yoga .yoga-program__text p {
     margin-bottom: 12px;
   }
   .veg-page .yoga-activities {
     padding-left: 0;
     padding-right: 0;
   }
-  .veg-page #hotelActivities,
-  .veg-page #hotelPools {
+  .veg-page .yoga-activities--excursions,
+  .veg-page .yoga-activities--pools {
     padding-bottom: 0;
   }
   .veg-page .yoga-activities__block {
@@ -5308,257 +5340,116 @@ html.satva-consent-modal-open {
   }
 }
 @media (max-width: 768px) {
-  .veg-page #yogaFood,
-  .veg-page #yogaRoomTypes,
-  .veg-page #hotelActivities {
+  .veg-page .yoga-food,
+  .veg-page .yoga-room-types,
+  .veg-page .yoga-activities--excursions {
     scroll-snap-align: none;
   }
-  .veg-page #yogaFood .yoga-food__intro,
-  .veg-page #yogaRoomTypes .yoga-rooms-veg__title,
+  .veg-page .yoga-food .yoga-food__intro,
+  .veg-page .yoga-room-types .yoga-rooms-veg__title,
   .veg-page .yoga-activities__block {
     scroll-snap-align: start;
   }
   .veg-page body > section,
   .veg-page .yoga-sea-band > section,
   .veg-page .yoga-site-footer,
-  .veg-page #yogaFood .yoga-food__intro,
-  .veg-page #yogaFood .yoga-food__plates,
-  .veg-page #yogaRoomTypes .yoga-rooms-veg__title,
+  .veg-page .yoga-food .yoga-food__intro,
+  .veg-page .yoga-food .yoga-food__plates,
+  .veg-page .yoga-room-types .yoga-rooms-veg__title,
   .veg-page .yoga-room-type,
-  .veg-page #yogaIncludes .yoga-includes__step,
+  .veg-page .yoga-includes .yoga-includes__step,
   .veg-page .yoga-activities__block,
-  .veg-page #yogaReviews .yoga-reviews__step {
+  .veg-page .yoga-reviews .yoga-reviews__step {
     scroll-snap-stop: always;
   }
-  .veg-page #yogaRooms {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
-  }
-  .veg-page #yogaRooms .yoga-rooms-veg__container {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
-  }
-  .veg-page #yogaRooms .yoga-rooms-veg__lead {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #yogaRooms .yoga-rooms-veg__lead picture,
-  .veg-page #yogaRooms .yoga-rooms-veg__lead img,
-  .veg-page #yogaRooms .yoga-rooms-veg__lead video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #yogaBeach {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
-  }
-  .veg-page #yogaBeach .yoga-beach__container {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
-  }
-  .veg-page #yogaBeach .yoga-beach__block {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
+  .veg-page .yoga-beach .yoga-beach__block {
     gap: 20px;
   }
-  .veg-page #yogaBeach .yoga-beach__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #yogaBeach .yoga-beach__photo picture,
-  .veg-page #yogaBeach .yoga-beach__photo img,
-  .veg-page #yogaBeach .yoga-beach__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #yogaFood {
+  .veg-page .yoga-food {
     padding-top: 0;
     padding-bottom: 0;
   }
-  .veg-page #yogaFood .yoga-food__container {
+  .veg-page .yoga-food .yoga-food__container {
     gap: 0;
   }
-  .veg-page #yogaFood .yoga-food__intro {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
+  .veg-page .yoga-food .yoga-food__intro {
     gap: 20px;
     padding: 24px 0;
   }
-  .veg-page #yogaFood .yoga-food__lead {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #yogaFood .yoga-food__lead picture,
-  .veg-page #yogaFood .yoga-food__lead img,
-  .veg-page #yogaFood .yoga-food__lead video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #yogaFood .yoga-food__intro h2 {
+  .veg-page .yoga-food .yoga-food__intro h2 {
     margin-bottom: 4px;
   }
-  .veg-page #yogaFood .yoga-food__plates {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
+  .veg-page .yoga-food .yoga-food__plates {
     justify-content: stretch;
     scroll-snap-align: start;
   }
-  .veg-page #yogaFood .yoga-food__photos--stack {
+  .veg-page .yoga-food .yoga-food__photos--stack {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     min-height: 0;
   }
-  .veg-page #yogaFood .yoga-food__note {
+  .veg-page .yoga-food .yoga-food__note {
     padding: 16px 0 20px;
   }
-  .veg-page #yogaFood .yoga-food__note p {
+  .veg-page .yoga-food .yoga-food__note p {
     margin: 0;
   }
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo picture,
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo img,
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo {
+  .veg-page .yoga-food .yoga-food__photos--stack .yoga-food__photo {
     min-height: 100px;
   }
-  .veg-page #yogaFood .yoga-food__photos--stack .yoga-food__photo .yoga-food__zoom {
+  .veg-page .yoga-food .yoga-food__photos--stack .yoga-food__photo .yoga-food__zoom {
     display: block;
     width: 100%;
     height: 100%;
   }
-  .veg-page #yogaRoomTypes {
+  .veg-page .yoga-room-types {
     padding-top: 0;
     padding-bottom: 0;
   }
-  .veg-page #yogaRoomTypes .yoga-rooms-veg__title {
+  .veg-page .yoga-room-types .yoga-rooms-veg__title {
     margin: 0;
     padding: 24px 0;
     line-height: 29px;
     white-space: nowrap;
   }
-  .veg-page #yogaMassage {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
+  .veg-page .yoga-massage {
     justify-content: flex-start;
     padding-top: 0;
     padding-bottom: 0;
     box-sizing: border-box;
   }
-  .veg-page #yogaMassage .yoga-rooms-veg__container {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
+  .veg-page .yoga-massage .yoga-rooms-veg__container {
     justify-content: flex-start;
   }
-  .veg-page #yogaMassage .yoga-rooms-veg__title {
+  .veg-page .yoga-massage .yoga-rooms-veg__title {
     margin: 0;
     padding: 24px 0;
     line-height: 1.2;
     text-wrap: balance;
   }
-  .veg-page #yogaMassage .yoga-massage__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #yogaMassage .yoga-massage__photo picture,
-  .veg-page #yogaMassage .yoga-massage__photo img,
-  .veg-page #yogaMassage .yoga-massage__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #yogaMassage .yoga-massage__photo {
+  .veg-page .yoga-massage .yoga-massage__photo {
     max-height: none;
     margin-left: -24px;
     margin-right: -24px;
     max-width: none;
     border-radius: 0;
   }
-  .veg-page #yogaMassage .yoga-massage__text {
+  .veg-page .yoga-massage .yoga-massage__text {
     margin: 0;
     padding: 20px 0 24px;
   }
-  .veg-page #yogaMassage .yoga-massage__text p {
+  .veg-page .yoga-massage .yoga-massage__text p {
     font-size: var(--veg-text);
     line-height: 1.5;
     margin-bottom: 10px;
   }
-  .veg-page #yogaMassage .yoga-massage__text .yoga-program__list li {
+  .veg-page .yoga-massage .yoga-massage__text .yoga-program__list li {
     font-size: var(--veg-text);
     line-height: 1.4;
     margin-bottom: 6px;
   }
   .veg-page .yoga-room-type {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
     justify-content: flex-start;
     padding: 24px 0;
     box-sizing: border-box;
@@ -5572,21 +5463,6 @@ html.satva-consent-modal-open {
   }
   .veg-page .yoga-room-type__name {
     margin: 0 0 24px;
-  }
-  .veg-page .yoga-room-type__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page .yoga-room-type__photo picture,
-  .veg-page .yoga-room-type__photo img,
-  .veg-page .yoga-room-type__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
   .veg-page .yoga-room-type__photo {
     margin-left: -24px;
@@ -5604,35 +5480,30 @@ html.satva-consent-modal-open {
   .veg-page .yoga-sea-band {
     padding-top: 0;
   }
-  .veg-page #yogaIncludes {
+  .veg-page .yoga-includes {
     margin-top: 0;
     scroll-snap-align: none;
   }
-  .veg-page #yogaIncludes .yoga-includes__list li {
+  .veg-page .yoga-includes .yoga-includes__list li {
     font-size: var(--veg-text);
     line-height: 1.4;
   }
-  .veg-page #yogaIncludes .yoga-includes__step {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
+  .veg-page .yoga-includes .yoga-includes__step {
     justify-content: flex-start;
     padding: 24px 0;
     margin-top: 0;
     box-sizing: border-box;
     scroll-snap-align: start;
   }
-  .veg-page #yogaReviews {
+  .veg-page .yoga-reviews {
     padding-top: 0;
     padding-bottom: 0;
     scroll-snap-align: none;
   }
-  .veg-page #yogaReviews .yoga-reviews__grid {
+  .veg-page .yoga-reviews .yoga-reviews__grid {
     display: block;
   }
-  .veg-page #yogaReviews .yoga-reviews__step {
+  .veg-page .yoga-reviews .yoga-reviews__step {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: minmax(0, calc((100vw - 48px - 12px) / 2 * 16 / 9)) auto;
@@ -5645,225 +5516,81 @@ html.satva-consent-modal-open {
     box-sizing: border-box;
     scroll-snap-align: start;
   }
-  .veg-page #yogaReviews .yoga-reviews__step.yoga-reviews__step--first {
+  .veg-page .yoga-reviews .yoga-reviews__step.yoga-reviews__step--first {
     grid-template-rows: auto minmax(0, calc((100vw - 48px - 12px) / 2 * 16 / 9)) auto;
   }
-  .veg-page #yogaReviews .yoga-reviews__header {
+  .veg-page .yoga-reviews .yoga-reviews__header {
     grid-row: 1;
     margin: 0 0 10px;
   }
-  .veg-page #yogaReviews .yoga-reviews__header h2 {
+  .veg-page .yoga-reviews .yoga-reviews__header h2 {
     margin-bottom: 8px;
   }
-  .veg-page #yogaReviews .yoga-reviews__header p:not(.yoga-chip-title) {
+  .veg-page .yoga-reviews .yoga-reviews__header p:not(.yoga-chip-title) {
     font-size: var(--veg-text);
     line-height: 1.45;
   }
-  .veg-page #yogaReviews .yoga-reviews__item {
+  .veg-page .yoga-reviews .yoga-reviews__item {
     display: contents;
   }
-  .veg-page #yogaReviews .yoga-reviews__card {
+  .veg-page .yoga-reviews .yoga-reviews__card {
     grid-row: 1;
     aspect-ratio: auto;
     height: 100%;
   }
-  .veg-page #yogaReviews .yoga-reviews__summary {
+  .veg-page .yoga-reviews .yoga-reviews__summary {
     grid-row: 2;
     font-size: 14px;
     line-height: 1.4;
   }
-  .veg-page #yogaReviews .yoga-reviews__step--first .yoga-reviews__card {
+  .veg-page .yoga-reviews .yoga-reviews__step--first .yoga-reviews__card {
     grid-row: 2;
   }
-  .veg-page #yogaReviews .yoga-reviews__step--first .yoga-reviews__summary {
+  .veg-page .yoga-reviews .yoga-reviews__step--first .yoga-reviews__summary {
     grid-row: 3;
   }
-  .veg-page #yogaBookFast {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
+  .veg-page .yoga-book-fast {
     justify-content: flex-start;
   }
-  .veg-page #yogaBookFast .yoga-rooms-veg__container {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
+  .veg-page .yoga-book-fast .yoga-rooms-veg__container {
     justify-content: flex-start;
   }
-  .veg-page #yogaBookFast .yoga-book-fast__head {
+  .veg-page .yoga-book-fast .yoga-book-fast__head {
     margin-bottom: 24px;
   }
-  .veg-page #yogaBookFast .yoga-book-fast__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #yogaBookFast .yoga-book-fast__photo picture,
-  .veg-page #yogaBookFast .yoga-book-fast__photo img,
-  .veg-page #yogaBookFast .yoga-book-fast__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #yogaBookFast .yoga-book-fast__photo {
+  .veg-page .yoga-book-fast .yoga-book-fast__photo {
     max-height: none;
   }
-  .veg-page #hotelChef {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
-  }
-  .veg-page #hotelChef .yoga-program__container,
-  .veg-page #hotelChef .yoga-program__block {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
+  .veg-page .yoga-program--chef .yoga-program__container,
+  .veg-page .yoga-program--chef .yoga-program__block {
     gap: 20px;
     justify-content: flex-start;
   }
-  .veg-page #hotelChef .yoga-program__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #hotelChef .yoga-program__photo picture,
-  .veg-page #hotelChef .yoga-program__photo img,
-  .veg-page #hotelChef .yoga-program__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #hotelChef .yoga-program__photo {
+  .veg-page .yoga-program--chef .yoga-program__photo {
     max-height: none;
   }
-  .veg-page #yogaRecipes {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
-  }
-  .veg-page #yogaRecipes .yoga-rooms-veg__container {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
-  }
-  .veg-page #yogaRecipes .yoga-recipes__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #yogaRecipes .yoga-recipes__photo picture,
-  .veg-page #yogaRecipes .yoga-recipes__photo img,
-  .veg-page #yogaRecipes .yoga-recipes__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #hotelAmenities,
-  .veg-page #hotelYoga {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
-  }
-  .veg-page #hotelAmenities .yoga-program__container,
-  .veg-page #hotelAmenities .yoga-program__block,
-  .veg-page #hotelYoga .yoga-program__container,
-  .veg-page #hotelYoga .yoga-program__block {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    min-height: 0;
+  .veg-page .yoga-program--amenities,
+  .veg-page .yoga-program--amenities .yoga-program__container,
+  .veg-page .yoga-program--amenities .yoga-program__block,
+  .veg-page .yoga-program--yoga .yoga-program__container,
+  .veg-page .yoga-program--yoga .yoga-program__block {
     gap: 20px;
   }
-  .veg-page #hotelAmenities .yoga-program__photo,
-  .veg-page #hotelYoga .yoga-program__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page #hotelAmenities .yoga-program__photo picture,
-  .veg-page #hotelAmenities .yoga-program__photo img,
-  .veg-page #hotelAmenities .yoga-program__photo video,
-  .veg-page #hotelYoga .yoga-program__photo picture,
-  .veg-page #hotelYoga .yoga-program__photo img,
-  .veg-page #hotelYoga .yoga-program__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #hotelYoga,
-  .veg-page #hotelYoga .yoga-program__container,
-  .veg-page #hotelYoga .yoga-program__block {
+  .veg-page .yoga-program--amenities .yoga-program__photo,
+  .veg-page .yoga-program--yoga,
+  .veg-page .yoga-program--yoga .yoga-program__container,
+  .veg-page .yoga-program--yoga .yoga-program__block {
     justify-content: flex-start;
   }
   .veg-page .yoga-activities__block {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
     justify-content: flex-start;
   }
-  .veg-page .yoga-activities__photo {
-    flex: 1 1 0;
-    align-self: stretch;
-    min-height: 120px;
-    max-height: 100vw;
-    aspect-ratio: auto;
-  }
-  .veg-page .yoga-activities__photo picture,
-  .veg-page .yoga-activities__photo img,
-  .veg-page .yoga-activities__photo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .veg-page #yogaCalc {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 96px);
-    min-height: calc(100lvh - 96px);
+  .veg-page .yoga-calc {
     justify-content: flex-start;
     padding: 24px 24px;
     box-sizing: border-box;
   }
-  .veg-page #yogaCalc .yoga-rooms-veg__title {
+  .veg-page .yoga-calc .yoga-rooms-veg__title {
     margin: 0 0 24px;
   }
   .veg-page .yoga-activities__photo.yoga-activities__photo--video {
@@ -5888,88 +5615,88 @@ html.satva-consent-modal-open {
   html.veg-page {
     --veg-text: 15px;
   }
-  .veg-page #hotelAmenities,
-  .veg-page #hotelYoga {
+  .veg-page .yoga-program--amenities,
+  .veg-page .yoga-program--yoga {
     padding-top: 16px;
     padding-bottom: 12px;
   }
-  .veg-page #hotelAmenities .yoga-program__header--top,
-  .veg-page #hotelYoga .yoga-program__header--top {
+  .veg-page .yoga-program--amenities .yoga-program__header--top,
+  .veg-page .yoga-program--yoga .yoga-program__header--top {
     margin-bottom: 12px;
   }
-  .veg-page #hotelAmenities .yoga-program__block,
-  .veg-page #hotelYoga .yoga-program__block {
+  .veg-page .yoga-program--amenities .yoga-program__block,
+  .veg-page .yoga-program--yoga .yoga-program__block {
     gap: 12px;
   }
-  .veg-page #hotelAmenities .yoga-program__text p,
-  .veg-page #hotelYoga .yoga-program__text p {
+  .veg-page .yoga-program--amenities .yoga-program__text p,
+  .veg-page .yoga-program--yoga .yoga-program__text p {
     margin-bottom: 8px;
   }
-  .veg-page #hotelAmenities .yoga-program__list li,
-  .veg-page #hotelYoga .yoga-program__list li {
+  .veg-page .yoga-program--amenities .yoga-program__list li,
+  .veg-page .yoga-program--yoga .yoga-program__list li {
     margin-bottom: 3px;
   }
-  .veg-page #yogaReviews .yoga-reviews__step {
+  .veg-page .yoga-reviews .yoga-reviews__step {
     padding-top: 16px;
     padding-bottom: 16px;
   }
-  .veg-page #yogaReviews .yoga-reviews__summary {
+  .veg-page .yoga-reviews .yoga-reviews__summary {
     font-size: 13px;
   }
-  .veg-page #yogaIncludes .yoga-includes__step {
+  .veg-page .yoga-includes .yoga-includes__step {
     padding-top: 16px;
     padding-bottom: 16px;
   }
-  .veg-page #yogaIncludes .yoga-includes__heading {
+  .veg-page .yoga-includes .yoga-includes__heading {
     margin-bottom: 14px;
   }
-  .veg-page #yogaIncludes .yoga-includes__panel {
+  .veg-page .yoga-includes .yoga-includes__panel {
     padding: 16px 16px 14px;
   }
-  .veg-page #yogaIncludes .yoga-includes__list li {
+  .veg-page .yoga-includes .yoga-includes__list li {
     margin-bottom: 7px;
   }
 }
 @media (max-width: 768px) {
-  .veg-page #hotelAmenities .yoga-program__photo,
-  .veg-page #hotelYoga .yoga-program__photo {
+  .veg-page .yoga-program--amenities .yoga-program__photo,
+  .veg-page .yoga-program--yoga .yoga-program__photo {
     min-height: 56vw;
   }
-  .veg-page #hotelAmenities .yoga-program__photo {
+  .veg-page .yoga-program--amenities .yoga-program__photo {
     min-height: 50vw;
   }
 }
 @media (max-width: 340px) {
-  .veg-page #yogaFood .yoga-food__intro {
+  .veg-page .yoga-food .yoga-food__intro {
     gap: 12px;
     padding-top: 16px;
     padding-bottom: 16px;
   }
-  .veg-page #yogaFood .yoga-food__intro .yoga-food__text p {
+  .veg-page .yoga-food .yoga-food__intro .yoga-food__text p {
     font-size: 14px;
     line-height: 1.45;
     margin-bottom: 6px;
   }
-  .veg-page #yogaFood .yoga-food__lead {
+  .veg-page .yoga-food .yoga-food__lead {
     min-height: 100px;
   }
-  .veg-page #yogaIncludes {
+  .veg-page .yoga-includes {
     padding-left: 16px;
     padding-right: 16px;
   }
-  .veg-page #yogaIncludes .yoga-includes__heading {
+  .veg-page .yoga-includes .yoga-includes__heading {
     font-size: 24px;
   }
-  .veg-page #yogaIncludes .yoga-includes__panel {
+  .veg-page .yoga-includes .yoga-includes__panel {
     padding-left: 14px;
     padding-right: 12px;
   }
-  .veg-page #yogaIncludes .yoga-includes__list li {
+  .veg-page .yoga-includes .yoga-includes__list li {
     font-size: 14px;
   }
 }
 .veg-page .yoga-sea-band[hidden],
-.veg-page #hotelAmenities[hidden],
+.veg-page .yoga-program--amenities[hidden],
 .veg-page .yoga-header__nav a[hidden] {
   display: none !important;
 }

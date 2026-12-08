@@ -113,17 +113,17 @@
     }
 }
 
-#yoga-pricing-summer:checked ~ .yoga-pricing__tabs label[for='yoga-pricing-summer'],
-#yoga-pricing-autumn:checked ~ .yoga-pricing__tabs label[for='yoga-pricing-autumn'],
-#yoga-pricing-winter:checked ~ .yoga-pricing__tabs label[for='yoga-pricing-winter'] {
+.yoga-pricing__radio--summer:checked ~ .yoga-pricing__tabs label[for='yoga-pricing-summer'],
+.yoga-pricing__radio--autumn:checked ~ .yoga-pricing__tabs label[for='yoga-pricing-autumn'],
+.yoga-pricing__radio--winter:checked ~ .yoga-pricing__tabs label[for='yoga-pricing-winter'] {
     background: $color-primary;
     border-color: $color-primary;
     color: $color-white;
 }
 
-#yoga-pricing-summer:checked ~ .yoga-pricing__panels .yoga-pricing__panel--summer,
-#yoga-pricing-autumn:checked ~ .yoga-pricing__panels .yoga-pricing__panel--autumn,
-#yoga-pricing-winter:checked ~ .yoga-pricing__panels .yoga-pricing__panel--winter {
+.yoga-pricing__radio--summer:checked ~ .yoga-pricing__panels .yoga-pricing__panel--summer,
+.yoga-pricing__radio--autumn:checked ~ .yoga-pricing__panels .yoga-pricing__panel--autumn,
+.yoga-pricing__radio--winter:checked ~ .yoga-pricing__panels .yoga-pricing__panel--winter {
     display: block;
 }
 

@@ -1,0 +1,64 @@
+@use '../core' as *;
+
+// Страница «экранами» на телефоне: каждый шаг свайпа — ровно один экран.
+// Включается классом sv-screens на <html> (сейчас — /veg/). Новая секция становится
+// экраном без правил в CSS — только классами в разметке:
+//
+//   <section class="… sv-screen">                     — шаг на весь экран, содержимое по центру
+//   <section class="… sv-screen sv-screen--top">      — то же, содержимое прижато к верху
+//       <div class="…__container sv-screen__column">  — промежуточная обёртка тянется по высоте шага
+//           <h2 class="sv-section-title">…</h2>
+//           <figure class="…__photo sv-screen__fill"> — фото забирает свободное место
+//
+// Шаг = высота экрана минус шапка. lvh (с 14.11.2026): экран со спрятанной адресной строкой —
+// пока листаешь вниз, строка спрятана, и с svh под шагом оставалась полоса ~56px; lvh не
+// меняется, когда строка прячется, поэтому без дёрганья. Заголовок и текст своего размера,
+// фото растягивается или сжимается. На очень маленьком экране фото не меньше
+// $screen-photo-min — тогда шаг чуть выше экрана и долистывается.
+@media (max-width: 768px) {
+    .sv-screens {
+        .sv-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: calc(100vh - #{$header-height-solid-mobile});
+            min-height: calc(100lvh - #{$header-height-solid-mobile});
+        }
+
+        .sv-screen--top {
+            justify-content: flex-start;
+        }
+
+        .sv-screen__column {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: stretch;
+            width: 100%;
+            min-height: 0;
+        }
+
+        .sv-screen__column--top {
+            justify-content: flex-start;
+        }
+
+        // Не выше квадрата, чтобы не резать кадр по бокам
+        .sv-screen__fill {
+            flex: 1 1 0;
+            align-self: stretch;
+            min-height: $screen-photo-min;
+            max-height: 100vw;
+            aspect-ratio: auto;
+
+            picture,
+            img,
+            video {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+}

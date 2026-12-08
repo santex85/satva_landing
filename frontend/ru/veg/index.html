@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="veg-page">
+<html lang="ru" class="veg-page sv-screens">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=b427c315" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=b427c315"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=917af0bb" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=917af0bb"></noscript>
     <!-- @partial head-scripts -->
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
@@ -246,10 +246,10 @@
     </section>
 
     <!-- 02a-0. Размещение (сразу после Hero): заголовок, фото на закате, текст -->
-    <section id="yogaRooms" class="yoga-rooms-veg" aria-labelledby="yogaRoomsTitle">
-        <div class="yoga-rooms-veg__container">
-            <h2 id="yogaRoomsTitle" class="yoga-rooms-veg__title yoga-fade-in">Тишина&nbsp;— главное украшение нашего отеля</h2>
-            <div class="yoga-rooms-veg__lead yoga-fade-in">
+    <section id="yogaRooms" class="yoga-rooms-veg yoga-rooms-veg--intro sv-screen" aria-labelledby="yogaRoomsTitle">
+        <div class="yoga-rooms-veg__container sv-screen__column">
+            <h2 id="yogaRoomsTitle" class="yoga-rooms-veg__title yoga-fade-in sv-section-title">Тишина&nbsp;— главное украшение нашего отеля</h2>
+            <div class="yoga-rooms-veg__lead yoga-fade-in sv-screen__fill">
                 <picture>
                     <source type="image/webp" srcset="/img/yoga_tour/rooms_veg_sunset-800.webp 800w, /img/yoga_tour/rooms_veg_sunset-1280.webp 1280w, /img/yoga_tour/rooms_veg_sunset.webp 2000w" sizes="(max-width: 768px) 100vw, 1100px">
                     <img src="/img/yoga_tour/rooms_veg_sunset.jpg" alt="Гостья отдыхает в шезлонге на веранде номера с видом на море и закат" loading="lazy" width="1600" height="893" decoding="async">
@@ -264,12 +264,12 @@
     </section>
 
     <!-- 02a-1. Пляж (после блока о размещении, перед кухней) -->
-    <section id="yogaBeach" class="yoga-beach" aria-labelledby="yogaBeachTitle">
-        <div class="yoga-beach__container">
-            <h2 id="yogaBeachTitle" class="yoga-beach__heading yoga-fade-in">Отель расположен на самом красивом пляже самого лучшего острова</h2>
+    <section id="yogaBeach" class="yoga-beach sv-screen" aria-labelledby="yogaBeachTitle">
+        <div class="yoga-beach__container sv-screen__column">
+            <h2 id="yogaBeachTitle" class="yoga-beach__heading yoga-fade-in sv-section-title">Отель расположен на самом красивом пляже самого лучшего острова</h2>
             <p class="yoga-beach__intro yoga-fade-in">Остров Самуи официально признан лучшим островом в&nbsp;мире в&nbsp;2026&nbsp;году по&nbsp;версии авторитетной премии Travel&nbsp;+&nbsp;Leisure.</p>
-            <div class="yoga-beach__block yoga-fade-in">
-                <div class="yoga-beach__photo">
+            <div class="yoga-beach__block yoga-fade-in sv-screen__column">
+                <div class="yoga-beach__photo sv-screen__fill">
                     <picture>
                         <source type="image/webp" srcset="/img/yoga_tour/beach_day-800.webp 800w, /img/yoga_tour/beach_day-1200.webp 1200w, /img/yoga_tour/beach_day-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 560px">
                         <img src="/img/yoga_tour/beach_day.webp"
@@ -294,11 +294,11 @@
     <section id="yogaFood" class="yoga-food yoga-food--stacked" aria-labelledby="yogaFoodTitle">
         <div class="yoga-food__container">
             <!-- Первый экран на телефоне: заголовок, фото, текст (на компьютере обёртка не влияет на сетку) -->
-            <div class="yoga-food__intro">
+            <div class="yoga-food__intro sv-screen">
                 <div class="yoga-food__text yoga-food__heading yoga-fade-in">
-                    <h2 id="yogaFoodTitle">Вегетарианская кухня</h2>
+                    <h2 id="yogaFoodTitle" class="sv-section-title">Вегетарианская кухня</h2>
                 </div>
-                <div class="yoga-food__lead yoga-fade-in">
+                <div class="yoga-food__lead yoga-fade-in sv-screen__fill">
                     <picture>
                         <source type="image/webp" srcset="/img/yoga_tour/food-plate-1.webp">
                         <img src="/img/yoga_tour/food-plate-1.webp"
@@ -312,9 +312,9 @@
                 </div>
             </div>
             <!-- Второй экран на телефоне: три фото тарелок и строка про веганское меню под ними -->
-            <div class="yoga-food__plates">
+            <div class="yoga-food__plates sv-screen">
                 <div class="yoga-food__photos yoga-food__photos--grid yoga-food__photos--stack yoga-fade-in">
-                    <figure class="yoga-food__photo yoga-food__photo--zoomable">
+                    <figure class="yoga-food__photo yoga-food__photo--zoomable sv-screen__fill">
                         <button type="button" class="yoga-food__zoom" data-food-zoom aria-label="Крупнее: вегетарианская тарелка с овощным супом, рисом и салатом">
                             <picture>
                                 <source type="image/webp" srcset="/img/yoga_tour/food-plate-2.webp">
@@ -325,7 +325,7 @@
                             <span class="yoga-food__zoom-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></span>
                         </button>
                     </figure>
-                    <figure class="yoga-food__photo yoga-food__photo--zoomable">
+                    <figure class="yoga-food__photo yoga-food__photo--zoomable sv-screen__fill">
                         <button type="button" class="yoga-food__zoom" data-food-zoom aria-label="Крупнее: вегетарианская тарелка с зелёным супом, жёлтым скрэмблом и салатом">
                             <picture>
                                 <source type="image/webp" srcset="/img/yoga_tour/food-plate-3.webp?v=2">
@@ -336,7 +336,7 @@
                             <span class="yoga-food__zoom-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></span>
                         </button>
                     </figure>
-                    <figure class="yoga-food__photo yoga-food__photo--zoomable">
+                    <figure class="yoga-food__photo yoga-food__photo--zoomable sv-screen__fill">
                         <button type="button" class="yoga-food__zoom" data-food-zoom aria-label="Крупнее: вегетарианская тарелка с супом, салатом и свежим соком">
                             <picture>
                                 <source type="image/webp" srcset="/img/yoga_tour/food-plate-4.webp">
@@ -356,13 +356,13 @@
     </section>
 
     <!-- 02a-2. Мастер-класс шеф-повара -->
-    <section id="hotelChef" class="yoga-program" aria-labelledby="hotelChefTitle">
+    <section id="hotelChef" class="yoga-program yoga-program--chef sv-screen" aria-labelledby="hotelChefTitle">
         <div class="yoga-program__header yoga-program__header--top yoga-fade-in">
-            <h2 id="hotelChefTitle">Мастер-классы от&nbsp;нашего <span style="white-space: nowrap">шеф-повара</span></h2>
+            <h2 id="hotelChefTitle" class="sv-section-title">Мастер-классы от&nbsp;нашего <span style="white-space: nowrap">шеф-повара</span></h2>
         </div>
-        <div class="yoga-program__container">
-            <div class="yoga-program__block yoga-fade-in">
-                <div class="yoga-program__photo yoga-program__photo--portrait">
+        <div class="yoga-program__container sv-screen__column sv-screen__column--top">
+            <div class="yoga-program__block yoga-fade-in sv-screen__column sv-screen__column--top">
+                <div class="yoga-program__photo yoga-program__photo--portrait sv-screen__fill">
                     <picture>
                         <source type="image/webp" srcset="/img/yoga_tour/chef_master_class.webp">
                         <img src="/img/yoga_tour/chef_master_class.jpg"
@@ -378,10 +378,10 @@
     </section>
 
     <!-- 02a-3. Рецепты от шеф-повара (сразу после фото блюд, с 13.11.2026): заголовок, фото с мастер-класса, текст, кнопка → попап с e-mail и телефоном (/api/recipes-request) -->
-    <section id="yogaRecipes" class="yoga-rooms-veg yoga-recipes" aria-labelledby="yogaRecipesTitle">
-        <div class="yoga-rooms-veg__container">
-            <h2 id="yogaRecipesTitle" class="yoga-rooms-veg__title yoga-fade-in">Угощайтесь на&nbsp;здоровье, приготовлено с&nbsp;любовью</h2>
-            <div class="yoga-recipes__photo yoga-fade-in">
+    <section id="yogaRecipes" class="yoga-rooms-veg yoga-recipes sv-screen" aria-labelledby="yogaRecipesTitle">
+        <div class="yoga-rooms-veg__container sv-screen__column">
+            <h2 id="yogaRecipesTitle" class="yoga-rooms-veg__title yoga-fade-in sv-section-title">Угощайтесь на&nbsp;здоровье, приготовлено с&nbsp;любовью</h2>
+            <div class="yoga-recipes__photo yoga-fade-in sv-screen__fill">
                 <picture>
                     <source type="image/webp" srcset="/img/yoga_tour/chef_guests_recipes-800.webp 800w, /img/yoga_tour/chef_guests_recipes-1280.webp 1280w, /img/yoga_tour/chef_guests_recipes.webp 2000w" sizes="(max-width: 768px) 100vw, 1100px">
                     <img src="/img/yoga_tour/chef_guests_recipes.jpg" alt="Гости в фартуках Satva Samui и шеф-повар после мастер-класса у стола с приготовленными блюдами" loading="lazy" width="1600" height="1194" decoding="async">
@@ -399,11 +399,11 @@
          Пункты списков примерные — уточнить у отеля. -->
     <section id="yogaRoomTypes" class="yoga-rooms-veg yoga-room-types" aria-labelledby="yogaRoomTypesTitle">
         <div class="yoga-rooms-veg__container">
-            <h2 id="yogaRoomTypesTitle" class="yoga-rooms-veg__title yoga-fade-in">Типы размещения</h2>
+            <h2 id="yogaRoomTypesTitle" class="yoga-rooms-veg__title yoga-fade-in sv-section-title">Типы размещения</h2>
             <div class="yoga-room-types__list">
-                <article class="yoga-room-type yoga-fade-in">
+                <article class="yoga-room-type yoga-fade-in sv-screen sv-screen--top">
                     <h3 class="yoga-room-type__name">Вилла</h3>
-                    <figure class="yoga-room-type__photo sv-carousel" data-carousel>
+                    <figure class="yoga-room-type__photo sv-carousel sv-screen__fill" data-carousel>
                         <div class="sv-carousel__track">
                             <div class="sv-carousel__slide">
                                 <picture>
@@ -438,9 +438,9 @@
                         <li>Душ, фен, чайник, полотенца</li>
                     </ul>
                 </article>
-                <article class="yoga-room-type yoga-fade-in">
+                <article class="yoga-room-type yoga-fade-in sv-screen sv-screen--top">
                     <h3 class="yoga-room-type__name">Стандарт</h3>
-                    <figure class="yoga-room-type__photo sv-carousel" data-carousel>
+                    <figure class="yoga-room-type__photo sv-carousel sv-screen__fill" data-carousel>
                         <div class="sv-carousel__track">
                             <div class="sv-carousel__slide">
                                 <picture>
@@ -468,9 +468,9 @@
                         <li>Кондиционер, Wi-Fi, душ, фен</li>
                     </ul>
                 </article>
-                <article class="yoga-room-type yoga-fade-in">
+                <article class="yoga-room-type yoga-fade-in sv-screen sv-screen--top">
                     <h3 class="yoga-room-type__name">Бунгало</h3>
-                    <figure class="yoga-room-type__photo sv-carousel" data-carousel>
+                    <figure class="yoga-room-type__photo sv-carousel sv-screen__fill" data-carousel>
                         <div class="sv-carousel__track">
                             <div class="sv-carousel__slide">
                                 <picture>
@@ -506,8 +506,8 @@
     <!-- 06b. Бассейны: карусель из трёх фото (два бассейна для релакса, один для фитнеса). Свайп, счётчик и подсказка — общий код каруселей (initCarousels) -->
     <section id="hotelPools" class="yoga-activities yoga-activities--pools" aria-labelledby="hotelPoolsTitle">
         <div class="yoga-activities__container">
-            <div class="yoga-activities__block yoga-activities__block--reverse">
-                <div class="yoga-activities__photo yoga-activities__photo--carousel sv-carousel" data-carousel>
+            <div class="yoga-activities__block yoga-activities__block--reverse sv-screen sv-screen--top">
+                <div class="yoga-activities__photo yoga-activities__photo--carousel sv-carousel sv-screen__fill" data-carousel>
                     <div class="sv-carousel__track">
                         <div class="sv-carousel__slide yoga-exc__slide">
                             <picture>
@@ -530,7 +530,7 @@
                     </div>
                 </div>
                 <div class="yoga-activities__text">
-                    <h2 id="hotelPoolsTitle">Бассейны</h2>
+                    <h2 id="hotelPoolsTitle" class="sv-section-title">Бассейны</h2>
                     <p>
                         На&nbsp;территории отеля три бассейна. Два для спокойного отдыха и&nbsp;один для плавания и&nbsp;фитнеса.
                     </p>
@@ -540,13 +540,13 @@
     </section>
 
     <!-- 07a-1. Быстро бронируется: текст, фото (пока заглушка), кнопка «Забронировать» -->
-    <section id="yogaBookFast" class="yoga-rooms-veg yoga-book-fast" aria-labelledby="yogaBookFastTitle">
-        <div class="yoga-rooms-veg__container">
+    <section id="yogaBookFast" class="yoga-rooms-veg yoga-book-fast sv-screen sv-screen--top" aria-labelledby="yogaBookFastTitle">
+        <div class="yoga-rooms-veg__container sv-screen__column sv-screen__column--top">
             <div class="yoga-book-fast__head yoga-fade-in">
-                <h2 id="yogaBookFastTitle" class="yoga-rooms-veg__title yoga-book-fast__title">Наш уютный отель очень быстро бронируется</h2>
+                <h2 id="yogaBookFastTitle" class="yoga-rooms-veg__title yoga-book-fast__title sv-section-title">Наш уютный отель очень быстро бронируется</h2>
                 <p class="yoga-book-fast__sub">Успейте забронировать свой номер.</p>
             </div>
-            <div class="yoga-book-fast__photo yoga-fade-in">
+            <div class="yoga-book-fast__photo yoga-fade-in sv-screen__fill">
                 <picture>
                     <source type="image/webp" srcset="/img/yoga_tour/room_garden_door-800.webp 800w, /img/yoga_tour/room_garden_door-1280.webp 1280w, /img/yoga_tour/room_garden_door.webp 2000w" sizes="(max-width: 768px) 100vw, 1100px">
                     <img src="/img/yoga_tour/room_garden_door.jpg" alt="Номер с кроватью под москитной сеткой и открытой дверью в тропический сад" loading="lazy" width="1600" height="1194" decoding="async">
@@ -560,7 +560,7 @@
 
     <!-- 07a-0. Калькулятор стоимости проживания. Тарифы и правила — в initPriceCalculator (js/yoga.js),
          цены из прайса SatvaSamui_рус_2026.pdf. Кнопка открывает форму заявки с подставленными датами и расчётом. -->
-    <section id="yogaCalc" class="yoga-rooms-veg yoga-calc" aria-labelledby="yogaCalcTitle">
+    <section id="yogaCalc" class="yoga-rooms-veg yoga-calc sv-screen sv-screen--top" aria-labelledby="yogaCalcTitle">
         <div class="yoga-rooms-veg__container">
             <h2 id="yogaCalcTitle" class="yoga-rooms-veg__title yoga-fade-in">Рассчитайте стоимость</h2>
             <form class="yoga-calc__form yoga-fade-in" id="yogaCalcForm" novalidate>
@@ -601,7 +601,7 @@
     <section id="yogaIncludes" class="yoga-includes yoga-includes--list" aria-labelledby="yogaIncludesTitle">
         <!-- Один экран: заголовок и короткий список на белой подложке (без иконок и описаний; «На территории отеля» влит сюда без повторов) -->
         <div class="yoga-includes__container">
-            <div class="yoga-includes__step yoga-fade-in">
+            <div class="yoga-includes__step yoga-fade-in sv-screen sv-screen--top">
                 <h2 id="yogaIncludesTitle" class="yoga-includes__heading">Что входит в&nbsp;стоимость проживания</h2>
                 <div class="yoga-includes__panel">
                     <ul class="yoga-includes__list yoga-program__list">
@@ -623,13 +623,13 @@
 
     <!-- 05. Инфраструктура отеля -->
     <!-- Скрыто 14.11.2026 по просьбе заказчика (не удалять): «Комфортный отдых и инфраструктура» -->
-    <section id="hotelAmenities" class="yoga-program" aria-labelledby="hotelAmenitiesTitle" hidden>
+    <section id="hotelAmenities" class="yoga-program yoga-program--amenities sv-screen" aria-labelledby="hotelAmenitiesTitle" hidden>
         <div class="yoga-program__header yoga-program__header--top yoga-fade-in">
-            <h2 id="hotelAmenitiesTitle">Комфортный отдых и инфраструктура</h2>
+            <h2 id="hotelAmenitiesTitle" class="sv-section-title">Комфортный отдых и инфраструктура</h2>
         </div>
-        <div class="yoga-program__container">
-            <div class="yoga-program__block yoga-fade-in">
-                <div class="yoga-program__photo">
+        <div class="yoga-program__container sv-screen__column">
+            <div class="yoga-program__block yoga-fade-in sv-screen__column">
+                <div class="yoga-program__photo sv-screen__fill">
                     <picture>
                         <source type="image/webp" srcset="/img/yoga_tour/includes_amenities.webp">
                         <img src="/img/yoga_tour/includes_amenities.webp"
@@ -653,17 +653,17 @@
     </section>
 
     <!-- 05a. Йога на берегу моря -->
-    <section id="hotelYoga" class="yoga-program yoga-program--reverse" aria-labelledby="hotelYogaTitle">
+    <section id="hotelYoga" class="yoga-program yoga-program--reverse yoga-program--yoga sv-screen sv-screen--top" aria-labelledby="hotelYogaTitle">
         <div class="yoga-program__header yoga-program__header--top yoga-fade-in">
-            <h2 id="hotelYogaTitle">Йога у&nbsp;моря&nbsp;— по&nbsp;желанию</h2>
+            <h2 id="hotelYogaTitle" class="sv-section-title">Йога у&nbsp;моря&nbsp;— по&nbsp;желанию</h2>
         </div>
-        <div class="yoga-program__container">
-            <div class="yoga-program__block yoga-fade-in">
+        <div class="yoga-program__container sv-screen__column sv-screen__column--top">
+            <div class="yoga-program__block yoga-fade-in sv-screen__column sv-screen__column--top">
                 <!-- Квадратное видео-«гифка» (14.11.2026): занятие на закате, 14 с, без звука, по кругу.
                      Грузится и играет, только когда блок на экране (initAmbientVideos в yoga.js);
                      до этого и при «уменьшении движения» виден постер. Исходник — IMG_7701.MOV,
                      кадр 720×720 из середины, последняя секунда плавно переходит в первую. -->
-                <div class="yoga-program__photo yoga-program__photo--video">
+                <div class="yoga-program__photo yoga-program__photo--video sv-screen__fill">
                     <video class="yoga-program__video" data-ambient-video
                            src="/video/yoga_sunset_loop.mp4"
                            poster="/img/yoga_tour/yoga_sunset_loop_poster.jpg"
@@ -685,10 +685,10 @@
 
     <!-- 06a. Три вида массажа: один экран — заголовок, слайдер из трёх фото и текст со списком.
          Свайп, счётчик и подсказка-«подмиг» — общий код каруселей (initCarousels). -->
-    <section id="yogaMassage" class="yoga-rooms-veg yoga-massage" aria-labelledby="yogaMassageTitle">
-        <div class="yoga-rooms-veg__container">
+    <section id="yogaMassage" class="yoga-rooms-veg yoga-massage sv-screen sv-screen--top" aria-labelledby="yogaMassageTitle">
+        <div class="yoga-rooms-veg__container sv-screen__column sv-screen__column--top">
             <h2 id="yogaMassageTitle" class="yoga-rooms-veg__title yoga-fade-in">Три вида массажа</h2>
-            <figure class="yoga-massage__photo yoga-fade-in sv-carousel" data-carousel>
+            <figure class="yoga-massage__photo yoga-fade-in sv-carousel sv-screen__fill" data-carousel>
                 <div class="sv-carousel__track">
                     <div class="sv-carousel__slide">
                         <picture>
@@ -722,12 +722,12 @@
     </section>
 
     <!-- 07a. Экскурсии и отдых -->
-    <section id="hotelActivities" class="yoga-activities" aria-label="Экскурсии по острову и вечерний отдых">
+    <section id="hotelActivities" class="yoga-activities yoga-activities--excursions" aria-label="Экскурсии по острову и вечерний отдых">
         <div class="yoga-activities__container">
             <!-- Самуи — это другая планета (бывшие блоки «Самуи…» и «Экскурсии» вместе): слайдер из семи фото без подписей и текст.
                  Свайп, счётчик и подсказка-«подмиг» — общий код каруселей (initCarousels). -->
-            <div class="yoga-activities__block yoga-activities__block--beige" id="hotelExcursions">
-                <div class="yoga-activities__photo yoga-activities__photo--carousel sv-carousel" data-carousel>
+            <div class="yoga-activities__block yoga-activities__block--beige sv-screen sv-screen--top" id="hotelExcursions">
+                <div class="yoga-activities__photo yoga-activities__photo--carousel sv-carousel sv-screen__fill" data-carousel>
                     <div class="sv-carousel__track">
                         <div class="sv-carousel__slide yoga-exc__slide">
                             <picture>
@@ -774,7 +774,7 @@
                     </div>
                 </div>
                 <div class="yoga-activities__text">
-                    <h2>Самуи — это другая планета</h2>
+                    <h2 class="sv-section-title">Самуи — это другая планета</h2>
                     <p>
                         Вас ждёт погружение в&nbsp;первозданную природу и&nbsp;в&nbsp;красочную культуру Таиланда. В&nbsp;нашем отеле вы можете заказать более 10&nbsp;удивительных экскурсий.
                     </p>
@@ -782,8 +782,8 @@
             </div>
             <!-- Чем ещё заняться в отеле: вертикальное видео без звука по кругу (initAmbientVideos в yoga.js).
                  Исходник — IMG_8125.MOV (27 с), сжат до 576×1024 без звука. -->
-            <div class="yoga-activities__block yoga-activities__block--reverse yoga-activities__block--more" id="hotelMore">
-                <div class="yoga-activities__photo yoga-activities__photo--video">
+            <div class="yoga-activities__block yoga-activities__block--reverse yoga-activities__block--more sv-screen sv-screen--top" id="hotelMore">
+                <div class="yoga-activities__photo yoga-activities__photo--video sv-screen__fill">
                     <video class="yoga-activities__video" data-ambient-video
                            src="/video/hotel_activities_9x16.mp4"
                            poster="/img/yoga_tour/hotel_activities_poster.jpg"
@@ -792,18 +792,18 @@
                            aria-label="Чем заняться в отеле: тренажёрный зал, сауна, бассейны, тренировки и обед с видом на море"></video>
                 </div>
                 <div class="yoga-activities__text">
-                    <h2>Чем ещё заняться в&nbsp;отеле Сатва Самуи?</h2>
+                    <h2 class="sv-section-title">Чем ещё заняться в&nbsp;отеле Сатва Самуи?</h2>
                 </div>
             </div>
-            <div class="yoga-activities__block yoga-activities__block--mint">
-                <div class="yoga-activities__photo">
+            <div class="yoga-activities__block yoga-activities__block--mint sv-screen sv-screen--top">
+                <div class="yoga-activities__photo sv-screen__fill">
                     <picture>
                         <source type="image/webp" srcset="/img/yoga_tour/evening.webp">
                         <img src="/img/yoga_tour/evening.webp" alt="Вечерняя атмосфера в отеле Satva Samui" loading="lazy" width="1200" height="823">
                     </picture>
                 </div>
                 <div class="yoga-activities__text">
-                    <h2>Уютные вечера на берегу моря</h2>
+                    <h2 class="sv-section-title">Уютные вечера на берегу моря</h2>
                     <p>
                         Вечером территория отеля наполняется мягким светом и атмосферой тепла. Гости собираются на открытой террасе ресторана у моря: живая акустическая музыка, красивейшие закаты, ароматный чай и спокойный отдых под шум прибоя.
                     </p>
@@ -1534,7 +1534,7 @@
                 <div id="yogaRecipesSuccess" class="yoga-form__status yoga-form__status--success" role="status" hidden>
                     Спасибо! Скоро пришлём первые рецепты от&nbsp;нашего шеф-повара.
                 </div>
-                <form id="yogaRecipesForm" class="yoga-form yoga-form--modal-light" novalidate>
+                <form id="yogaRecipesForm" class="yoga-form yoga-form--modal-light yoga-recipes__form" novalidate>
                     <p class="yoga-recipes__modal-text">Оставьте e-mail или телефон&nbsp;— достаточно чего-то одного.</p>
                     <input type="text" name="website" class="yoga-form__hp" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
                     <div class="yoga-form__row">
@@ -1545,7 +1545,7 @@
                         <label class="yoga-form__label" for="yogaRecipesPhone">Телефон / WhatsApp / Telegram</label>
                         <input class="yoga-form__input" type="tel" id="yogaRecipesPhone" name="phone" autocomplete="tel" maxlength="48" inputmode="tel" placeholder="+7 900 123-45-67">
                     </div>
-                    <div id="yogaTurnstileWidgetRecipes" class="yoga-form__turnstile" role="group" aria-label="Проверка «Я не робот»"></div>
+                    <div id="yogaTurnstileWidgetRecipes" class="yoga-form__turnstile yoga-recipes__captcha" role="group" aria-label="Проверка «Я не робот»"></div>
                     <div id="yogaRecipesError" class="yoga-form__status yoga-form__status--error" role="alert" aria-live="assertive" hidden></div>
                     <button type="submit" class="btn-yoga-primary btn-yoga-primary--block" id="yogaRecipesSubmit">Получать рецепты</button>
                     <p class="yoga-recipes__modal-consent">Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<button type="button" class="js-open-yoga-privacy yoga-form__privacy-btn">политикой конфиденциальности</button></p>
