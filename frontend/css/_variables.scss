@@ -59,6 +59,9 @@ $color-error-border-on-dark: #f5a5a5;
 $color-stub-from: #e9e3dd;
 $color-stub-to: #d8d0c8;
 
+// Линия под шапкой таблицы в документах (sv-doc-table)
+$color-doc-rule: #dddddd;
+
 // Градиенты (цвета только через переменные выше)
 $gradient-overlay: linear-gradient(
     135deg,

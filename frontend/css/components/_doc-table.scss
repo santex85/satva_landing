@@ -1,0 +1,24 @@
+@use '../core' as *;
+
+// Таблица в тексте документа (политика конфиденциальности: цели, основания, сроки).
+//   <table class="sv-doc-table"><tr class="sv-doc-table__head"><th>…</th></tr><tr><td>…</td></tr></table>
+.sv-doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+
+    &__head {
+        border-bottom: 1px solid $color-doc-rule;
+    }
+
+    th {
+        text-align: left;
+        padding: 0.5rem 0.25rem;
+    }
+
+    td {
+        padding: 0.4rem 0.25rem;
+        vertical-align: top;
+    }
+}

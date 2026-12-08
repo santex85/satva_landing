@@ -1,0 +1,9 @@
+#!/bin/sh
+# Git-хук: перед коммитом правок во frontend/ проверить, что страницы собраны и стандарт соблюдён.
+# Установка: make hooks (из frontend/). Пропустить разово: git commit --no-verify.
+if git diff --cached --name-only | grep -q '^frontend/'; then
+    make -s -C "$(git rev-parse --show-toplevel)/frontend" check || {
+        echo "Коммит остановлен: запустите make build во frontend/ и поправьте замечания выше."
+        exit 1
+    }
+fi

@@ -4,7 +4,7 @@
   python3 scripts/build_pages.py pages   — подставить общие блоки из partials/ в страницы
   python3 scripts/build_pages.py hash    — проставить ?v=<хэш содержимого> у локальных CSS/JS во всех HTML
   python3 scripts/build_pages.py build   — pages + hash
-  python3 scripts/build_pages.py check   — проверить, что всё собрано (ничего не меняет, код выхода 1)
+  python3 scripts/build_pages.py check   — проверить, что всё собрано и стандарт соблюдён (ничего не меняет)
 
 Запускается из frontend/ через make (make pages / make hash / make build / make check).
 
@@ -141,6 +141,64 @@ def cmd_build(write: bool, partials: bool = True, hashes: bool = True) -> int:
     return 1 if stale else 0
 
 
+# ── Стандарт вёрстки (FRONTEND.md, раздел «Стандарт вёрстки») ──────────────────
+# 1. В SCSS блоков и компонентов нет селекторов по id.
+# 2. Цвет #hex пишется только в определении переменной ($name: #…) — в остальном через токены.
+# 3. В HTML нет inline-стилей (style="…"), кроме пикселя внутри <noscript>.
+
+SCSS_DIRS = [ROOT / "css" / "yoga", ROOT / "css" / "components"]
+QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"")
+ID_SELECTOR = re.compile(r"(?<![\w&$-])#(?!\{)[A-Za-z_][\w-]*")
+HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+NOSCRIPT = re.compile(r"<noscript>.*?</noscript>", re.S)
+INLINE_STYLE = re.compile(r"\sstyle=\"")
+
+
+def strip_scss_comments(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
+    return "\n".join(re.sub(r"(^|\s)//.*$", r"\1", line) for line in text.split("\n"))
+
+
+def lint() -> list:
+    problems = []
+    for folder in SCSS_DIRS:
+        for path in sorted(folder.glob("*.scss")):
+            rel = path.relative_to(ROOT)
+            for n, line in enumerate(strip_scss_comments(path.read_text(encoding="utf-8")).split("\n"), 1):
+                code = QUOTED.sub("''", line).strip()
+                if not code:
+                    continue
+                if "{" in code:
+                    selector, decls = code.split("{", 1)
+                elif code.endswith(","):
+                    selector, decls = code, ""
+                else:
+                    selector, decls = "", code
+                if ID_SELECTOR.search(selector):
+                    problems.append(f"{rel}:{n}: селектор по id — нужен класс (блок или модификатор): {code}")
+                if not decls.lstrip().startswith("$") and HEX.search(decls):
+                    problems.append(f"{rel}:{n}: цвет литералом — вынесите в токен в css/_variables.scss: {code}")
+    pages = list(html_files()) + sorted(PARTIALS.glob("*.html"))
+    for path in pages:
+        text = NOSCRIPT.sub(lambda m: "\n" * m.group(0).count("\n"), path.read_text(encoding="utf-8"))
+        for n, line in enumerate(text.split("\n"), 1):
+            if INLINE_STYLE.search(line):
+                problems.append(f"{path.relative_to(ROOT)}:{n}: inline-стиль — нужен класс")
+    return problems
+
+
+def cmd_check() -> int:
+    status = cmd_build(write=False)
+    problems = lint()
+    for p in problems:
+        print(f"✗ {p}")
+    if not problems:
+        print("✓ стандарт вёрстки соблюдён")
+    if status == 0:
+        print("✓ страницы собраны")
+    return 1 if (status or problems) else 0
+
+
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else "build"
     if cmd == "pages":
@@ -150,7 +208,7 @@ def main(argv):
     if cmd == "build":
         return cmd_build(write=True)
     if cmd == "check":
-        return cmd_build(write=False)
+        return cmd_check()
     print(__doc__)
     return 2
 

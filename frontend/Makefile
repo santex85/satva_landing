@@ -10,7 +10,7 @@ PORT ?= 8765
 # Корень репозитория (frontend/Makefile → на уровень выше)
 GIT_ROOT := $(abspath $(CURDIR)/..)
 
-.PHONY: pull sync deploy-dev css build watch serve run stop-port clean build-prod pages hash check \
+.PHONY: pull sync deploy-dev css build watch serve run stop-port clean build-prod pages hash check hooks \
         yoga-css yoga-watch yoga-build-prod build-all yoga-clean \
         yoga-webp yoga-beach-variants yoga-large-webp yoga-hero-variants help
 
@@ -43,19 +43,25 @@ css yoga-css:
 hash:
 	@python3 scripts/build_pages.py hash
 
-# Проверка перед коммитом: собранное совпадает с закоммиченным
+# Проверка перед коммитом: страницы собраны, нет id-селекторов, цветов литералом и inline-стилей
 check:
 	@python3 scripts/build_pages.py check
+
+# Git-хук: make check перед каждым коммитом с правками во frontend/
+hooks:
+	cp scripts/pre-commit "$(shell git rev-parse --git-path hooks)/pre-commit"
+	chmod +x "$(shell git rev-parse --git-path hooks)/pre-commit"
+	@echo "✓ git-хук pre-commit установлен"
 
 # Production: минифицированный CSS
 build-prod yoga-build-prod:
 	$(SASS) $(YOGA_SRC) $(YOGA_OUT) --style=compressed --no-source-map
 	@echo "✓ $(YOGA_OUT) (production) собран"
-	@$(MAKE) hash
+	@python3 scripts/build_pages.py build
 	@$(MAKE) yoga-webp yoga-beach-variants yoga-large-webp
 
 # Следить за изменениями и пересобирать
-# (после watch перед коммитом — make hash)
+# (после watch перед коммитом — make build)
 watch yoga-watch:
 	$(SASS) $(YOGA_SRC) $(YOGA_OUT) --watch --style=expanded
 
@@ -150,7 +156,8 @@ help:
 	@echo "    make pages           — только общие блоки из partials/"
 	@echo "    make css             — только yoga.css"
 	@echo "    make hash            — только версии кэша"
-	@echo "    make check           — проверить, что всё собрано (перед коммитом)"
+	@echo "    make check           — страницы собраны и стандарт вёрстки соблюдён (перед коммитом)"
+	@echo "    make hooks           — git-хук: make check перед каждым коммитом"
 	@echo "    make watch           — watch-режим для yoga.scss"
 	@echo "    make build-prod      — минифицированный yoga.css"
 	@echo "    make yoga-webp       — cwebp: *.webp рядом с jpg/png в img/yoga_tour/"

@@ -4063,7 +4063,7 @@ section[id^=yoga] h2 {
 .yoga-form__bg {
   position: absolute;
   inset: 0;
-  background: #0f4c5c center/cover no-repeat;
+  background: #0f4c5c url("../img/yoga_tour/beach_sunset.webp") center/cover no-repeat;
   z-index: 0;
 }
 .yoga-form__overlay {
@@ -4667,6 +4667,28 @@ html.satva-consent-modal-open {
   height: 0;
   overflow: hidden;
   scroll-margin-top: 80px;
+}
+
+.sv-nowrap {
+  white-space: nowrap;
+}
+
+.sv-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.sv-doc-table__head {
+  border-bottom: 1px solid #dddddd;
+}
+.sv-doc-table th {
+  text-align: left;
+  padding: 0.5rem 0.25rem;
+}
+.sv-doc-table td {
+  padding: 0.4rem 0.25rem;
+  vertical-align: top;
 }
 
 .sv-carousel {

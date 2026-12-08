@@ -48,13 +48,13 @@ module.exports = defineConfig({
         {
             name: 'mobile-375x667',
             testMatch: 'pages.spec.js',
-            grep: /ru-veg/,
+            grep: /ru-veg$/,
             use: { browserName: 'chromium', viewport: { width: 375, height: 667 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true },
         },
         {
             name: 'mobile-412x915',
             testMatch: 'pages.spec.js',
-            grep: /ru-veg/,
+            grep: /ru-veg$/,
             use: { browserName: 'chromium', viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true },
         },
         {

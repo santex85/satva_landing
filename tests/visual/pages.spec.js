@@ -10,6 +10,20 @@ const PAGES = [
     { name: 'ru-veg', path: '/ru/veg/index.html' },
     { name: 'en-partners', path: '/partners/index.html' },
     { name: 'ru-partners', path: '/ru/partners/index.html' },
+    // Страницы документов (те же yoga.css)
+    { name: 'doc-privacy-en', path: '/privacy.html' },
+    { name: 'doc-privacy-ru', path: '/ru/privacy.html' },
+    { name: 'doc-terms-en', path: '/terms.html' },
+    { name: 'doc-offer-ru', path: '/ru/oferta.html' },
+    { name: 'doc-cancellation-en', path: '/cancellation.html' },
+    { name: 'doc-cancellation-ru', path: '/ru/cancellation.html' },
+];
+
+// Модалка политики открыта и прокручена до таблицы целей обработки
+const MODALS = [
+    { name: 'modal-privacy-ru-home', path: '/ru/index.html' },
+    { name: 'modal-privacy-ru-veg', path: '/ru/veg/index.html' },
+    { name: 'modal-privacy-en-home', path: '/index.html' },
 ];
 
 const FIXED_NOW = new Date('2026-12-01T10:00:00+07:00');
@@ -90,5 +104,21 @@ for (const p of PAGES) {
         });
 
         expect(errors, 'JS-ошибки на странице').toEqual([]);
+    });
+}
+
+for (const m of MODALS) {
+    test(m.name, async ({ page }) => {
+        await page.goto(m.path, { waitUntil: 'load' });
+        await settle(page);
+        await page.evaluate(() => document.querySelector('.js-open-yoga-privacy').click());
+        const modal = page.locator('#yogaModalPrivacy');
+        await expect(modal).toHaveClass(/is-open/);
+        await page.evaluate(() => {
+            const t = document.querySelector('#yogaModalPrivacy table');
+            t.scrollIntoView({ block: 'start' });
+        });
+        await page.waitForTimeout(300);
+        await expect(page).toHaveScreenshot(`${m.name}.png`);
     });
 }
