@@ -279,24 +279,6 @@
             height: 100%;
             object-fit: cover;
         }
-
-        &--placeholder {
-            background:
-                linear-gradient(135deg, rgba($color-primary, 0.08) 0%, rgba($color-teal-mid, 0.12) 100%);
-            position: absolute;
-
-            &::after {
-                content: 'Фото ' attr(data-photo-index);
-                position: absolute;
-                inset: 0;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 0.9rem;
-                font-weight: $font-weight-semibold;
-                color: rgba($color-primary, 0.45);
-            }
-        }
     }
 
     &__nav {

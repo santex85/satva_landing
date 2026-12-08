@@ -145,22 +145,6 @@
             height: 100%;
             object-fit: cover;
         }
-
-        &--placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba($color-white, 0.85);
-            border: 2px dashed rgba($color-primary, 0.25);
-
-            span {
-                color: rgba($color-primary, 0.45);
-                font-size: 0.875rem;
-                font-weight: 600;
-                letter-spacing: 0.04em;
-                text-transform: uppercase;
-            }
-        }
     }
 
     &__action {
@@ -176,11 +160,6 @@
             margin-left: -$space-h;
             margin-right: -$space-h;
             border-radius: 0;
-
-            &--placeholder {
-                border-left: 0;
-                border-right: 0;
-            }
         }
     }
 }
@@ -248,18 +227,9 @@
 }
 
 #yogaRecipesForm .yoga-form__input.is-invalid {
-    border-color: #dc3545;
+    border-color: $color-error-strong;
 }
 
-
-// Отдельная секция с бордовой панелью «Получить всю информацию» (перед отзывами).
-// На телефоне панель во всю ширину, без отступов сверху и снизу.
-.yoga-info-veg {
-    @media (max-width: 768px) {
-        padding-top: 0;
-        padding-bottom: 0;
-    }
-}
 
 
 // «Типы размещения»: вилла, бунгало одноместное, бунгало двуместное.
@@ -305,60 +275,6 @@
             height: 100%;
             object-fit: cover;
         }
-    }
-
-    // Карусель: свайп пальцем влево/вправо по фото, слайд на всю ширину (scroll-snap, без JS)
-    &__track {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        overscroll-behavior-x: contain;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-    }
-
-    &__slide {
-        flex: 0 0 100%;
-        height: 100%;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-
-        // Заглушка до загрузки настоящих фото
-        &--placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #e9e3dd 0%, #d8d0c8 100%);
-            color: rgba(26, 29, 30, 0.45);
-            font-size: 1.1rem;
-            font-weight: $font-weight-semibold;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            user-select: none;
-        }
-    }
-
-    // Счётчик «1 / 4» в углу фото: видно, что фото несколько
-    &__counter {
-        position: absolute;
-        right: 12px;
-        bottom: 12px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: rgba(0, 0, 0, 0.55);
-        color: #fff;
-        font-size: 0.85rem;
-        font-weight: $font-weight-semibold;
-        line-height: 1.3;
-        letter-spacing: 0.02em;
-        pointer-events: none;
     }
 
     &__list {

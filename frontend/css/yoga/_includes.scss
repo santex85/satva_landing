@@ -215,22 +215,6 @@
             height: 100%;
             object-fit: cover;
         }
-
-        &--placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba($color-bg-main, 0.9);
-            border: 2px dashed rgba($color-primary, 0.25);
-
-            span {
-                color: rgba($color-primary, 0.45);
-                font-size: 0.875rem;
-                font-weight: 600;
-                letter-spacing: 0.04em;
-                text-transform: uppercase;
-            }
-        }
     }
 
     &__amenities-title {

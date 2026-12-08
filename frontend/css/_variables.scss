@@ -43,6 +43,21 @@ $color-text-light: #666666;
 
 // Второй оттенок teal для градиента hero (между primary и более светлым)
 $color-teal-mid: #2c6e7a;
+$color-primary-hover: #0a3a47; // ховер основной тиловой кнопки (баннер cookies)
+$color-text-muted: #636e72; // второстепенный текст в баннере cookies
+$color-border-light: #dfe6e9; // выключенный переключатель, светлые рамки
+$color-star: #e8a317; // звёзды рейтинга в отзывах
+
+// Ошибки форм. На светлом фоне — $color-error, на тёмном фото формы — *-on-dark
+$color-error: #b02a37;
+$color-error-strong: #dc3545;
+$color-error-on-dark: #ff9d80;
+$color-error-text-on-dark: #ffd0d0;
+$color-error-border-on-dark: #f5a5a5;
+
+// Фото-заглушка (sv-photo-stub): бежевый градиент
+$color-stub-from: #e9e3dd;
+$color-stub-to: #d8d0c8;
 
 // Градиенты (цвета только через переменные выше)
 $gradient-overlay: linear-gradient(

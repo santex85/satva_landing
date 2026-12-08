@@ -68,7 +68,7 @@
     }
 
     &__google-stars {
-        color: #e8a317;
+        color: $color-star;
         font-size: 1rem;
         letter-spacing: 0.05em;
         line-height: 1;
@@ -115,7 +115,7 @@
     }
 
     &__quote-stars {
-        color: #e8a317;
+        color: $color-star;
         font-size: 0.9rem;
         letter-spacing: 0.08em;
         line-height: 1;

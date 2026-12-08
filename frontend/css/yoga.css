@@ -1600,20 +1600,6 @@ section[id^=yoga] h2 {
   height: 100%;
   object-fit: cover;
 }
-.yoga-includes__amenities-photo--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(247, 245, 242, 0.9);
-  border: 2px dashed rgba(15, 76, 92, 0.25);
-}
-.yoga-includes__amenities-photo--placeholder span {
-  color: rgba(15, 76, 92, 0.45);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 .yoga-includes__amenities-title {
   font-weight: 700;
   color: #0f4c5c;
@@ -1950,13 +1936,6 @@ section[id^=yoga] h2 {
 .yoga-summer__body + .yoga-summer__body {
   margin-top: 14px;
 }
-.yoga-summer__placeholder {
-  color: rgba(45, 52, 54, 0.65);
-  line-height: 1.7;
-  margin: 0;
-  font-size: 1rem;
-  font-style: italic;
-}
 .yoga-summer__photos {
   display: grid;
   grid-template-columns: 1fr;
@@ -1975,20 +1954,6 @@ section[id^=yoga] h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.yoga-summer__photo--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.55);
-  border: 2px dashed rgba(15, 76, 92, 0.25);
-}
-.yoga-summer__photo--placeholder span {
-  color: rgba(15, 76, 92, 0.45);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .yoga-program {
@@ -2071,20 +2036,6 @@ section[id^=yoga] h2 {
 .yoga-program__photo--portrait img {
   object-position: center 35%;
 }
-.yoga-program__photo--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.7);
-  border: 2px dashed rgba(15, 76, 92, 0.25);
-}
-.yoga-program__photo--placeholder span {
-  color: rgba(15, 76, 92, 0.45);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 .yoga-program__text h2,
 .yoga-program__text h3 {
   color: #0f4c5c;
@@ -2096,11 +2047,6 @@ section[id^=yoga] h2 {
   color: #2d3436;
   line-height: 1.7;
   margin: 0 0 20px;
-}
-.yoga-program__placeholder {
-  color: rgba(45, 52, 54, 0.65);
-  font-style: italic;
-  margin: 0 !important;
 }
 .yoga-program__list {
   list-style: none;
@@ -2675,21 +2621,6 @@ section[id^=yoga] h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.yoga-rooms-gallery__pane--placeholder {
-  background: linear-gradient(135deg, rgba(15, 76, 92, 0.08) 0%, rgba(44, 110, 122, 0.12) 100%);
-  position: absolute;
-}
-.yoga-rooms-gallery__pane--placeholder::after {
-  content: "Фото " attr(data-photo-index);
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: rgba(15, 76, 92, 0.45);
 }
 .yoga-rooms-gallery__nav {
   position: absolute;
@@ -3488,12 +3419,6 @@ section[id^=yoga] h2 {
     height: 100%;
   }
 }
-.yoga-wellness__visual--placeholder::after {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .yoga-wellness__badge {
   display: inline-block;
   margin: 0 16px 10px;
@@ -3701,14 +3626,12 @@ section[id^=yoga] h2 {
   max-width: 36rem;
   line-height: 1.6;
 }
-.yoga-team-group__photo-placeholder {
+.yoga-team-group__photo-frame {
   width: 100%;
   aspect-ratio: 16/9;
   max-height: 420px;
   margin: 0 auto;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(15, 76, 92, 0.12), rgba(255, 142, 114, 0.18));
-  border: 2px dashed rgba(15, 76, 92, 0.2);
 }
 .yoga-team-group__caption {
   margin: 12px 0 0;
@@ -3854,7 +3777,7 @@ section[id^=yoga] h2 {
   bottom: 14px;
   z-index: 1;
   max-width: calc(100% - 96px);
-  color: #fff;
+  color: #ffffff;
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.25;
@@ -4614,7 +4537,7 @@ form.yoga-form.yoga-form--modal-light .yoga-form__turnstile {
   overflow: auto;
   padding: 1.5rem;
   border-radius: 12px;
-  background: #fff;
+  background: #ffffff;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
 }
 .satva-consent__title {
@@ -4647,7 +4570,7 @@ form.yoga-form.yoga-form--modal-light .yoga-form__turnstile {
 }
 .satva-consent__btn--primary {
   background: #0f4c5c;
-  color: #fff;
+  color: #ffffff;
 }
 .satva-consent__btn--primary:hover {
   background: #0a3a47;
@@ -4721,7 +4644,7 @@ form.yoga-form.yoga-form--modal-light .yoga-form__turnstile {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
+  background: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   transition: transform 0.15s ease;
 }
@@ -4744,6 +4667,60 @@ html.satva-consent-modal-open {
   height: 0;
   overflow: hidden;
   scroll-margin-top: 80px;
+}
+
+.sv-carousel {
+  position: relative;
+}
+.sv-carousel__track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sv-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+.sv-carousel__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.sv-carousel__counter {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.sv-photo-stub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e9e3dd 0%, #d8d0c8 100%);
+  border: 2px dashed rgba(15, 76, 92, 0.25);
+  user-select: none;
+}
+.sv-photo-stub span {
+  color: rgba(15, 76, 92, 0.45);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .yoga-rooms-veg {
@@ -4862,20 +4839,6 @@ html.satva-consent-modal-open {
   height: 100%;
   object-fit: cover;
 }
-.yoga-book-fast__photo--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.85);
-  border: 2px dashed rgba(15, 76, 92, 0.25);
-}
-.yoga-book-fast__photo--placeholder span {
-  color: rgba(15, 76, 92, 0.45);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 .yoga-book-fast__action {
   margin-top: 28px;
   text-align: center;
@@ -4888,10 +4851,6 @@ html.satva-consent-modal-open {
     margin-left: -24px;
     margin-right: -24px;
     border-radius: 0;
-  }
-  .yoga-book-fast__photo--placeholder {
-    border-left: 0;
-    border-right: 0;
   }
 }
 
@@ -4949,13 +4908,6 @@ html.satva-consent-modal-open {
   border-color: #dc3545;
 }
 
-@media (max-width: 768px) {
-  .yoga-info-veg {
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-}
-
 .yoga-room-types__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4993,52 +4945,6 @@ html.satva-consent-modal-open {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.yoga-room-type__track {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.yoga-room-type__track::-webkit-scrollbar {
-  display: none;
-}
-.yoga-room-type__slide {
-  flex: 0 0 100%;
-  height: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-.yoga-room-type__slide--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #e9e3dd 0%, #d8d0c8 100%);
-  color: rgba(26, 29, 30, 0.45);
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  user-select: none;
-}
-.yoga-room-type__counter {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.02em;
-  pointer-events: none;
 }
 .yoga-room-type__list {
   margin: 20px 0 0;

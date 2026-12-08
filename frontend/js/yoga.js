@@ -216,8 +216,8 @@
         }
     }
 
-    /** Карусели фото в «Типах размещения»: счётчик «1 / N» и подсказка-«подмигивание», пока человек ни разу не свайпнул (сам свайп — CSS scroll-snap). */
-    function initRoomTypeCarousels() {
+    /** Карусели фото (.sv-carousel[data-carousel]): счётчик «1 / N» и подсказка-«подмигивание», пока человек ни разу не свайпнул (сам свайп — CSS scroll-snap). */
+    function initCarousels() {
         var userSwiped = false;
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var NUDGE_PAUSE_MS = 3500;
@@ -260,13 +260,13 @@
             };
         }
 
-        document.querySelectorAll('[data-room-carousel]').forEach(function (fig) {
-            var track = fig.querySelector('.yoga-room-type__track');
+        document.querySelectorAll('[data-carousel]').forEach(function (fig) {
+            var track = fig.querySelector('.sv-carousel__track');
             var slides = track ? track.children : [];
             var total = slides.length;
             if (!track || total < 2) return;
             var counter = document.createElement('div');
-            counter.className = 'yoga-room-type__counter';
+            counter.className = 'sv-carousel__counter';
             counter.setAttribute('aria-hidden', 'true');
             counter.textContent = '1 / ' + total;
             fig.appendChild(counter);
@@ -2187,7 +2187,7 @@
         initPrivacyModal();
         initYogaOfferCancellationModals();
         initYogaLeadModal();
-        initRoomTypeCarousels();
+        initCarousels();
         initYogaPanchaInfoModal();
         initTurnstile();
         LEAD_FORMS.forEach(initLeadForm);

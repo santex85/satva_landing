@@ -1,0 +1,23 @@
+@use '../core' as *;
+
+// Заглушка на месте фото, пока его нет: пунктирная рамка и подпись по центру.
+// Размер и скругление задаёт блок, в который заглушку ставят.
+//
+//   <div class="yoga-team-group__photo-frame sv-photo-stub"><span>Фото будет позже</span></div>
+//   <div class="sv-carousel__slide sv-photo-stub"><span>Фото 2</span></div>
+.sv-photo-stub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, $color-stub-from 0%, $color-stub-to 100%);
+    border: 2px dashed rgba($color-primary, 0.25);
+    user-select: none;
+
+    span {
+        color: rgba($color-primary, 0.45);
+        font-size: 0.875rem;
+        font-weight: $font-weight-semibold;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+}

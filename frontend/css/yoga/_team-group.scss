@@ -29,14 +29,13 @@
         }
     }
 
-    &__photo-placeholder {
+    // Рамка под групповое фото; пока фото нет — внутри заглушка .sv-photo-stub
+    &__photo-frame {
         width: 100%;
         aspect-ratio: 16 / 9;
         max-height: 420px;
         margin: 0 auto;
         border-radius: 20px;
-        background: linear-gradient(135deg, rgba($color-primary, 0.12), rgba($color-accent, 0.18));
-        border: 2px dashed rgba($color-primary, 0.2);
     }
 
     &__caption {
