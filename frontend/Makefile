@@ -1,6 +1,7 @@
 # Satva Landing — быстрые команды
 
 SASS := sass
+.DEFAULT_GOAL := build
 YOGA_SRC := css/yoga.scss
 YOGA_OUT := css/yoga.css
 
@@ -9,7 +10,7 @@ PORT ?= 8765
 # Корень репозитория (frontend/Makefile → на уровень выше)
 GIT_ROOT := $(abspath $(CURDIR)/..)
 
-.PHONY: pull sync deploy-dev css build watch serve run stop-port clean build-prod \
+.PHONY: pull sync deploy-dev css build watch serve run stop-port clean build-prod hash check \
         yoga-css yoga-watch yoga-build-prod build-all yoga-clean \
         yoga-webp yoga-beach-variants yoga-large-webp yoga-hero-variants help
 
@@ -25,18 +26,31 @@ sync: pull build-all
 deploy-dev:
 	$(MAKE) -C $(GIT_ROOT) deploy-dev
 
-# Собрать yoga.css из SCSS (по умолчанию)
-css build yoga-css:
+# Собрать yoga.css и проставить версии кэша во всех HTML (по умолчанию)
+build: css hash
+
+# Только yoga.css из SCSS
+css yoga-css:
 	$(SASS) $(YOGA_SRC) $(YOGA_OUT) --style=expanded
 	@echo "✓ $(YOGA_OUT) собран"
+
+# ?v=<хэш содержимого> у /css/*.css и /js/*.js во всех HTML (руками версии не ставим)
+hash:
+	@python3 scripts/build_pages.py hash
+
+# Проверка перед коммитом: собранное совпадает с закоммиченным
+check:
+	@python3 scripts/build_pages.py check
 
 # Production: минифицированный CSS
 build-prod yoga-build-prod:
 	$(SASS) $(YOGA_SRC) $(YOGA_OUT) --style=compressed --no-source-map
 	@echo "✓ $(YOGA_OUT) (production) собран"
+	@$(MAKE) hash
 	@$(MAKE) yoga-webp yoga-beach-variants yoga-large-webp
 
 # Следить за изменениями и пересобирать
+# (после watch перед коммитом — make hash)
 watch yoga-watch:
 	$(SASS) $(YOGA_SRC) $(YOGA_OUT) --watch --style=expanded
 
@@ -127,7 +141,10 @@ help:
 	@echo "Satva Landing — команды:"
 	@echo ""
 	@echo "  Йога-тур (index.html):"
-	@echo "    make / make css      — пересобрать yoga.css из SCSS"
+	@echo "    make / make build    — yoga.css из SCSS + версии кэша (?v=хэш) во всех HTML"
+	@echo "    make css             — только yoga.css"
+	@echo "    make hash            — только версии кэша"
+	@echo "    make check           — проверить, что всё собрано (перед коммитом)"
 	@echo "    make watch           — watch-режим для yoga.scss"
 	@echo "    make build-prod      — минифицированный yoga.css"
 	@echo "    make yoga-webp       — cwebp: *.webp рядом с jpg/png в img/yoga_tour/"
