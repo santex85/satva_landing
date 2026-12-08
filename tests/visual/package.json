@@ -1,0 +1,13 @@
+{
+  "name": "satva-visual-check",
+  "private": true,
+  "description": "Скриншоты-эталоны шести лендингов (375px и 1280px) и сравнение с ними после правок вёрстки",
+  "scripts": {
+    "baseline": "playwright test --update-snapshots=all",
+    "check": "playwright test",
+    "report": "playwright show-report report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
