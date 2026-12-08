@@ -74,7 +74,7 @@ $veg-header-height-mobile: 96px;
         #yogaBeach .yoga-beach__heading {
             font-size: 24px;
             line-height: 1.2;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         // Панель с e-mail отсюда переехала вниз (#yogaInfo) — блок заканчивается текстом
@@ -199,14 +199,14 @@ $veg-header-height-mobile: 96px;
         }
 
         #yogaRecipes .yoga-rooms-veg__title {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         // Мастер-классы, инфраструктура, йога: заголовок над фото
         #hotelChef .yoga-program__header--top,
         #hotelAmenities .yoga-program__header--top,
         #hotelYoga .yoga-program__header--top {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         #hotelChef .yoga-program__photo--portrait {
@@ -271,7 +271,7 @@ $veg-header-height-mobile: 96px;
             h2 {
                 order: -1;
                 margin: 0;
-                padding: 24px $space-h 20px;
+                padding: 24px $space-h;
                 text-align: center;
             }
 
@@ -401,6 +401,9 @@ $veg-photo-min: 120px;
 
         #yogaFood .yoga-food__lead { @include veg-fill-photo; }
 
+        // Под заголовком 24px, как над ним (gap 20px + 4px)
+        #yogaFood .yoga-food__intro h2 { margin-bottom: 4px; }
+
         // Второй экран: три тарелки встык забирают место, под ними строка о веганском меню
         #yogaFood .yoga-food__plates {
             @include veg-screen;
@@ -436,7 +439,7 @@ $veg-photo-min: 120px;
 
         // Типы размещения: три шага свайпа — вилла, бунгало одноместное, бунгало двуместное.
         // Каждый шаг: подзаголовок → фото → список. Общий заголовок «Типы размещения» стоит
-        // над первым шагом; его высота фиксирована (24 + 29 + 20 = 73px), и первый шаг
+        // над первым шагом; его высота фиксирована (24 + 29 + 24 = 77px), и первый шаг
         // короче на неё, чтобы заголовок с виллой вместе заняли ровно один экран.
         #yogaRoomTypes {
             padding-top: 0;
@@ -445,7 +448,7 @@ $veg-photo-min: 120px;
 
         #yogaRoomTypes .yoga-rooms-veg__title {
             margin: 0;
-            padding: 24px 0 20px;
+            padding: 24px 0;
             line-height: 29px;
             white-space: nowrap;
         }
@@ -466,7 +469,7 @@ $veg-photo-min: 120px;
 
         #yogaMassage .yoga-rooms-veg__title {
             margin: 0;
-            padding: 24px 0 20px;
+            padding: 24px 0;
             line-height: 1.2;
             text-wrap: balance;
         }
@@ -508,8 +511,8 @@ $veg-photo-min: 120px;
         }
 
         .yoga-room-type:first-child {
-            min-height: calc(100vh - #{$veg-header-height-mobile} - 73px);
-            min-height: calc(100lvh - #{$veg-header-height-mobile} - 73px);
+            min-height: calc(100vh - #{$veg-header-height-mobile} - 77px);
+            min-height: calc(100lvh - #{$veg-header-height-mobile} - 77px);
             padding-top: 0;
             scroll-snap-align: none; // шаг начинается с заголовка секции
         }
@@ -642,15 +645,17 @@ $veg-photo-min: 120px;
         }
 
         // Быстро бронируется: текст → фото → кнопка
-        #yogaBookFast { @include veg-screen; }
-        #yogaBookFast .yoga-rooms-veg__container { @include veg-column; }
-        #yogaBookFast .yoga-book-fast__photo { @include veg-fill-photo; }
+        #yogaBookFast { @include veg-screen; justify-content: flex-start; }
+        #yogaBookFast .yoga-rooms-veg__container { @include veg-column; justify-content: flex-start; }
+        #yogaBookFast .yoga-book-fast__head { margin-bottom: 24px; }
+        // Фото забирает всё свободное место (не только квадрат), чтобы под кнопкой не оставалось пустоты
+        #yogaBookFast .yoga-book-fast__photo { @include veg-fill-photo; max-height: none; }
 
         // Мастер-классы: заголовок → фото → текст
         #hotelChef { @include veg-screen; }
         #hotelChef .yoga-program__container,
-        #hotelChef .yoga-program__block { @include veg-column; gap: 20px; }
-        #hotelChef .yoga-program__photo { @include veg-fill-photo; }
+        #hotelChef .yoga-program__block { @include veg-column; gap: 20px; justify-content: flex-start; }
+        #hotelChef .yoga-program__photo { @include veg-fill-photo; max-height: none; }
 
         // Рецепты: заголовок → фото → текст → кнопка
         #yogaRecipes { @include veg-screen; }
@@ -695,7 +700,7 @@ $veg-photo-min: 120px;
         }
 
         #yogaCalc .yoga-rooms-veg__title {
-            margin: 0 0 20px;
+            margin: 0 0 24px;
         }
 
         // «Чем ещё заняться в отеле»: вертикальное видео — фото-колонка забирает всё место под заголовком
