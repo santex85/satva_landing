@@ -77,7 +77,7 @@ $veg-header-height-mobile: 96px;
             margin-bottom: 24px;
         }
 
-        // Панель с e-mail отсюда переехала вниз (#yogaInfo) — блок заканчивается текстом
+        // Блок заканчивается текстом
         #yogaRooms {
             padding-bottom: 24px;
         }
@@ -250,7 +250,7 @@ $veg-header-height-mobile: 96px;
             padding-right: 0;
         }
 
-        // Под экскурсиями сразу бордовая панель с e-mail (#yogaInfo) — без белой полосы между ними
+        // Под экскурсиями и бассейнами без белой полосы: следующий блок начинается сразу
         #hotelActivities,
         #hotelPools {
             padding-bottom: 0;
@@ -632,17 +632,6 @@ $veg-photo-min: 120px;
 
         #yogaReviews .yoga-reviews__step--first .yoga-reviews__card { grid-row: 2; }
         #yogaReviews .yoga-reviews__step--first .yoga-reviews__summary { grid-row: 3; }
-
-        // Бордовая панель с e-mail: на весь экран, содержимое по центру
-        #yogaInfo { @include veg-screen; }
-        #yogaInfo .yoga-rooms-veg__container { @include veg-column; }
-
-        #yogaInfo .yoga-rooms-veg__info {
-            flex: 1 1 auto;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
 
         // Быстро бронируется: текст → фото → кнопка
         #yogaBookFast { @include veg-screen; justify-content: flex-start; }

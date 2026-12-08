@@ -102,6 +102,8 @@
 
   var DESTRUCTIVE_STATUSES = { cancelled: true, spam: true };
 
+  // Сайт сейчас создаёт только procedure_booking и recipes_request. Остальные подписи —
+  // для старых заявок в базе (в фильтре их нет, но в списке «Все типы» они видны).
   var _LEAD_TYPE_LABELS = {
     contact: "Контакт",
     procedure_booking: "Бронирование",
