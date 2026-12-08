@@ -1,4 +1,7 @@
-"""Tawk.to: email-based userId + HMAC hash for widget login()."""
+"""Tawk.to: HMAC hash for widget login().
+
+userId — id заявки, а не e-mail: раньше любой мог указать в форме чужой e-mail и получить
+подпись для входа в чат под этим человеком."""
 
 import hashlib
 import hmac
@@ -32,16 +35,17 @@ def build_tawk_login_payload(
     name: str | None,
     email: str | None,
     phone: str | None,
+    lead_id: str | None = None,
 ) -> TawkLoginPayload | None:
     api_key = (settings.TAWK_JS_API_KEY or "").strip()
     if not api_key:
         return None
 
     email_norm = normalize_email(email)
-    if not email_norm:
+    if not email_norm or not lead_id:
         return None
 
-    user_id = email_norm
+    user_id = f"lead-{lead_id}"
     e164 = normalize_phone_e164(phone)
     return TawkLoginPayload(
         userId=user_id,
@@ -56,5 +60,6 @@ def contact_response_with_tawk(
     name: str | None,
     email: str | None,
     phone: str | None,
+    lead_id: str | None = None,
 ) -> ContactResponse:
-    return ContactResponse(tawk_login=build_tawk_login_payload(name, email, phone))
+    return ContactResponse(tawk_login=build_tawk_login_payload(name, email, phone, lead_id))

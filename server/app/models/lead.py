@@ -1,11 +1,16 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from sqlalchemy import Boolean, String, DateTime, ForeignKey, Text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
 
+
+
+
+def _utcnow() -> datetime:
+    return datetime.now(timezone.utc)
 
 class LeadType:
     CONTACT = "contact"
@@ -42,14 +47,14 @@ class Lead(Base):
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     type: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
     payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
     source: Mapped[str | None] = mapped_column(String(64), nullable=True)
     status: Mapped[str] = mapped_column(String(32), index=True, nullable=False, default=LeadStatus.NEW)
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True, nullable=True)
     updated_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         nullable=True,
-        onupdate=datetime.utcnow,
+        onupdate=_utcnow,
     )
     promo_id: Mapped[str | None] = mapped_column(Text, nullable=True)
     promo_optin: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false", default=False)
@@ -68,7 +73,7 @@ class Consent(Base):
     geo_country_code: Mapped[str | None] = mapped_column(String(2), nullable=True)
     geo_city: Mapped[str | None] = mapped_column(String(128), nullable=True)
     geo_resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
     policy_version: Mapped[str] = mapped_column(String(64), nullable=False)
     user_agent: Mapped[str | None] = mapped_column(Text, nullable=True)
     referer: Mapped[str | None] = mapped_column(Text, nullable=True)

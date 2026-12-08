@@ -1,5 +1,5 @@
 import logging
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from html import escape
 
 import resend
@@ -102,7 +102,6 @@ _CONFIRMATION_FIELD_ORDER = (
     "preferred_date",
     "departure_date",
     "guest_count",
-    "comment",
     "phone",
 )
 
@@ -223,7 +222,14 @@ def _format_value(key: str, value) -> str | None:
     if key in ("preferred_date", "departure_date"):
         return _format_date(str(value))
 
-    return str(value).strip()
+    return _indent_multiline(str(value).strip())
+
+
+def _indent_multiline(text: str) -> str:
+    """Переносы строк в тексте из формы (комментарий) — с отметкой «│», чтобы в письме менеджеру
+    комментарий не мог изобразить отдельную строку вроде «Телефон: …»."""
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    return "\n    │ ".join(lines)
 
 
 def _lead_type_label(lead_type: str) -> str:
@@ -372,23 +378,13 @@ def _build_body(
     payload: dict,
     created_at: datetime | None,
     source: str | None,
-    *,
-    promo_optin: bool = False,
-    stay_nights: int | None = None,
 ) -> str:
-    created = (created_at or datetime.utcnow()).strftime("%Y-%m-%d %H:%M UTC")
+    created = (created_at or datetime.now(timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")
     merged = dict(payload)
     if source and not _is_empty(source):
         merged.setdefault("source", source)
 
     lines: list[str] = []
-    if promo_optin:
-        nights_display = stay_nights if stay_nights is not None else "—"
-        lines.append(
-            f"🎁 АКЦИЯ «+1 день в подарок» · ночей: {nights_display}"
-        )
-        lines.append("")
-
     lines.extend([
         f"Тип заявки: {_lead_type_label(lead_type)}",
         f"Дата: {created}",
@@ -426,35 +422,23 @@ def send_lead_notification(
     source: str | None = None,
     db: Session | None = None,
     *,
-    promo_optin: bool = False,
-    preferred_date: str | None = None,
-    departure_date: str | None = None,
+    recipients: list[str] | None = None,
 ) -> None:
     if not settings.RESEND_API_KEY or not settings.RESEND_FROM:
         logger.warning("Resend not configured, skipping email")
         return
 
-    recipients = get_lead_notification_emails(db) if db is not None else _recipients()
+    if recipients is None:
+        recipients = get_lead_notification_emails(db) if db is not None else _recipients()
     if not recipients:
         logger.warning("No lead notification recipients configured, skipping email")
         return
-
-    from app.services.promo import count_stay_nights
-
-    stay_nights = count_stay_nights(preferred_date, departure_date)
 
     subject = f"Новая заявка с сайта — {_lead_type_label(lead_type)}"
     site_tag = _site_tag(payload)
     if site_tag:
         subject = f"Новая заявка с сайта ({site_tag}) — {_lead_type_label(lead_type)}"
-    body = _build_body(
-        lead_type,
-        payload,
-        created_at,
-        source,
-        promo_optin=promo_optin,
-        stay_nights=stay_nights,
-    )
+    body = _build_body(lead_type, payload, created_at, source)
 
     resend.api_key = settings.RESEND_API_KEY
     try:
@@ -507,7 +491,7 @@ def send_lead_confirmation(
         })
         logger.info(
             "Lead confirmation email sent",
-            extra={"lead_type": lead_type, "lang": lang, "recipient": email},
+            extra={"lead_type": lead_type, "lang": lang},
         )
     except Exception as e:
         logger.error(

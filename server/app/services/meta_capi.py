@@ -6,7 +6,7 @@ import hashlib
 import logging
 import re
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 
 import httpx
 
@@ -70,7 +70,7 @@ def send_meta_lead_event(
     if fbc:
         user_data["fbc"] = fbc
 
-    ts = int((event_time or datetime.utcnow()).timestamp())
+    ts = int((event_time or datetime.now(timezone.utc)).timestamp())
     payload = {
         "data": [
             {

@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, field_validator
+from pydantic import ConfigDict, BaseModel, field_validator
 
 from app.models.lead import LEAD_STATUSES
 
@@ -15,8 +15,7 @@ class ConsentOut(BaseModel):
     geo_country_code: str | None = None
     geo_city: str | None = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class LeadOut(BaseModel):
@@ -30,15 +29,13 @@ class LeadOut(BaseModel):
     promo_id: str | None = None
     promo_optin: bool = False
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class LeadDetailOut(LeadOut):
     consents: list[ConsentOut] = []
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class LeadUpdate(BaseModel):

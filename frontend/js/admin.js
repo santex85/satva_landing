@@ -35,6 +35,12 @@
     "user.role_change": "Смена роли пользователя",
     "settings.update": "Обновление настроек",
     "settings.umami_update": "Обновление настроек Umami",
+    "settings.umami_test": "Проверка подключения Umami",
+    "auth.login_failed": "Неудачная попытка входа",
+    "leads.export": "Выгрузка заявок в CSV",
+    "note.create": "Добавлена заметка к заявке",
+    "note.update": "Изменена заметка к заявке",
+    "note.delete": "Удалена заметка к заявке",
   };
 
   var PAGE_TITLES = {
@@ -2413,6 +2419,7 @@
               setFormMessage(els.loginMessage, "Неверный email или пароль", true);
               return null;
             }
+            if (res.status === 429) throw new Error("Слишком много попыток входа. Подождите 15 минут и попробуйте снова.");
             if (!res.ok) throw new Error("Ошибка входа");
             return res.json();
           })
@@ -2807,6 +2814,8 @@
           })
           .then(function (data) {
             if (!data) return;
+            // Сервер отзывает старые токены и выдаёт новый — без этого панель выкидывала на вход.
+            if (data.access_token) setToken(data.access_token);
             els.passwordForm.reset();
             setFormMessage(els.passwordMessage, "Пароль изменён", false);
           })

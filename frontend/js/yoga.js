@@ -28,7 +28,8 @@
 
     function isPartnerPage() {
         var path = (window.location.pathname || '').replace(/\/+$/, '') || '/';
-        return path === '/partners' || path.indexOf('/partners/') === 0;
+        // /partners/ и русская версия /ru/partners/ — заявки уходят во вкладку «Партнёры» (source partner-*)
+        return /^\/(ru\/)?partners(\/|$)/.test(path);
     }
 
     function applyLeadMeta(payload, form) {
@@ -55,9 +56,10 @@
             submitting: 'Отправка…',
             submitButton: 'Отправить заявку',
             nameMin: 'Минимум 2 символа',
-            nameChars: 'Только буквы, дефис и пробел',
+            nameChars: 'Только буквы, дефис, апостроф и пробел',
             rateLimit: 'Слишком много запросов. Подождите минуту.',
             datesBothOrEmpty: 'Укажите обе даты заезда и выезда или оставьте поля пустыми.',
+            datePast: 'Дата заезда не может быть в прошлом.',
             departureBeforeArrival: 'Дата выезда не может быть раньше даты заезда.',
             cooldown: 'Подождите несколько секунд перед повторной отправкой.',
             consentRequired: 'Нужно согласие с политикой конфиденциальности, публичной офертой и условиями отмены бронирования.',
@@ -78,9 +80,10 @@
             submitting: 'Sending…',
             submitButton: 'Send Enquiry',
             nameMin: 'At least 2 characters',
-            nameChars: 'Letters, hyphens and spaces only',
+            nameChars: 'Letters, hyphens, apostrophes and spaces only',
             rateLimit: 'Too many requests. Please wait a minute.',
             datesBothOrEmpty: 'Enter both arrival and departure dates, or leave both empty.',
+            datePast: 'Arrival date cannot be in the past.',
             departureBeforeArrival: 'Departure date cannot be before arrival date.',
             cooldown: 'Please wait a few seconds before submitting again.',
             consentRequired: 'Please agree to the Privacy Policy, Terms & Conditions and Cancellation Policy.',
@@ -163,6 +166,10 @@
     }
 
     function trackTawkLeadEvent(lead) {
+        // Чата Tawk может не быть (не загружен, заблокирован, нет согласия на cookies) —
+        // без этой проверки заявка без e-mail падала здесь, и посетитель видел «Не удалось отправить»,
+        // хотя заявка уже сохранена на сервере.
+        if (!window.Tawk_API || typeof window.Tawk_API.addEvent !== 'function') return;
         var eventMeta = buildTawkEventMeta(lead);
         if (!Object.keys(eventMeta).length) return;
         if (typeof window.Tawk_API.addEvent === 'function') {
@@ -319,7 +326,17 @@
     }
 
     /** Синхронизирует контакт Tawk (login по email + event). Без email — только addEvent. */
+    // Синхронизация с чатом — необязательная: любая её ошибка не должна превращать
+    // успешную отправку формы в «Не удалось отправить».
     function setTawkVisitor(lead, tawkLogin) {
+        try {
+            setTawkVisitorUnsafe(lead, tawkLogin);
+        } catch (e) {
+            if (window.console) console.warn('Tawk visitor sync failed:', e);
+        }
+    }
+
+    function setTawkVisitorUnsafe(lead, tawkLogin) {
         if (!lead || typeof lead !== 'object') return;
 
         if (!lead.email || !String(lead.email).trim()) {
@@ -412,6 +429,18 @@
     }
 
     /** Проверка номера: минимум 10 цифр суммарно; для +66 — тайское правило. */
+    // Имя: буквы любого алфавита (José, Zoë, тайские имена), пробел, дефис, апостроф — как на сервере.
+    var YOGA_NAME_RE = /^(?:\p{L}|\p{M}|[ '’-])+$/u;
+
+    /** Вчерашняя дата ГГГГ-ММ-ДД (запас на часовые пояса): заезд раньше неё сервер отклоняет. */
+    function yogaYesterdayIso() {
+        var d = new Date();
+        d.setDate(d.getDate() - 1);
+        var m = d.getMonth() + 1;
+        var day = d.getDate();
+        return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+    }
+
     function yogaValidateIntlPhone(hiddenVal, phoneErr, errInput) {
         var raw = hiddenVal || '';
         var digits = raw.replace(/\D/g, '');
@@ -1687,7 +1716,7 @@
                 if (nameIn) nameIn.classList.add('yoga-form__input--error');
                 return false;
             }
-            if (!/^[а-яА-ЯёЁa-zA-Z\s-]+$/.test(v)) {
+            if (!YOGA_NAME_RE.test(v)) {
                 if (nameErr) nameErr.textContent = t('nameChars');
                 if (nameIn) nameIn.classList.add('yoga-form__input--error');
                 return false;
@@ -1725,7 +1754,7 @@
             if (Array.isArray(d)) {
                 var parts = [];
                 for (var i = 0; i < d.length; i++) {
-                    if (d[i] && typeof d[i].msg === 'string') parts.push(d[i].msg);
+                    if (d[i] && typeof d[i].msg === 'string') parts.push(d[i].msg.replace(/^Value error,\s*/, ''));
                 }
                 if (parts.length) return parts.join(' ');
             }
@@ -1742,6 +1771,10 @@
             }
             if (d < a) {
                 showFormError(t('departureBeforeArrival'));
+                return false;
+            }
+            if (a < yogaYesterdayIso()) {
+                showFormError(t('datePast'));
                 return false;
             }
             return true;
@@ -1949,7 +1982,7 @@
                 if (nameIn) nameIn.classList.add('yoga-form__input--error');
                 return false;
             }
-            if (!/^[а-яА-ЯёЁa-zA-Z\s-]+$/.test(v)) {
+            if (!YOGA_NAME_RE.test(v)) {
                 if (nameErr) nameErr.textContent = t('nameChars');
                 if (nameIn) nameIn.classList.add('yoga-form__input--error');
                 return false;
@@ -1972,6 +2005,10 @@
             }
             if (d < a) {
                 showFormError(t('departureBeforeArrival'));
+                return false;
+            }
+            if (a < yogaYesterdayIso()) {
+                showFormError(t('datePast'));
                 return false;
             }
             return true;
@@ -2003,7 +2040,7 @@
             if (Array.isArray(d)) {
                 var parts = [];
                 for (var i = 0; i < d.length; i++) {
-                    if (d[i] && typeof d[i].msg === 'string') parts.push(d[i].msg);
+                    if (d[i] && typeof d[i].msg === 'string') parts.push(d[i].msg.replace(/^Value error,\s*/, ''));
                 }
                 if (parts.length) return parts.join(' ');
             }

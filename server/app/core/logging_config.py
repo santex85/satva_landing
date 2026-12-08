@@ -3,6 +3,9 @@ import sys
 import json
 from typing import Any
 
+# Стандартные атрибуты LogRecord; всё остальное в record.__dict__ пришло из extra={...}.
+_STD_ATTRS = frozenset(vars(logging.LogRecord("", 0, "", 0, "", None, None))) | {"message", "asctime", "taskName"}
+
 
 class JsonFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
@@ -22,11 +25,11 @@ class JsonFormatter(logging.Formatter):
             log_obj["ip"] = record.ip
         if record.exc_info:
             log_obj["exception"] = self.formatException(record.exc_info)
-        if hasattr(record, "extra") and record.extra:
-            for k, v in record.extra.items():
-                if k not in log_obj:
-                    log_obj[k] = v
-        return json.dumps(log_obj, ensure_ascii=False)
+        for k, v in record.__dict__.items():
+            if k in _STD_ATTRS or k in log_obj or k.startswith("_"):
+                continue
+            log_obj[k] = v if isinstance(v, (str, int, float, bool, type(None), list, dict)) else str(v)
+        return json.dumps(log_obj, ensure_ascii=False, default=str)
 
 
 def setup_logging(debug: bool = False) -> None:

@@ -1,0 +1,10 @@
+# Секреты передаются в контейнер через env_file (docker-compose), в образ их не копируем.
+.env
+.env.*
+!.env.example
+# Локальные окружения и кэш
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/

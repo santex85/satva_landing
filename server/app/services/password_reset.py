@@ -6,13 +6,13 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.core.security import get_password_hash, verify_password, create_access_token, bump_token_version
 from app.models import AdminUser, AdminPasswordReset
 from app.services.audit import log_audit
-from app.services.email import send_password_reset
 
 logger = logging.getLogger(__name__)
 
@@ -21,18 +21,18 @@ def _hash_token(raw_token: str) -> str:
     return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
 
-def request_password_reset(db: Session, email: str) -> None:
-    """Создать токен и отправить письмо. Тихо выходит, если email не найден
-    (не раскрываем, какие адреса зарегистрированы)."""
+def request_password_reset(db: Session, email: str) -> dict | None:
+    """Создать токен. Возвращает параметры письма (отправляет его вызывающий — в фоне, после commit)
+    или None, если email не найден (не раскрываем, какие адреса зарегистрированы)."""
     email = (email or "").strip().lower()
     user = (
         db.query(AdminUser)
-        .filter(AdminUser.email == email, AdminUser.is_active == True)
+        .filter(func.lower(AdminUser.email) == email, AdminUser.is_active == True)  # noqa: E712
         .first()
     )
     if not user:
-        logger.info("Password reset requested for unknown email", extra={"email": email})
-        return
+        logger.info("Password reset requested for unknown email")
+        return None
 
     now = datetime.now(timezone.utc)
     pending = (
@@ -65,7 +65,7 @@ def request_password_reset(db: Session, email: str) -> None:
         target_id=str(user.id),
         meta={"email": user.email},
     )
-    send_password_reset(email=user.email, raw_token=raw_token, expires_at=expires_at)
+    return {"email": user.email, "raw_token": raw_token, "expires_at": expires_at}
 
 
 def get_reset_by_token(db: Session, raw_token: str) -> AdminPasswordReset:

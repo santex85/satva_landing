@@ -1,6 +1,7 @@
 import csv
 import io
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import and_, case, literal, or_, func, not_, select
 from sqlalchemy.orm import Query, Session
@@ -18,6 +19,21 @@ SITE_CHANNEL_RU = "ru"
 SITE_CHANNEL_EN = "en"
 SITE_CHANNEL_PARTNER = "partner"
 VALID_SITE_CHANNELS = frozenset({SITE_CHANNEL_RU, SITE_CHANNEL_EN, SITE_CHANNEL_PARTNER})
+
+# «Сегодня» и разбивка по дням — по времени отеля (Самуи, UTC+7), а не по UTC:
+# раньше «сегодня» начиналось в 07:00 по местному времени.
+HOTEL_TZ_NAME = "Asia/Bangkok"
+HOTEL_TZ = ZoneInfo(HOTEL_TZ_NAME)
+
+# Ячейки, которые Excel/Sheets воспринимают как формулу (=HYPERLINK(...) в телефоне или e-mail).
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _csv_safe(value) -> str:
+    text = "" if value is None else str(value)
+    if text.startswith(_CSV_FORMULA_PREFIXES):
+        return "'" + text
+    return text
 
 
 def _partner_lead_clause():
@@ -138,7 +154,7 @@ def leads_to_csv(leads: list[Lead]) -> str:
     writer.writerow(["created_at", "type", "status", "site", "name", "phone", "email", "source"])
     for lead in leads:
         payload = lead.payload or {}
-        writer.writerow([
+        writer.writerow([_csv_safe(v) for v in (
             lead.created_at.isoformat() if lead.created_at else "",
             lead.type,
             lead.status,
@@ -147,7 +163,7 @@ def leads_to_csv(leads: list[Lead]) -> str:
             payload.get("phone", ""),
             payload.get("email", ""),
             lead.source or "",
-        ])
+        )])
     return output.getvalue()
 
 
@@ -187,7 +203,7 @@ def get_lead_stats(
         .all()
     )
     by_status = {row.status: int(row.lead_count) for row in status_rows}
-    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today_start = datetime.now(HOTEL_TZ).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
     today_count = count_leads(
         db,
         archived=archived,
@@ -206,7 +222,7 @@ def get_lead_stats(
 
 
 def get_leads_by_day(db: Session, start: datetime, end: datetime) -> list[dict]:
-    day = func.date_trunc("day", Lead.created_at)
+    day = func.date_trunc("day", func.timezone(HOTEL_TZ_NAME, Lead.created_at))
     rows = (
         db.query(day.label("day"), func.count(Lead.id).label("lead_count"))
         .filter(Lead.created_at >= start, Lead.created_at <= end)

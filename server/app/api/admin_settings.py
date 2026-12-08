@@ -19,6 +19,7 @@ from app.services.app_settings import (
     get_umami_settings_raw,
     set_lead_notification_emails,
     set_umami_settings,
+    validate_umami_api_base,
 )
 from app.services.audit import log_audit
 from app.services.umami import test_umami_connection
@@ -104,17 +105,26 @@ def update_umami_admin_settings(
 def test_umami_admin_settings(
     body: UmamiSettingsTest,
     db: Session = Depends(get_db),
-    _: AdminUser = Depends(require_role(AdminRole.OWNER)),
+    user: AdminUser = Depends(require_role(AdminRole.OWNER)),
 ):
-    credentials = get_umami_settings_raw(db)
-    api_key = credentials["api_key"]
+    try:
+        api_base = validate_umami_api_base(body.api_base)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    stored = get_umami_settings_raw(db)
     if body.api_key is not None and body.api_key.strip():
         api_key = body.api_key.strip()
+    elif api_base == (stored["api_base"] or "").rstrip("/"):
+        api_key = stored["api_key"]
+    else:
+        raise HTTPException(status_code=400, detail="При смене адреса API введите ключ Umami заново")
 
     credentials = {
         "api_key": api_key,
         "website_id": body.website_id.strip(),
-        "api_base": body.api_base.strip(),
+        "api_base": api_base,
     }
     ok, message, visitors = test_umami_connection(credentials)
+    log_audit(db, actor=user, action="settings.umami_test", target_type="settings", target_id="umami", meta={"api_base": api_base, "ok": ok})
+    db.commit()
     return UmamiSettingsTestOut(ok=ok, message=message, visitors=visitors)

@@ -1,14 +1,13 @@
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import ConfigDict, BaseModel, EmailStr, Field
 
 
 class NoteAuthorOut(BaseModel):
     id: int
     email: EmailStr
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class LeadNoteOut(BaseModel):
@@ -18,13 +17,16 @@ class LeadNoteOut(BaseModel):
     updated_at: datetime | None
     author: NoteAuthorOut
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
+
+
+# Ограничение длины заметки: раньше принималось сколько угодно (100 000+ символов).
+NOTE_MAX_LENGTH = 10000
 
 
 class LeadNoteCreate(BaseModel):
-    body: str = Field(min_length=1)
+    body: str = Field(min_length=1, max_length=NOTE_MAX_LENGTH)
 
 
 class LeadNoteUpdate(BaseModel):
-    body: str = Field(min_length=1)
+    body: str = Field(min_length=1, max_length=NOTE_MAX_LENGTH)

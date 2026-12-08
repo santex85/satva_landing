@@ -1,15 +1,21 @@
-"""Create lead + consent in DB, then send email notification."""
+"""Create lead + consent in DB, then send email notifications in the background."""
 
-from fastapi import HTTPException, Request, BackgroundTasks
+import logging
+
+from fastapi import BackgroundTasks, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from app.config import settings
+from app.core.client_ip import get_client_ip
 from app.models import Consent, Lead
+from app.services.app_settings import get_lead_notification_emails
 from app.services.email import (
     send_lead_confirmation,
     send_lead_notification,
 )
 from app.services.geoip import resolve_and_store_geo
+
+logger = logging.getLogger(__name__)
 
 
 def submit_lead(
@@ -20,8 +26,6 @@ def submit_lead(
     honeypot: str | None,
     source: str | None = None,
     background_tasks: BackgroundTasks | None = None,
-    promo_id: str | None = None,
-    promo_optin: bool = False,
     send_confirmation: bool = True,
 ) -> Lead:
     if honeypot and honeypot.strip():
@@ -31,17 +35,15 @@ def submit_lead(
         type=lead_type,
         payload=payload,
         source=source or "landing",
-        promo_id=promo_id,
-        promo_optin=promo_optin,
     )
     db.add(lead)
     db.flush()
 
-    client_host = request.client.host if request.client else None
-    forwarded = request.headers.get("x-forwarded-for")
-    ip_address = (forwarded.split(",")[0].strip() if forwarded else None) or client_host
-    user_agent = request.headers.get("user-agent")
-    referer = request.headers.get("referer")
+    # Только проверенный IP (app/core/client_ip.py): подделанный X-Forwarded-For длиннее 45 символов
+    # раньше ронял сохранение заявки с ошибкой 500.
+    ip_address = get_client_ip(request)
+    user_agent = (request.headers.get("user-agent") or "")[:1000] or None
+    referer = (request.headers.get("referer") or "")[:2000] or None
 
     consent = Consent(
         lead_id=lead.id,
@@ -58,24 +60,32 @@ def submit_lead(
     if background_tasks and ip_address and consent.id:
         background_tasks.add_task(resolve_and_store_geo, consent.id, ip_address)
 
+    # Получателей читаем сейчас (сессия БД закрывается до фоновых задач), а сами письма уходят
+    # после ответа посетителю: медленный почтовый сервис больше не держит форму и не вызывает
+    # повторных отправок и дублей заявок.
     try:
-        send_lead_notification(
-            lead_type,
-            lead.payload,
-            lead.created_at,
-            source=source,
-            db=db,
-            promo_optin=lead.promo_optin,
-            preferred_date=payload.get("preferred_date"),
-            departure_date=payload.get("departure_date"),
-        )
+        recipients = get_lead_notification_emails(db)
     except Exception:
-        pass
+        logger.exception("Failed to load lead notification recipients")
+        recipients = None
 
+    jobs = [
+        (send_lead_notification, (lead_type, lead.payload, lead.created_at), {"source": source, "recipients": recipients}),
+    ]
     if send_confirmation:
-        try:
-            send_lead_confirmation(lead_type, lead.payload, lead.created_at, source=source)
-        except Exception:
-            pass
+        jobs.append((send_lead_confirmation, (lead_type, lead.payload, lead.created_at), {"source": source}))
+
+    for func, args, kwargs in jobs:
+        if background_tasks is not None:
+            background_tasks.add_task(_safe_call, func, *args, **kwargs)
+        else:
+            _safe_call(func, *args, **kwargs)
 
     return lead
+
+
+def _safe_call(func, *args, **kwargs) -> None:
+    try:
+        func(*args, **kwargs)
+    except Exception:
+        logger.exception("Lead email task failed", extra={"task": getattr(func, "__name__", str(func))})

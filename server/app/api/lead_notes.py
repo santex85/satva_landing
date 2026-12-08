@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.api.deps import get_current_user
 from app.core.database import get_db
+from app.services.audit import log_audit
 from app.models import Lead, LeadNote, AdminUser, AdminRole
 from app.schemas.notes import LeadNoteOut, LeadNoteCreate, LeadNoteUpdate
 
@@ -58,6 +59,8 @@ def create_note(
         created_at=datetime.now(timezone.utc),
     )
     db.add(note)
+    db.flush()
+    log_audit(db, actor=user, action="note.create", target_type="lead", target_id=str(lead_id), meta={"note_id": note.id})
     db.commit()
     db.refresh(note)
     note = (
@@ -93,6 +96,7 @@ def update_note(
         raise HTTPException(status_code=400, detail="Текст заметки не может быть пустым")
     note.body = text
     note.updated_at = datetime.now(timezone.utc)
+    log_audit(db, actor=user, action="note.update", target_type="lead", target_id=str(lead_id), meta={"note_id": note.id})
     db.commit()
     db.refresh(note)
     return note
@@ -111,6 +115,7 @@ def delete_note(
         raise HTTPException(status_code=404, detail="Note not found")
     if not _can_edit_note(user, note):
         raise HTTPException(status_code=403, detail="Недостаточно прав")
+    log_audit(db, actor=user, action="note.delete", target_type="lead", target_id=str(lead_id), meta={"note_id": note.id})
     db.delete(note)
     db.commit()
     return {"ok": True}

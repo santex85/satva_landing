@@ -1,10 +1,15 @@
 import re
-from enum import Enum
+from datetime import date, timedelta
 
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 _LEAD_SOURCE_WHITELIST = frozenset({"landing", "popup", "footer", "yoga-bridge"})
 _LEAD_LANG_WHITELIST = frozenset({"en", "ru"})
+# Буквы любого алфавита (включая комбинируемые знаки — тайские имена), пробел, дефис, апостроф.
+_NAME_RE = re.compile(r"^(?:[^\W\d_]|[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]|[ '’\-])+$")
+# Даты заезда/выезда: не раньше вчера (часовые пояса) и не дальше 3 лет.
+_STAY_PAST_DAYS = 1
+_STAY_FUTURE_DAYS = 3 * 366
 
 
 class LeadSubmissionBase(BaseModel):
@@ -38,9 +43,11 @@ class LeadSubmissionBase(BaseModel):
     @field_validator("name")
     @classmethod
     def name_letters_only(cls, v: str) -> str:
-        if not re.match(r"^[а-яА-ЯёЁa-zA-Z\s\-]+$", v.strip()):
+        # Буквы любого алфавита (José, Zoë, тайские имена), пробел, дефис, апостроф; без цифр и переносов строк.
+        v = re.sub(r" {2,}", " ", v.strip())
+        if not _NAME_RE.match(v):
             raise ValueError("Имя может содержать только буквы")
-        return v.strip()
+        return v
 
     @field_validator("phone")
     @classmethod
@@ -95,51 +102,6 @@ class LeadSubmissionBase(BaseModel):
         if v is None:
             return None
         if isinstance(v, str) and not v.strip():
-            return None
-        return str(v).strip()
-
-
-class InfoRequest(BaseModel):
-    """POST /api/info-request — заявка из одного e-mail («Получить всю информацию» на /veg/)."""
-
-    email: EmailStr
-    consent: bool = Field(..., description="Must be true")
-    website: str | None = Field(None, description="Honeypot - must be empty")
-    captcha_token: str | None = Field(None, description="Cloudflare Turnstile token")
-    lang: str | None = Field(None, max_length=8)
-    utm_source: str | None = Field(None, max_length=256)
-    utm_medium: str | None = Field(None, max_length=256)
-    utm_campaign: str | None = Field(None, max_length=256)
-    utm_content: str | None = Field(None, max_length=256)
-    utm_term: str | None = Field(None, max_length=256)
-    fbclid: str | None = Field(None, max_length=512)
-
-    @field_validator("email", mode="before")
-    @classmethod
-    def email_strip(cls, v):
-        return v.strip() if isinstance(v, str) else v
-
-    @field_validator("consent")
-    @classmethod
-    def consent_required(cls, v: bool) -> bool:
-        if v is not True:
-            raise ValueError("Необходимо согласие с политикой конфиденциальности")
-        return v
-
-    @field_validator("lang", mode="before")
-    @classmethod
-    def lang_whitelist(cls, v):
-        if v is None or (isinstance(v, str) and not v.strip()):
-            return None
-        s = str(v).strip().lower()
-        return s if s in _LEAD_LANG_WHITELIST else None
-
-    @field_validator(
-        "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", mode="before"
-    )
-    @classmethod
-    def empty_attribution_to_none(cls, v):
-        if v is None or (isinstance(v, str) and not v.strip()):
             return None
         return str(v).strip()
 
@@ -213,24 +175,12 @@ class RecipesRequest(BaseModel):
         return self
 
 
-class ContactRequest(LeadSubmissionBase):
-    """POST /api/contact"""
-
-
-class PackageSlug(str, Enum):
-    yoga = "yoga"
-    detox = "detox"
-    panchakarma = "panchakarma"
-
-
 class BookingRequest(LeadSubmissionBase):
     procedure: str = Field(..., min_length=1, max_length=300)
     preferred_date: str | None = Field(None, max_length=64)
     departure_date: str | None = Field(None, max_length=64)
     guest_count: int | None = Field(None, ge=1, le=999, description="Approximate number of guests")
     comment: str | None = Field(None, max_length=2000)
-    promo_id: str | None = Field(None, max_length=64)
-    promo_optin: bool = False
 
     @field_validator("guest_count", mode="before")
     @classmethod
@@ -244,6 +194,26 @@ class BookingRequest(LeadSubmissionBase):
     def procedure_strip(cls, v: str) -> str:
         return v.strip()
 
+    @field_validator("preferred_date", "departure_date", mode="before")
+    @classmethod
+    def stay_date_iso(cls, v):
+        """Даты приходят из <input type="date"> как ГГГГ-ММ-ДД; раньше сервер принимал любой текст."""
+        if v is None or (isinstance(v, str) and not v.strip()):
+            return None
+        text = str(v).strip()
+        try:
+            parsed = date.fromisoformat(text)
+        except ValueError:
+            raise ValueError("Дата должна быть в формате ГГГГ-ММ-ДД")
+        today = date.today()
+        if parsed < today - timedelta(days=_STAY_PAST_DAYS):
+            raise ValueError("Дата не может быть в прошлом")
+        if parsed > today + timedelta(days=_STAY_FUTURE_DAYS):
+            raise ValueError("Дата слишком далеко в будущем")
+        return parsed.isoformat()
 
-class PackageRequest(LeadSubmissionBase):
-    package_slug: PackageSlug
+    @model_validator(mode="after")
+    def departure_after_arrival(self):
+        if self.preferred_date and self.departure_date and self.departure_date < self.preferred_date:
+            raise ValueError("Дата выезда не может быть раньше даты заезда")
+        return self

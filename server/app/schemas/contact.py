@@ -1,8 +1,6 @@
 from pydantic import BaseModel, EmailStr
 
-from app.schemas.public_forms import ContactRequest
-
-__all__ = ["ContactRequest", "ContactResponse", "TawkLoginPayload"]
+__all__ = ["ContactResponse", "TawkLoginPayload"]
 
 
 class TawkLoginPayload(BaseModel):

@@ -7,40 +7,22 @@ import httpx
 from fastapi import HTTPException, Request
 
 from app.config import settings
+from app.core.client_ip import get_client_ip
 
 logger = logging.getLogger(__name__)
 
 TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 
 
-def _host_is_localhost(request: Request) -> bool:
-    """Host с браузера при открытии http://localhost / 127.0.0.1 (Docker compose dev)."""
-    raw = (request.headers.get("host") or "").strip()
-    if not raw:
-        return False
-    if raw.startswith("["):
-        end = raw.find("]")
-        host = (raw[1:end] if end != -1 else "").lower()
-    else:
-        host, _, _ = raw.partition(":")
-        host = host.lower()
-    if host in ("localhost", "127.0.0.1", "::1"):
-        return True
-    if host.endswith(".localhost"):
-        return True
-    return False
-
-
 def verify_turnstile_or_skip(request: Request, captcha_token: str | None) -> None:
     """
-    На localhost (Host header) — не проверяем Turnstile.
-    Если TURNSTILE_SECRET_KEY пустой и DEBUG — пропуск.
-    Если секрета нет и не DEBUG — 503.
+    Если TURNSTILE_SECRET_KEY пустой и (DEBUG или нет site key) — пропуск (локальная разработка).
+    Если секрета нет, а site key задан и не DEBUG — 503.
     Иначе — проверка токена у Cloudflare.
-    """
-    if _host_is_localhost(request):
-        return
 
+    Пропуска по заголовку Host больше нет: на проде запрос с «Host: localhost» на IP сервера
+    проходил без капчи (nginx на хосте отдаёт такой запрос в приложение как есть).
+    """
     secret = (settings.TURNSTILE_SECRET_KEY or "").strip()
     site_key = (settings.TURNSTILE_SITE_KEY or "").strip()
     if not secret:
@@ -56,9 +38,7 @@ def verify_turnstile_or_skip(request: Request, captcha_token: str | None) -> Non
     if not token:
         raise HTTPException(status_code=400, detail="Пройдите проверку капчи")
 
-    client_host = request.client.host if request.client else None
-    forwarded = request.headers.get("x-forwarded-for")
-    remote_ip = (forwarded.split(",")[0].strip() if forwarded else None) or client_host
+    remote_ip = get_client_ip(request)
 
     data: dict[str, Any] = {"secret": secret, "response": token}
     if remote_ip:

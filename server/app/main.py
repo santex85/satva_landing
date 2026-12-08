@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
@@ -9,12 +11,10 @@ from app.core.logging_config import setup_logging
 from app.core.middleware import RequestIdMiddleware
 from app.api import (
     health,
-    contact,
     auth,
     leads,
     public_config,
     booking,
-    package_request,
     info_request,
     admin_settings,
     admin_analytics,
@@ -27,6 +27,12 @@ setup_logging(debug=settings.DEBUG)
 
 if not settings.DEBUG and settings.JWT_SECRET == "change-me-in-production":
     raise RuntimeError("JWT_SECRET must be set in production (not the default value)")
+# Слабый секрет — громкая ошибка в логе, но без остановки: падение при выкатке уронило бы и формы заявок.
+_WEAK_JWT_SECRETS = {"your-secret-key-change-in-production", "secret", "changeme"}
+if not settings.DEBUG and (settings.JWT_SECRET in _WEAK_JWT_SECRETS or len(settings.JWT_SECRET) < 32):
+    logging.getLogger(__name__).error(
+        "JWT_SECRET is weak — set a random secret of 32+ characters (python -c 'import secrets;print(secrets.token_hex(32))')"
+    )
 
 app = FastAPI(
     title="Satva Landing API",
@@ -47,9 +53,7 @@ app.add_middleware(
 
 app.include_router(health.router, prefix="/api", tags=["health"])
 app.include_router(public_config.router, prefix="/api", tags=["config"])
-app.include_router(contact.router, prefix="/api", tags=["contact"])
 app.include_router(booking.router, prefix="/api", tags=["booking"])
-app.include_router(package_request.router, prefix="/api", tags=["package"])
 app.include_router(info_request.router, prefix="/api", tags=["info"])
 app.include_router(auth.router, prefix="/api", tags=["auth"])
 app.include_router(admin_settings.router, prefix="/api", tags=["admin"])

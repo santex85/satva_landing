@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.core.database import get_db
 from app.api.deps import get_current_user
@@ -78,7 +78,7 @@ def list_leads(
 @router.get("/leads/export")
 def export_leads(
     db: Session = Depends(get_db),
-    _: AdminUser = Depends(get_current_user),
+    user: AdminUser = Depends(get_current_user),
     type_filter: str | None = Query(None, alias="type"),
     status: str | None = Query(None),
     archived: bool = Query(False),
@@ -88,10 +88,20 @@ def export_leads(
     site: str | None = Query(None, description="Канал: ru, en, partner"),
 ):
     filters = _build_filters(type_filter, status, archived, created_after, created_before, q, site)
-    qry = db.query(Lead).order_by(Lead.created_at.desc())
+    # consents подгружаем одним запросом: раньше на каждую заявку уходил отдельный запрос (до 10 000).
+    qry = db.query(Lead).options(selectinload(Lead.consents)).order_by(Lead.created_at.desc())
     qry = apply_lead_filters(qry, **filters)
     leads = qry.limit(10000).all()
     csv_data = leads_to_csv(leads)
+    # Выгрузка персональных данных — в журнал действий.
+    log_audit(
+        db,
+        actor=user,
+        action="leads.export",
+        target_type="lead",
+        meta={"count": len(leads), "filters": {k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in filters.items() if v not in (None, False, "")}},
+    )
+    db.commit()
     return Response(
         content=csv_data,
         media_type="text/csv; charset=utf-8",

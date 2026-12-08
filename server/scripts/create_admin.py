@@ -15,7 +15,7 @@ def main():
     if len(sys.argv) != 3:
         print("Usage: python scripts/create_admin.py <email> <password>")
         sys.exit(1)
-    email = sys.argv[1]
+    email = sys.argv[1].strip().lower()
     password = sys.argv[2]
     db = SessionLocal()
     try:

@@ -137,6 +137,20 @@ def accept_invitation(db: Session, raw_token: str, password: str) -> tuple[Admin
     return user, token
 
 
+def _revoke_invitations_sent_by(db: Session, inviter_id: int) -> int:
+    """Приглашения, отправленные отключённым пользователем, гасим — иначе по ним можно было
+    войти в админку (в том числе с ролью владельца) уже после его отключения."""
+    now = datetime.now(timezone.utc)
+    pending = (
+        db.query(AdminInvitation)
+        .filter(AdminInvitation.invited_by == inviter_id, AdminInvitation.accepted_at.is_(None))
+        .all()
+    )
+    for inv in pending:
+        inv.accepted_at = now
+    return len(pending)
+
+
 def revoke_invitation(db: Session, actor: AdminUser, invitation_id: int) -> None:
     invitation = db.query(AdminInvitation).filter(AdminInvitation.id == invitation_id).first()
     if not invitation or invitation.accepted_at is not None:
@@ -159,6 +173,7 @@ def deactivate_user(db: Session, actor: AdminUser, user_id: int) -> AdminUser:
     ensure_can_modify_user(db, actor, target, deactivate=True)
     target.is_active = False
     bump_token_version(target)
+    _revoke_invitations_sent_by(db, target.id)
     log_audit(
         db,
         actor=actor,
@@ -197,6 +212,7 @@ def update_user(db: Session, actor: AdminUser, user_id: int, *, role: str | None
             ensure_can_modify_user(db, actor, target, deactivate=True)
             target.is_active = False
             bump_token_version(target)
+            _revoke_invitations_sent_by(db, target.id)
             log_audit(
                 db,
                 actor=actor,

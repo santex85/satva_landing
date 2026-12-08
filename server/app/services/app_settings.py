@@ -1,4 +1,6 @@
+import ipaddress
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 
 from pydantic import EmailStr, TypeAdapter, ValidationError
 from sqlalchemy.orm import Session
@@ -82,8 +84,7 @@ def set_lead_notification_emails(db: Session, emails: list[str]) -> list[str]:
             updated_at=datetime.now(timezone.utc),
         )
         db.add(row)
-    db.commit()
-    db.refresh(row)
+    db.flush()
     return validated
 
 
@@ -104,17 +105,35 @@ def _env_umami_settings() -> dict[str, str]:
     }
 
 
+def validate_umami_api_base(api_base: str) -> str:
+    """Адрес API Umami: только https и только публичный домен.
+
+    Раньше можно было указать любой адрес (в том числе http://postgres:5432 или адрес метаданных
+    облака) — сервер ходил туда сам и отправлял сохранённый ключ Umami."""
+    api_base = (api_base or DEFAULT_UMAMI_API_BASE).strip() or DEFAULT_UMAMI_API_BASE
+    if not api_base.startswith("https://"):
+        raise ValueError("API Base должен начинаться с https://")
+    host = (urlsplit(api_base).hostname or "").lower()
+    if not host or "." not in host or host == "localhost" or host.endswith((".localhost", ".local", ".internal")):
+        raise ValueError("API Base должен указывать на публичный адрес Umami")
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        ip = None
+    if ip is not None:
+        raise ValueError("API Base должен быть доменным именем, а не IP-адресом")
+    return api_base.rstrip("/")
+
+
 def _normalize_umami_settings(value: dict[str, str]) -> dict[str, str]:
-    api_base = (value.get("api_base") or DEFAULT_UMAMI_API_BASE).strip() or DEFAULT_UMAMI_API_BASE
-    if not api_base.startswith(("http://", "https://")):
-        raise ValueError("API Base должен начинаться с http:// или https://")
+    api_base = validate_umami_api_base(value.get("api_base") or "")
     website_id = (value.get("website_id") or "").strip()
     if not website_id:
         raise ValueError("Укажите Website ID")
     return {
         "api_key": (value.get("api_key") or "").strip(),
         "website_id": website_id,
-        "api_base": api_base.rstrip("/"),
+        "api_base": api_base,
     }
 
 
@@ -171,6 +190,9 @@ def set_umami_settings(
     next_key = current["api_key"]
     if api_key is not None and api_key.strip():
         next_key = api_key.strip()
+    elif next_key and validate_umami_api_base(api_base) != (current["api_base"] or "").rstrip("/"):
+        # Сохранённый ключ не отправляем на новый адрес без явного подтверждения.
+        raise ValueError("При смене адреса API введите ключ Umami заново")
 
     normalized = _normalize_umami_settings(
         {
@@ -191,6 +213,5 @@ def set_umami_settings(
             updated_at=datetime.now(timezone.utc),
         )
         db.add(row)
-    db.commit()
-    db.refresh(row)
+    db.flush()
     return get_umami_settings_public(db)

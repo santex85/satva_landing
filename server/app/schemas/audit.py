@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr
+from pydantic import ConfigDict, BaseModel, EmailStr
 
 
 class AuditLogOut(BaseModel):
@@ -13,5 +13,4 @@ class AuditLogOut(BaseModel):
     actor_id: int | None = None
     actor_email: EmailStr | None = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

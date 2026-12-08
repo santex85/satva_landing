@@ -85,7 +85,7 @@ location / {
 
 Ключи прописать в `server/.env`. Если секрет задан, а ключ сайта нет — виджет не появится; в проде должны быть оба.
 
-Локально при открытии сайта как `http://localhost/…` или `http://127.0.0.1/…` бэкенд **не требует** Turnstile (проверка отключена по заголовку `Host`). На бою с реальным доменом капча обязательна, если задан `TURNSTILE_SECRET_KEY`.
+Локально оставьте `TURNSTILE_SECRET_KEY` и `TURNSTILE_SITE_KEY` пустыми — тогда бэкенд капчу не проверяет. Пропуска по заголовку `Host: localhost` больше нет (12.2026): через него на проде можно было обойти капчу. На бою с реальным доменом капча обязательна, если задан `TURNSTILE_SECRET_KEY`.
 
 ### 7. Обновление кода
 
@@ -97,13 +97,35 @@ docker compose -f docker-compose.prod.yml --env-file .env.deploy up -d --build
 docker compose -f docker-compose.prod.yml --env-file .env.deploy restart nginx
 ```
 
-На сервере **хостовый nginx** раздаёт `frontend/` напрямую (не через Docker). После изменений в `deploy/nginx-host-satvasamui.com.conf`:
+На сервере **хостовый nginx** раздаёт `frontend/` напрямую (не через Docker). После изменений в `deploy/nginx-host-*.conf`:
 
 ```bash
+cp deploy/nginx-security-headers.conf /etc/nginx/snippets/satva-security-headers.conf
+cp deploy/nginx-host-default.conf /etc/nginx/sites-available/00-default
+ln -sf /etc/nginx/sites-available/00-default /etc/nginx/sites-enabled/00-default
 cp deploy/nginx-host-satvasamui.com.conf /etc/nginx/sites-available/satvasamui.com
 ln -sf /etc/nginx/sites-available/satvasamui.com /etc/nginx/sites-enabled/satvasamui.com
+cp deploy/nginx-host-satvasamui.ru.conf /etc/nginx/sites-available/satvasamui.ru
+ln -sf /etc/nginx/sites-available/satvasamui.ru /etc/nginx/sites-enabled/satvasamui.ru
 nginx -t && systemctl reload nginx
 ```
+
+- `nginx-security-headers.conf` — заголовки безопасности (nosniff, X-Frame-Options, Referrer-Policy, HSTS) для обоих доменов.
+- `nginx-host-default.conf` — сервер по умолчанию для запросов с чужим/пустым `Host` (в т.ч. по IP): отвечает 444. `default_server` из конфига satvasamui.com убран.
+- Желательно в `/etc/nginx/nginx.conf` (блок `http`) включить `server_tokens off;` — не показывать версию nginx.
+
+**Настоящий IP посетителя.** nginx на хосте передаёт его в `X-Real-IP`; nginx в контейнере (`nginx.conf`, модуль `real_ip`) восстанавливает его и отдаёт приложению. По нему считаются лимиты запросов (раньше лимит был один на всех посетителей: 10 заявок в минуту на весь сайт), пишется IP согласия и проверяется капча.
+
+**Изменения в `server/`** вступают в силу только после пересборки контейнера приложения (обычный `git pull` их не применяет):
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.deploy up -d --build app
+docker compose -f docker-compose.prod.yml --env-file .env.deploy restart nginx   # если менялся nginx.conf
+```
+
+### Тесты сервера
+
+`server/tests/` — тесты API на отдельной базе `satva_test` (команда запуска — в `server/tests/conftest.py`).
 
 ### Админка
 
