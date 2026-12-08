@@ -10,8 +10,6 @@
 
     var closeYogaLeadModalFn = null;
     var openYogaLeadModalFn = null;
-    var yogaTurnstileLeadWidgetId = null;
-    var yogaTurnstileInfoWidgetId = null;
     var yogaTurnstileRecipesWidgetId = null;
     var yogaTurnstileSiteKey = '';
 
@@ -1660,443 +1658,192 @@
         }, true);
     }
 
-    // --- 14d. Форма в модалке быстрой заявки ---------------------------------
-    function initYogaLeadForm() {
-        var form = document.getElementById('yogaLeadFormModal');
-        if (!form) return;
+    // --- 14d. Капча Cloudflare Turnstile -------------------------------------
+    // Ключ сайта приходит из /api/public-config. Если ключа нет (локально, сервер без капчи) —
+    // формы отправляются без токена. Виджет рисуется в каждый контейнер, какой есть на странице.
+    var TURNSTILE_CONTAINERS = ['yogaTurnstileWidget', 'yogaTurnstileWidgetLead', 'yogaTurnstileWidgetRecipes'];
+    var turnstileWidgets = {}; // id контейнера → id виджета
 
-        var nameIn = document.getElementById('yogaLeadModalName');
-        var phoneIn = document.getElementById('yogaLeadModalPhone');
-        var phoneCode = document.getElementById('yogaLeadModalPhoneCode');
-        var phoneNat = document.getElementById('yogaLeadModalPhoneNational');
-        var emailIn = document.getElementById('yogaLeadModalEmail');
-        var consent = document.getElementById('yogaLeadModalConsent');
-        var websiteHp = document.getElementById('yogaLeadModalWebsite');
-        var submitBtn = document.getElementById('yogaLeadModalSubmit');
-        var errBox = document.getElementById('yogaLeadFormError');
-        var successBox = document.getElementById('yogaLeadFormSuccess');
-        var nameErr = document.getElementById('yogaLeadModalNameErr');
-        var phoneErr = document.getElementById('yogaLeadModalPhoneErr');
-        var emailErr = document.getElementById('yogaLeadModalEmailErr');
-        var arrivalDate = document.getElementById('yogaLeadModalArrivalDate');
-        var departureDate = document.getElementById('yogaLeadModalDepartureDate');
-        var guestCount = document.getElementById('yogaLeadModalGuestCount');
-        var comment = document.getElementById('yogaLeadModalComment');
-
-        var lastSubmitTime = 0;
-        var SUBMIT_COOLDOWN_MS = 5000;
-
-        var GENERIC_ERR = t('genericErr');
-
-        function setFormLoading(loading) {
-            if (!submitBtn) return;
-            submitBtn.disabled = loading;
-            submitBtn.textContent = loading ? t('submitting') : t('submitButton');
+    function turnstileToken(containerId) {
+        var widgetId = turnstileWidgets[containerId];
+        if (!yogaTurnstileSiteKey || widgetId == null || !window.turnstile || !window.turnstile.getResponse) {
+            return '';
         }
-
-        function showFormError(msg) {
-            if (!errBox) return;
-            errBox.textContent = msg || '';
-            errBox.classList.toggle('is-hidden', !msg);
-        }
-
-        function clearNamePhoneErrors() {
-            if (nameIn) nameIn.classList.remove('yoga-form__input--error');
-            if (phoneNat) phoneNat.classList.remove('yoga-form__input--error');
-            if (emailIn) emailIn.classList.remove('yoga-form__input--error');
-            if (nameErr) nameErr.textContent = '';
-            if (phoneErr) phoneErr.textContent = '';
-            if (emailErr) emailErr.textContent = '';
-        }
-
-        function validateName() {
-            var v = (nameIn && nameIn.value) ? nameIn.value.trim() : '';
-            if (v.length < 2) {
-                if (nameErr) nameErr.textContent = t('nameMin');
-                if (nameIn) nameIn.classList.add('yoga-form__input--error');
-                return false;
-            }
-            if (!YOGA_NAME_RE.test(v)) {
-                if (nameErr) nameErr.textContent = t('nameChars');
-                if (nameIn) nameIn.classList.add('yoga-form__input--error');
-                return false;
-            }
-            return true;
-        }
-
-        function validatePhone() {
-            yogaSyncPhoneHidden(phoneCode, phoneNat, phoneIn);
-            return yogaValidateIntlPhone(phoneIn && phoneIn.value, phoneErr, phoneNat);
-        }
-
-        function getCaptchaToken() {
-            if (yogaTurnstileLeadWidgetId == null || !window.turnstile || !window.turnstile.getResponse) {
-                return '';
-            }
-            return window.turnstile.getResponse(yogaTurnstileLeadWidgetId) || '';
-        }
-
-        function resetTurnstileLead() {
-            if (yogaTurnstileLeadWidgetId != null && window.turnstile && window.turnstile.reset) {
-                try {
-                    window.turnstile.reset(yogaTurnstileLeadWidgetId);
-                } catch (e) { /* noop */ }
-            }
-        }
-
-        function msgFromApi(status, body) {
-            if (status === 429) {
-                return t('rateLimit');
-            }
-            if (!body || typeof body !== 'object') return null;
-            var d = body.detail;
-            if (typeof d === 'string' && d.trim()) return d;
-            if (Array.isArray(d)) {
-                var parts = [];
-                for (var i = 0; i < d.length; i++) {
-                    if (d[i] && typeof d[i].msg === 'string') parts.push(d[i].msg.replace(/^Value error,\s*/, ''));
-                }
-                if (parts.length) return parts.join(' ');
-            }
-            return null;
-        }
-
-        function validateStayDates() {
-            var a = (arrivalDate && arrivalDate.value) ? arrivalDate.value.trim() : '';
-            var d = (departureDate && departureDate.value) ? departureDate.value.trim() : '';
-            if (!a && !d) return true;
-            if ((a && !d) || (!a && d)) {
-                showFormError(t('datesBothOrEmpty'));
-                return false;
-            }
-            if (d < a) {
-                showFormError(t('departureBeforeArrival'));
-                return false;
-            }
-            if (a < yogaYesterdayIso()) {
-                showFormError(t('datePast'));
-                return false;
-            }
-            return true;
-        }
-
-        function bindLeadPhoneSync() {
-            function onPhonePartChange() {
-                yogaSyncPhoneHidden(phoneCode, phoneNat, phoneIn);
-                if (phoneNat) phoneNat.classList.remove('yoga-form__input--error');
-                if (phoneErr) phoneErr.textContent = '';
-            }
-            if (phoneCode) phoneCode.addEventListener('change', onPhonePartChange);
-            if (phoneNat) phoneNat.addEventListener('input', onPhonePartChange);
-        }
-        bindLeadPhoneSync();
-
-        if (nameIn) {
-            nameIn.addEventListener('input', function () {
-                nameIn.classList.remove('yoga-form__input--error');
-                if (nameErr) nameErr.textContent = '';
-            });
-        }
-        if (emailIn) {
-            emailIn.addEventListener('input', function () {
-                emailIn.classList.remove('yoga-form__input--error');
-                if (emailErr) emailErr.textContent = '';
-            });
-        }
-
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            showFormError('');
-
-            var now = Date.now();
-            if (now - lastSubmitTime < SUBMIT_COOLDOWN_MS) {
-                showFormError(t('cooldown'));
-                return;
-            }
-
-            if (consent && !consent.checked) {
-                showFormError(t('consentRequired'));
-                return;
-            }
-
-            clearNamePhoneErrors();
-            yogaSyncPhoneHidden(phoneCode, phoneNat, phoneIn);
-            var okN = validateName();
-            var okP = validatePhone();
-            var okD = validateStayDates();
-            var rawEmailLead = emailIn ? emailIn.value : '';
-            var okE = validateOptionalEmailRow(rawEmailLead, emailErr, emailIn);
-            if (!okN || !okP || !okE || !okD) {
-                if (okD) {
-                    showFormError(t('checkFields'));
-                }
-                if (!okN && nameIn) nameIn.focus();
-                else if (!okP && phoneNat) phoneNat.focus();
-                else if (!okE && emailIn) emailIn.focus();
-                else if (!okD && arrivalDate) arrivalDate.focus();
-                return;
-            }
-
-            if (yogaTurnstileSiteKey && !getCaptchaToken()) {
-                showFormError(t('captchaRequired'));
-                return;
-            }
-
-            lastSubmitTime = now;
-            setFormLoading(true);
-
-            var pDate = (arrivalDate && arrivalDate.value) ? arrivalDate.value.trim() : '';
-            var depDate = (departureDate && departureDate.value) ? departureDate.value.trim() : '';
-            var guests = parseGuestCount(guestCount);
-            var cmt = (comment && comment.value) ? comment.value.trim() : '';
-            var procEl = form.querySelector('input[name="procedure"]');
-            var procedure = (procEl && procEl.value) ? procEl.value.trim() : t('defaultProcedure');
-
-            var payload = {
-                name: (nameIn && nameIn.value) ? nameIn.value.trim() : '',
-                phone: (phoneIn && phoneIn.value) ? phoneIn.value.trim() : '',
-                consent: consent ? consent.checked : false,
-                website: (websiteHp && websiteHp.value) ? websiteHp.value : '',
-                captcha_token: getCaptchaToken() || null,
-                procedure: procedure,
-                preferred_date: pDate || null,
-                departure_date: depDate || null,
-                guest_count: guests,
-                comment: cmt || null,
-            };
-            var emLeadTrim = (emailIn && emailIn.value) ? emailIn.value.trim() : '';
-            if (emLeadTrim) payload.email = emLeadTrim;
-
-            applyLeadMeta(payload, form);
-            payload.meta_event_id = generateEventId();
-            appendAttributionToPayload(payload);
-
-            fetch(apiPath('/booking'), {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-            })
-                .then(function (response) {
-                    return response.text().then(function (text) {
-                        var body = null;
-                        if (text) {
-                            try {
-                                body = JSON.parse(text);
-                            } catch (err) {
-                                body = null;
-                            }
-                        }
-                        return { ok: response.ok, status: response.status, body: body };
-                    });
-                })
-                .then(function (r) {
-                    setFormLoading(false);
-                    resetTurnstileLead();
-                    if (r.ok) {
-                        trackUmamiLead(payload);
-                        trackMetaLead(payload.meta_event_id);
-                        setTawkVisitor(payload, r.body && r.body.tawk_login);
-                        form.reset();
-                        clearNamePhoneErrors();
-                        showFormError('');
-                        if (consent) consent.checked = false;
-                        form.classList.add('is-hidden');
-                        if (successBox) successBox.classList.remove('is-hidden');
-                        setTimeout(function () {
-                            if (closeYogaLeadModalFn) closeYogaLeadModalFn();
-                        }, 2500);
-                    } else {
-                        showFormError(msgFromApi(r.status, r.body) || GENERIC_ERR);
-                    }
-                })
-                .catch(function () {
-                    setFormLoading(false);
-                    resetTurnstileLead();
-                    showFormError(t('networkError'));
-                });
-        });
+        return window.turnstile.getResponse(widgetId) || '';
     }
 
-    // --- 14b. Форма бронирования (POST /api/booking) -------------------------
-    function initForm() {
-        var form = document.getElementById('yogaContactForm');
-        if (!form) return;
-
-        var nameIn = document.getElementById('yogaName');
-        var phoneIn = document.getElementById('yogaPhone');
-        var phoneCode = document.getElementById('yogaPhoneCode');
-        var phoneNat = document.getElementById('yogaPhoneNational');
-        var emailIn = document.getElementById('yogaEmail');
-        var consent = document.getElementById('yogaConsent');
-        var arrivalDate = document.getElementById('yogaArrivalDate');
-        var departureDate = document.getElementById('yogaDepartureDate');
-        var guestCount = document.getElementById('yogaGuestCount');
-        var comment = document.getElementById('yogaComment');
-        var websiteHp = document.getElementById('yogaWebsite');
-        var submitBtn = document.getElementById('yogaSubmitBtn');
-        var errBox = document.getElementById('yogaFormError');
-        var successBox = document.getElementById('yogaFormSuccess');
-        var turnstileEl = document.getElementById('yogaTurnstileWidget');
-        var nameErr = document.getElementById('yogaNameErr');
-        var phoneErr = document.getElementById('yogaPhoneErr');
-        var emailErr = document.getElementById('yogaEmailErr');
-
-        var lastSubmitTime = 0;
-        var SUBMIT_COOLDOWN_MS = 5000;
-        var turnstileWidgetId = null;
-        var turnstileSiteKey = '';
-
-        var GENERIC_ERR = t('genericErr');
-
-        function setFormLoading(loading) {
-            if (!submitBtn) return;
-            submitBtn.disabled = loading;
-            submitBtn.textContent = loading ? t('submitting') : t('submitButton');
+    function turnstileReset(containerId) {
+        var widgetId = turnstileWidgets[containerId];
+        if (widgetId != null && window.turnstile && window.turnstile.reset) {
+            try {
+                window.turnstile.reset(widgetId);
+            } catch (e) { /* noop */ }
         }
+    }
 
-        function showFormError(msg) {
-            if (!errBox) return;
-            errBox.textContent = msg || '';
-            errBox.classList.toggle('is-hidden', !msg);
-        }
-
-        function clearNamePhoneErrors() {
-            if (nameIn) {
-                nameIn.classList.remove('yoga-form__input--error');
-            }
-            if (phoneNat) {
-                phoneNat.classList.remove('yoga-form__input--error');
-            }
-            if (emailIn) {
-                emailIn.classList.remove('yoga-form__input--error');
-            }
-            if (nameErr) nameErr.textContent = '';
-            if (phoneErr) phoneErr.textContent = '';
-            if (emailErr) emailErr.textContent = '';
-        }
-
-        function validateName() {
-            var v = (nameIn && nameIn.value) ? nameIn.value.trim() : '';
-            if (v.length < 2) {
-                if (nameErr) nameErr.textContent = t('nameMin');
-                if (nameIn) nameIn.classList.add('yoga-form__input--error');
-                return false;
-            }
-            if (!YOGA_NAME_RE.test(v)) {
-                if (nameErr) nameErr.textContent = t('nameChars');
-                if (nameIn) nameIn.classList.add('yoga-form__input--error');
-                return false;
-            }
-            return true;
-        }
-
-        function validatePhone() {
-            yogaSyncPhoneHidden(phoneCode, phoneNat, phoneIn);
-            return yogaValidateIntlPhone(phoneIn && phoneIn.value, phoneErr, phoneNat);
-        }
-
-        function validateStayDates() {
-            var a = (arrivalDate && arrivalDate.value) ? arrivalDate.value.trim() : '';
-            var d = (departureDate && departureDate.value) ? departureDate.value.trim() : '';
-            if (!a && !d) return true;
-            if ((a && !d) || (!a && d)) {
-                showFormError(t('datesBothOrEmpty'));
-                return false;
-            }
-            if (d < a) {
-                showFormError(t('departureBeforeArrival'));
-                return false;
-            }
-            if (a < yogaYesterdayIso()) {
-                showFormError(t('datePast'));
-                return false;
-            }
-            return true;
-        }
-
-        function getCaptchaToken() {
-            if (!turnstileSiteKey) return '';
-            if (turnstileWidgetId == null || !window.turnstile || !window.turnstile.getResponse) {
-                return '';
-            }
-            return window.turnstile.getResponse(turnstileWidgetId) || '';
-        }
-
-        function resetTurnstile() {
-            if (turnstileWidgetId != null && window.turnstile && window.turnstile.reset) {
-                try {
-                    window.turnstile.reset(turnstileWidgetId);
-                } catch (e) { /* noop */ }
-            }
-        }
-
-        function msgFromApi(status, body) {
-            if (status === 429) {
-                return t('rateLimit');
-            }
-            if (!body || typeof body !== 'object') return null;
-            var d = body.detail;
-            if (typeof d === 'string' && d.trim()) return d;
-            if (Array.isArray(d)) {
-                var parts = [];
-                for (var i = 0; i < d.length; i++) {
-                    if (d[i] && typeof d[i].msg === 'string') parts.push(d[i].msg.replace(/^Value error,\s*/, ''));
-                }
-                if (parts.length) return parts.join(' ');
-            }
-            return null;
-        }
-
+    function initTurnstile() {
+        if (!TURNSTILE_CONTAINERS.some(function (id) { return document.getElementById(id); })) return;
         fetch(apiPath('/public-config'))
             .then(function (r) { return r.json(); })
             .then(function (data) {
-                turnstileSiteKey = (data && data.turnstileSiteKey) ? String(data.turnstileSiteKey).trim() : '';
-                yogaTurnstileSiteKey = turnstileSiteKey;
-                if (!turnstileSiteKey || !window.turnstile) return;
-                if (turnstileEl) {
-                    turnstileEl.innerHTML = '';
-                    turnstileWidgetId = window.turnstile.render(turnstileEl, {
-                        sitekey: turnstileSiteKey,
+                yogaTurnstileSiteKey = (data && data.turnstileSiteKey) ? String(data.turnstileSiteKey).trim() : '';
+                if (!yogaTurnstileSiteKey || !window.turnstile) return;
+                TURNSTILE_CONTAINERS.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (!el) return;
+                    el.innerHTML = '';
+                    turnstileWidgets[id] = window.turnstile.render(el, {
+                        sitekey: yogaTurnstileSiteKey,
                         theme: 'light',
                     });
-                }
-                var turnstileInfoEl = document.getElementById('yogaTurnstileWidgetInfo');
-                if (turnstileInfoEl) {
-                    turnstileInfoEl.innerHTML = '';
-                    yogaTurnstileInfoWidgetId = window.turnstile.render(turnstileInfoEl, {
-                        sitekey: turnstileSiteKey,
-                        theme: 'light',
-                    });
-                }
-                var turnstileRecipesEl = document.getElementById('yogaTurnstileWidgetRecipes');
-                if (turnstileRecipesEl) {
-                    turnstileRecipesEl.innerHTML = '';
-                    yogaTurnstileRecipesWidgetId = window.turnstile.render(turnstileRecipesEl, {
-                        sitekey: turnstileSiteKey,
-                        theme: 'light',
-                    });
-                }
-                var turnstileLeadEl = document.getElementById('yogaTurnstileWidgetLead');
-                if (turnstileLeadEl) {
-                    turnstileLeadEl.innerHTML = '';
-                    yogaTurnstileLeadWidgetId = window.turnstile.render(turnstileLeadEl, {
-                        sitekey: turnstileSiteKey,
-                        theme: 'light',
-                    });
+                });
+                if (turnstileWidgets.yogaTurnstileWidgetRecipes != null) {
+                    yogaTurnstileRecipesWidgetId = turnstileWidgets.yogaTurnstileWidgetRecipes;
                 }
             })
             .catch(function () { /* noop */ });
+    }
 
-        function bindMainPhoneSync() {
-            function onPhonePartChange() {
-                yogaSyncPhoneHidden(phoneCode, phoneNat, phoneIn);
-                if (phoneNat) phoneNat.classList.remove('yoga-form__input--error');
-                if (phoneErr) phoneErr.textContent = '';
-            }
-            if (phoneCode) phoneCode.addEventListener('change', onPhonePartChange);
-            if (phoneNat) phoneNat.addEventListener('input', onPhonePartChange);
+    // --- 14e. Форма заявки (POST /api/booking) -------------------------------
+    // Одна логика для двух форм: основной внизу страницы (#yogaContactForm) и попапа
+    // (#yogaLeadFormModal). Поля различаются только префиксом id: yogaName / yogaLeadModalName.
+    var LEAD_FORMS = [
+        {
+            form: 'yogaContactForm',
+            field: 'yoga',           // yogaName, yogaPhone, yogaNameErr…
+            box: 'yogaForm',         // yogaFormError, yogaFormSuccess
+            submit: 'yogaSubmitBtn',
+            captcha: 'yogaTurnstileWidget',
+        },
+        {
+            form: 'yogaLeadFormModal',
+            field: 'yogaLeadModal',
+            box: 'yogaLeadForm',
+            submit: 'yogaLeadModalSubmit',
+            captcha: 'yogaTurnstileWidgetLead',
+            // Попап закрывается сам через 2,5 с после успешной отправки
+            onSuccess: function () {
+                setTimeout(function () {
+                    if (closeYogaLeadModalFn) closeYogaLeadModalFn();
+                }, 2500);
+            },
+        },
+    ];
+
+    function msgFromApi(status, body) {
+        if (status === 429) {
+            return t('rateLimit');
         }
-        bindMainPhoneSync();
+        if (!body || typeof body !== 'object') return null;
+        var d = body.detail;
+        if (typeof d === 'string' && d.trim()) return d;
+        if (Array.isArray(d)) {
+            var parts = [];
+            for (var i = 0; i < d.length; i++) {
+                if (d[i] && typeof d[i].msg === 'string') parts.push(d[i].msg.replace(/^Value error,\s*/, ''));
+            }
+            if (parts.length) return parts.join(' ');
+        }
+        return null;
+    }
+
+    function initLeadForm(cfg) {
+        var form = document.getElementById(cfg.form);
+        if (!form) return;
+
+        function field(name) {
+            return document.getElementById(cfg.field + name);
+        }
+
+        var nameIn = field('Name');
+        var phoneIn = field('Phone');
+        var phoneCode = field('PhoneCode');
+        var phoneNat = field('PhoneNational');
+        var emailIn = field('Email');
+        var consent = field('Consent');
+        var arrivalDate = field('ArrivalDate');
+        var departureDate = field('DepartureDate');
+        var guestCount = field('GuestCount');
+        var comment = field('Comment');
+        var websiteHp = field('Website');
+        var nameErr = field('NameErr');
+        var phoneErr = field('PhoneErr');
+        var emailErr = field('EmailErr');
+        var submitBtn = document.getElementById(cfg.submit);
+        var errBox = document.getElementById(cfg.box + 'Error');
+        var successBox = document.getElementById(cfg.box + 'Success');
+
+        var lastSubmitTime = 0;
+        var SUBMIT_COOLDOWN_MS = 5000;
+
+        function setFormLoading(loading) {
+            if (!submitBtn) return;
+            submitBtn.disabled = loading;
+            submitBtn.textContent = loading ? t('submitting') : t('submitButton');
+        }
+
+        function showFormError(msg) {
+            if (!errBox) return;
+            errBox.textContent = msg || '';
+            errBox.classList.toggle('is-hidden', !msg);
+        }
+
+        function clearFieldErrors() {
+            [nameIn, phoneNat, emailIn].forEach(function (el) {
+                if (el) el.classList.remove('yoga-form__input--error');
+            });
+            [nameErr, phoneErr, emailErr].forEach(function (el) {
+                if (el) el.textContent = '';
+            });
+        }
+
+        function validateName() {
+            var v = (nameIn && nameIn.value) ? nameIn.value.trim() : '';
+            if (v.length < 2) {
+                if (nameErr) nameErr.textContent = t('nameMin');
+                if (nameIn) nameIn.classList.add('yoga-form__input--error');
+                return false;
+            }
+            if (!YOGA_NAME_RE.test(v)) {
+                if (nameErr) nameErr.textContent = t('nameChars');
+                if (nameIn) nameIn.classList.add('yoga-form__input--error');
+                return false;
+            }
+            return true;
+        }
+
+        function validatePhone() {
+            yogaSyncPhoneHidden(phoneCode, phoneNat, phoneIn);
+            return yogaValidateIntlPhone(phoneIn && phoneIn.value, phoneErr, phoneNat);
+        }
+
+        // Даты необязательны, но если указана одна — нужна и вторая; сообщение — в общем блоке ошибки
+        function validateStayDates() {
+            var a = (arrivalDate && arrivalDate.value) ? arrivalDate.value.trim() : '';
+            var d = (departureDate && departureDate.value) ? departureDate.value.trim() : '';
+            if (!a && !d) return true;
+            if ((a && !d) || (!a && d)) {
+                showFormError(t('datesBothOrEmpty'));
+                return false;
+            }
+            if (d < a) {
+                showFormError(t('departureBeforeArrival'));
+                return false;
+            }
+            if (a < yogaYesterdayIso()) {
+                showFormError(t('datePast'));
+                return false;
+            }
+            return true;
+        }
+
+        function onPhonePartChange() {
+            yogaSyncPhoneHidden(phoneCode, phoneNat, phoneIn);
+            if (phoneNat) phoneNat.classList.remove('yoga-form__input--error');
+            if (phoneErr) phoneErr.textContent = '';
+        }
+        if (phoneCode) phoneCode.addEventListener('change', onPhonePartChange);
+        if (phoneNat) phoneNat.addEventListener('input', onPhonePartChange);
 
         if (nameIn) {
             nameIn.addEventListener('input', function () {
@@ -2109,6 +1856,10 @@
                 emailIn.classList.remove('yoga-form__input--error');
                 if (emailErr) emailErr.textContent = '';
             });
+        }
+
+        function trimmed(el) {
+            return (el && el.value) ? el.value.trim() : '';
         }
 
         form.addEventListener('submit', function (e) {
@@ -2126,19 +1877,14 @@
                 return;
             }
 
-            clearNamePhoneErrors();
+            clearFieldErrors();
             yogaSyncPhoneHidden(phoneCode, phoneNat, phoneIn);
             var okN = validateName();
             var okP = validatePhone();
             var okD = validateStayDates();
-            var rawEmailMain = emailIn ? emailIn.value : '';
-            var okE = validateOptionalEmailRow(rawEmailMain, emailErr, emailIn);
+            var okE = validateOptionalEmailRow(emailIn ? emailIn.value : '', emailErr, emailIn);
             if (!okN || !okP || !okE || !okD) {
-                if (!okD) {
-                    /* сообщение уже в showFormError */
-                } else {
-                    showFormError(t('checkFields'));
-                }
+                if (okD) showFormError(t('checkFields'));
                 if (!okN && nameIn) nameIn.focus();
                 else if (!okP && phoneNat) phoneNat.focus();
                 else if (!okE && emailIn) emailIn.focus();
@@ -2146,7 +1892,7 @@
                 return;
             }
 
-            if (turnstileSiteKey && !getCaptchaToken()) {
+            if (yogaTurnstileSiteKey && !turnstileToken(cfg.captcha)) {
                 showFormError(t('captchaRequired'));
                 return;
             }
@@ -2154,26 +1900,22 @@
             lastSubmitTime = now;
             setFormLoading(true);
 
-            var pDate = (arrivalDate && arrivalDate.value) ? arrivalDate.value.trim() : '';
-            var depDate = (departureDate && departureDate.value) ? departureDate.value.trim() : '';
-            var guests = parseGuestCount(guestCount);
-            var cmt = (comment && comment.value) ? comment.value.trim() : '';
             var procEl = form.querySelector('input[name="procedure"]');
-            var procedure = (procEl && procEl.value) ? procEl.value.trim() : t('defaultProcedure');
             var payload = {
-                name: (nameIn && nameIn.value) ? nameIn.value.trim() : '',
-                phone: (phoneIn && phoneIn.value) ? phoneIn.value.trim() : '',
+                name: trimmed(nameIn),
+                phone: trimmed(phoneIn),
                 consent: consent ? consent.checked : false,
                 website: (websiteHp && websiteHp.value) ? websiteHp.value : '',
-                captcha_token: getCaptchaToken() || null,
-                procedure: procedure,
-                preferred_date: pDate || null,
-                departure_date: depDate || null,
-                guest_count: guests,
-                comment: cmt || null,
+                captcha_token: turnstileToken(cfg.captcha) || null,
+                procedure: trimmed(procEl) || t('defaultProcedure'),
+                preferred_date: trimmed(arrivalDate) || null,
+                departure_date: trimmed(departureDate) || null,
+                guest_count: parseGuestCount(guestCount),
+                comment: trimmed(comment) || null,
             };
-            var emMainTrim = (emailIn && emailIn.value) ? emailIn.value.trim() : '';
-            if (emMainTrim) payload.email = emMainTrim;
+            var email = trimmed(emailIn);
+            if (email) payload.email = email;
+
             applyLeadMeta(payload, form);
             payload.meta_event_id = generateEventId();
             appendAttributionToPayload(payload);
@@ -2198,22 +1940,24 @@
                 })
                 .then(function (r) {
                     setFormLoading(false);
-                    resetTurnstile();
+                    turnstileReset(cfg.captcha);
                     if (r.ok) {
                         trackUmamiLead(payload);
                         trackMetaLead(payload.meta_event_id);
                         setTawkVisitor(payload, r.body && r.body.tawk_login);
-                        if (successBox) successBox.classList.remove('is-hidden');
-                        form.classList.add('is-hidden');
                         form.reset();
-                        clearNamePhoneErrors();
+                        clearFieldErrors();
+                        showFormError('');
+                        form.classList.add('is-hidden');
+                        if (successBox) successBox.classList.remove('is-hidden');
+                        if (cfg.onSuccess) cfg.onSuccess();
                     } else {
-                        showFormError(msgFromApi(r.status, r.body) || GENERIC_ERR);
+                        showFormError(msgFromApi(r.status, r.body) || t('genericErr'));
                     }
                 })
                 .catch(function () {
                     setFormLoading(false);
-                    resetTurnstile();
+                    turnstileReset(cfg.captcha);
                     showFormError(t('networkError'));
                 });
         });
@@ -2445,8 +2189,8 @@
         initYogaLeadModal();
         initRoomTypeCarousels();
         initYogaPanchaInfoModal();
-        initForm();
-        initYogaLeadForm();
+        initTurnstile();
+        LEAD_FORMS.forEach(initLeadForm);
         initRecipesModal();
     }
 

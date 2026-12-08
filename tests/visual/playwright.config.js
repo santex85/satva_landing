@@ -9,7 +9,7 @@ const FRONTEND_DIR = path.resolve(process.env.FRONTEND_DIR || path.join(__dirnam
 
 module.exports = defineConfig({
     testDir: __dirname,
-    testMatch: 'pages.spec.js',
+    testMatch: ['pages.spec.js', 'forms.spec.js'],
     outputDir: path.join(__dirname, 'results'),
     snapshotPathTemplate: '{testDir}/baseline/{projectName}/{arg}{ext}',
     fullyParallel: true,

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Визуальная проверка лендингов (Playwright, 375px и 1280px).
+# Визуальная проверка лендингов (Playwright, 375px и 1280px) и проверка форм заявки:
+# тело запроса POST /api/booking с основной формы и попапа на каждой странице сравнивается с эталоном.
 #
 #   ./visual.sh baseline          — снять эталоны с текущего frontend/ этого checkout
 #   ./visual.sh baseline origin/main — снять эталоны с коммита/ветки (через временный git worktree);
