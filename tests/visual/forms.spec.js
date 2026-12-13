@@ -9,6 +9,7 @@ const PAGES = [
     { name: 'ru-home', path: '/ru/index.html' },
     { name: 'ru-hotel', path: '/ru/hotel/index.html' },
     { name: 'ru-veg', path: '/ru/veg/index.html' },
+    { name: 'en-veg', path: '/veg/index.html' },
     { name: 'en-partners', path: '/partners/index.html' },
     { name: 'ru-partners', path: '/ru/partners/index.html' },
 ];

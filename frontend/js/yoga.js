@@ -774,13 +774,46 @@
             discountMonths: [5, 11],
             // Цена за номер в сутки по числу гостей
             rooms: [
-                { id: 'standard', name: 'Стандарт', full: 'Номер Стандарт', prices: { 1: 95, 2: 140 } },
-                { id: 'standard-sea', name: 'Стандарт у моря', full: 'Номер Стандарт у моря', prices: { 1: 105, 2: 160 } },
-                { id: 'house', name: 'Домик Стандарт', full: 'Домик Стандарт', prices: { 1: 105, 2: 160 } },
-                { id: 'villa', name: 'Вилла', full: 'Вилла 2-комнатная', prices: { 2: 195, 3: 240, 4: 280 }, newYearSurcharge: { 2: 20, 3: 20, 4: 20 } },
-                { id: 'bungalow-garden', name: 'Бунгало, сад', full: 'Бунгало с видом в сад', prices: { 1: 115, 2: 170 }, bungalow: true },
-                { id: 'bungalow-sea', name: 'Бунгало, море', full: 'Бунгало с видом на море', prices: { 1: 125, 2: 180 }, bungalow: true }
+                { id: 'standard', name: 'Стандарт', full: 'Номер Стандарт', en: ['Standard', 'Standard room'], prices: { 1: 95, 2: 140 } },
+                { id: 'standard-sea', name: 'Стандарт у моря', full: 'Номер Стандарт у моря', en: ['Standard by the sea', 'Standard room by the sea'], prices: { 1: 105, 2: 160 } },
+                { id: 'house', name: 'Домик Стандарт', full: 'Домик Стандарт', en: ['Standard cottage', 'Standard cottage'], prices: { 1: 105, 2: 160 } },
+                { id: 'villa', name: 'Вилла', full: 'Вилла 2-комнатная', en: ['Villa', 'Two-room villa'], prices: { 2: 195, 3: 240, 4: 280 }, newYearSurcharge: { 2: 20, 3: 20, 4: 20 } },
+                { id: 'bungalow-garden', name: 'Бунгало, сад', full: 'Бунгало с видом в сад', en: ['Bungalow, garden', 'Garden-view bungalow'], prices: { 1: 115, 2: 170 }, bungalow: true },
+                { id: 'bungalow-sea', name: 'Бунгало, море', full: 'Бунгало с видом на море', en: ['Bungalow, sea', 'Sea-view bungalow'], prices: { 1: 125, 2: 180 }, bungalow: true }
             ]
+        };
+
+        // Тексты расчёта: русская и английская (/veg/ на satvasamui.com) версии
+        var EN = LANG === 'en';
+        if (EN) {
+            PRICING.rooms.forEach(function (r) { r.name = r.en[0]; r.full = r.en[1]; });
+        }
+        var T = EN ? {
+            guests: ['guest', 'guests', 'guests'],
+            nights: ['night', 'nights', 'nights'],
+            pickDates: 'Choose your check-in and check-out dates and we will calculate the price.',
+            departureAfter: 'Check-out must be after check-in.',
+            minNights: 'The minimum stay is {n} nights.',
+            newYear: 'New Year period',
+            total: 'Total',
+            discount: 'Discounts and offers may be available for these dates — ask our manager.',
+            bungalow: 'Bungalow availability is confirmed at booking.',
+            estimate: 'This is an estimate; our manager will confirm the final price.',
+            commentPrefix: 'Website estimate',
+            commentSuffix: '(estimate)'
+        } : {
+            guests: ['гость', 'гостя', 'гостей'],
+            nights: ['ночь', 'ночи', 'ночей'],
+            pickDates: 'Выберите даты заезда и выезда, и мы посчитаем стоимость.',
+            departureAfter: 'Дата выезда должна быть позже даты заезда.',
+            minNights: 'Минимальный срок проживания — {n} ночи.',
+            newYear: 'Новогодний период',
+            total: 'Итого',
+            discount: 'На эти даты возможны скидки и акции — уточните у менеджера.',
+            bungalow: 'Наличие бунгало подтверждаем при бронировании.',
+            estimate: 'Расчёт предварительный, окончательную стоимость подтвердит менеджер.',
+            commentPrefix: 'Расчёт с сайта',
+            commentSuffix: '(предварительно)'
         };
 
         var arrival = document.getElementById('yogaCalcArrival');
@@ -804,6 +837,7 @@
         }
 
         function plural(n, one, few, many) {
+            if (EN) return n === 1 ? one : many;
             var a = Math.abs(n) % 100;
             var b = a % 10;
             if (a > 10 && a < 20) return many;
@@ -813,7 +847,7 @@
         }
 
         function money(n) {
-            return n.toLocaleString('ru-RU') + ' $';
+            return EN ? '$' + n.toLocaleString('en-US') : n.toLocaleString('ru-RU') + ' $';
         }
 
         function isNewYearNight(ms) {
@@ -862,16 +896,16 @@
             var room = PRICING.rooms.filter(function (r) { return r.id === roomEl.value; })[0];
 
             if (!a || !d) {
-                render('<p class="yoga-calc__hint">Выберите даты заезда и выезда, и мы посчитаем стоимость.</p>');
+                render('<p class="yoga-calc__hint">' + T.pickDates + '</p>');
                 return;
             }
             var nights = Math.round((d - a) / DAY);
             if (nights < 1) {
-                render('<p class="yoga-calc__warn">Дата выезда должна быть позже даты заезда.</p>');
+                render('<p class="yoga-calc__warn">' + T.departureAfter + '</p>');
                 return;
             }
             if (nights < PRICING.minNights) {
-                render('<p class="yoga-calc__warn">Минимальный срок проживания — ' + PRICING.minNights + ' ночи.</p>');
+                render('<p class="yoga-calc__warn">' + T.minNights.replace('{n}', PRICING.minNights) + '</p>');
                 return;
             }
             if (!room) return;
@@ -886,8 +920,8 @@
                 if (month >= PRICING.discountMonths[0] && month <= PRICING.discountMonths[1]) discountPossible = true;
             }
 
-            var guestsWord = guests + ' ' + plural(guests, 'гость', 'гостя', 'гостей');
-            var nightsWord = nights + ' ' + plural(nights, 'ночь', 'ночи', 'ночей');
+            var guestsWord = guests + ' ' + plural(guests, T.guests[0], T.guests[1], T.guests[2]);
+            var nightsWord = nights + ' ' + plural(nights, T.nights[0], T.nights[1], T.nights[2]);
             var html = '<p class="yoga-calc__title-line">' + room.full + ' · ' + guestsWord + '</p>' +
                 '<p class="yoga-calc__line"><span>' + nightsWord + ' × ' + money(rate) + '</span><b>' + money(base) + '</b></p>';
             var total = base;
@@ -895,25 +929,25 @@
                 var sur = (room.newYearSurcharge || PRICING.newYearSurcharge)[guests] || 0;
                 var surTotal = nyNights * sur;
                 total += surTotal;
-                html += '<p class="yoga-calc__line"><span>Новогодний период: ' + nyNights + ' ' +
-                    plural(nyNights, 'ночь', 'ночи', 'ночей') + ' × ' + money(sur) + '</span><b>' + money(surTotal) + '</b></p>';
+                html += '<p class="yoga-calc__line"><span>' + T.newYear + ': ' + nyNights + ' ' +
+                    plural(nyNights, T.nights[0], T.nights[1], T.nights[2]) + ' × ' + money(sur) + '</span><b>' + money(surTotal) + '</b></p>';
             }
 
-            html += '<p class="yoga-calc__total"><span>Итого</span><b>' + money(total) + '</b></p>';
+            html += '<p class="yoga-calc__total"><span>' + T.total + '</span><b>' + money(total) + '</b></p>';
             if (discountPossible) {
-                html += '<p class="yoga-calc__note">На эти даты возможны скидки и акции — уточните у менеджера.</p>';
+                html += '<p class="yoga-calc__note">' + T.discount + '</p>';
             }
             if (room.bungalow) {
-                html += '<p class="yoga-calc__note">Наличие бунгало подтверждаем при бронировании.</p>';
+                html += '<p class="yoga-calc__note">' + T.bungalow + '</p>';
             }
-            html += '<p class="yoga-calc__note">Расчёт предварительный, окончательную стоимость подтвердит менеджер.</p>';
+            html += '<p class="yoga-calc__note">' + T.estimate + '</p>';
             render(html);
 
             summary = {
                 arrival: arrival.value,
                 departure: departure.value,
-                comment: 'Расчёт с сайта: ' + room.full + ', ' + guestsWord + ', ' + nightsWord + ', ' +
-                    money(total) + ' (предварительно)'
+                comment: T.commentPrefix + ': ' + room.full + ', ' + guestsWord + ', ' + nightsWord + ', ' +
+                    money(total) + ' ' + T.commentSuffix
             };
         }
 
@@ -940,7 +974,7 @@
                 var set = function (id, value, onlyIfEmpty) {
                     var el = document.getElementById(id);
                     if (!el) return;
-                    if (onlyIfEmpty && el.value && el.value.indexOf('Расчёт с сайта') !== 0) return;
+                    if (onlyIfEmpty && el.value && el.value.indexOf(T.commentPrefix) !== 0) return;
                     el.value = value;
                     el.dispatchEvent(new Event('input', { bubbles: true }));
                     el.dispatchEvent(new Event('change', { bubbles: true }));
@@ -2085,7 +2119,7 @@
                     emailIn.classList.add('is-invalid');
                     emailIn.focus();
                 }
-                showError('Укажите e-mail или телефон');
+                showError(LANG === 'en' ? 'Enter an e-mail or a phone number' : 'Укажите e-mail или телефон');
                 return;
             }
             if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -2093,7 +2127,7 @@
                     emailIn.classList.add('is-invalid');
                     emailIn.focus();
                 }
-                showError('Введите корректный e-mail');
+                showError(LANG === 'en' ? 'Enter a valid e-mail' : 'Введите корректный e-mail');
                 return;
             }
             var digits = phone.replace(/\D/g, '');
@@ -2102,11 +2136,11 @@
                     phoneIn.classList.add('is-invalid');
                     phoneIn.focus();
                 }
-                showError('Введите телефон с кодом страны, например +7 900 123-45-67');
+                showError(LANG === 'en' ? 'Enter a phone number with the country code, e.g. +44 20 1234 5678' : 'Введите телефон с кодом страны, например +7 900 123-45-67');
                 return;
             }
             if (yogaTurnstileSiteKey && !captchaToken()) {
-                showError('Подтвердите, что вы не робот');
+                showError(LANG === 'en' ? 'Please confirm you are not a robot' : 'Подтвердите, что вы не робот');
                 return;
             }
 
@@ -2116,7 +2150,7 @@
                 consent: true,
                 website: hp && hp.value ? hp.value : '',
                 captcha_token: captchaToken() || null,
-                lang: 'ru',
+                lang: LANG,
             };
             appendAttributionToPayload(payload);
 
@@ -2152,18 +2186,18 @@
                         return;
                     }
                     if (r.status === 429) {
-                        showError('Слишком много попыток. Попробуйте через минуту.');
+                        showError(LANG === 'en' ? 'Too many attempts. Please try again in a minute.' : 'Слишком много попыток. Попробуйте через минуту.');
                     } else if (r.status === 422) {
-                        showError('Проверьте e-mail и телефон и попробуйте ещё раз.');
+                        showError(LANG === 'en' ? 'Check your e-mail and phone number and try again.' : 'Проверьте e-mail и телефон и попробуйте ещё раз.');
                     } else {
-                        showError((r.data && typeof r.data.detail === 'string') ? r.data.detail : 'Не удалось отправить. Попробуйте ещё раз.');
+                        showError((r.data && typeof r.data.detail === 'string') ? r.data.detail : (LANG === 'en' ? 'Could not send. Please try again.' : 'Не удалось отправить. Попробуйте ещё раз.'));
                     }
                 })
                 .catch(function () {
                     sending = false;
                     if (submitBtn) submitBtn.disabled = false;
                     resetCaptcha();
-                    showError('Нет связи с сервером. Попробуйте ещё раз.');
+                    showError(LANG === 'en' ? 'No connection to the server. Please try again.' : 'Нет связи с сервером. Попробуйте ещё раз.');
                 });
         });
     }
