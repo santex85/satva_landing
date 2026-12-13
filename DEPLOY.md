@@ -111,7 +111,7 @@ nginx -t && systemctl reload nginx
 ```
 
 - `nginx-security-headers.conf` — заголовки безопасности (nosniff, X-Frame-Options, Referrer-Policy, HSTS) для обоих доменов.
-- `nginx-host-satvasamui.com.conf` закрывает служебные файлы, лежащие в корне сайта: `/qa/`, `/scripts/`, `/partials/`, `/Makefile`, файлы `.md/.py/.pl/.sh/.scss/.map` отвечают 404. На `.ru` они и так недоступны: там отдаётся только `frontend/ru/` и общие `/css`, `/js`, `/img`.
+- Служебные файлы: корень сайта — весь `frontend/`, поэтому в конфигах закрыты (404) файлы `*.md`, `*.py`, `*.pl`, `*.sh`, `*.scss`, `*.map` и скрытые файлы (`.DS_Store`, `.env`…), кроме `/.well-known/`. На `.com` ещё закрыты `/qa/`, `/scripts/`, `/partials/`, `/Makefile`; на `.ru` эти пути и так не видны (`location /` ищет только в `frontend/ru/` и отдаёт главную), но исходники SCSS раньше отдавались через `/css/`. `llms.txt`, `robots.txt`, `sitemap.xml` открыты. Служебные файлы класть вне `frontend/` (QA-отчёты — в `qa/` в корне репозитория).
 - `nginx-host-default.conf` — сервер по умолчанию для запросов с чужим/пустым `Host` (в т.ч. по IP): отвечает 444. `default_server` из конфига satvasamui.com убран.
 - Желательно в `/etc/nginx/nginx.conf` (блок `http`) включить `server_tokens off;` — не показывать версию nginx.
 
