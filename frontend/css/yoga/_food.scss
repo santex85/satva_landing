@@ -137,14 +137,29 @@
             margin-bottom: 0;
         }
 
-        .yoga-food__photos--stack {
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-
-        // Обёртка второго экрана (тарелки + строка о веганском меню) — на компьютере её тоже «нет»
-        .yoga-food__plates {
+        // Обёртка второго экрана (слайдер блюд) — на компьютере её тоже «нет»
+        .yoga-food__slider {
             display: contents;
+        }
+    }
+
+    // Слайдер фото блюд (/veg/): снимки вертикальные, на компьютере — рамка 3:4 по центру,
+    // на телефоне — весь экран (css/yoga/_veg.scss)
+    &__carousel {
+        justify-self: center;
+        width: 100%;
+        max-width: 520px;
+        margin: 0;
+        aspect-ratio: 3 / 4;
+        border-radius: 20px;
+        overflow: hidden;
+
+        picture,
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
     }
 }

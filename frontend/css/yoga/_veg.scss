@@ -31,7 +31,6 @@
         }
 
         .yoga-food__lead,
-        .yoga-food__photos--stack .yoga-food__photo,
         .yoga-beach__photo,
         .yoga-program--chef .yoga-program__photo,
         .yoga-program--amenities .yoga-program__photo,
@@ -39,11 +38,6 @@
             margin-left: -$space-h;
             margin-right: -$space-h;
             border-radius: 0;
-        }
-
-        // Фото тарелок встык, без зазоров между ними
-        .yoga-food--stacked .yoga-food__photos--stack {
-            gap: 0;
         }
 
         // Типы размещения: карточка номера во всю ширину, фото от края до края
@@ -157,7 +151,7 @@
             margin-bottom: 6px;
         }
 
-        // Кухня: заголовок → фото → текст — первый экран; три фото тарелок — следующий шаг свайпа
+        // Кухня: заголовок → фото → текст — первый экран; слайдер блюд — следующий шаг свайпа
         .yoga-food .yoga-food__container {
             gap: 20px;
         }
@@ -168,17 +162,6 @@
 
         .yoga-food .yoga-food__text p {
             margin-bottom: 10px;
-        }
-
-        .yoga-food .yoga-food__photos--stack .yoga-food__photo {
-            aspect-ratio: 7 / 4;
-
-            picture,
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
         }
 
         .yoga-recipes .yoga-rooms-veg__title {
@@ -302,7 +285,7 @@
         .yoga-sea-band > section,
         .yoga-site-footer,
         .yoga-food .yoga-food__intro,
-        .yoga-food .yoga-food__plates,
+        .yoga-food .yoga-food__slider,
         .yoga-room-types .yoga-rooms-veg__title,
         .yoga-room-type,
         .yoga-includes .yoga-includes__step,
@@ -316,8 +299,7 @@
         // Пляж: заголовок → текст → фото → список
         .yoga-beach .yoga-beach__block { gap: 20px; }
 
-        // Кухня: первый экран — заголовок, фото, два абзаца; второй — три фото тарелок
-        // и строка о веганском меню (текст 13.11.2026 длиннее, на одном экране фото сжималось до 120px)
+        // Кухня: первый экран — заголовок, фото, три абзаца; второй — слайдер блюд на весь экран
         .yoga-food {
             padding-top: 0;
             padding-bottom: 0;
@@ -326,7 +308,6 @@
         .yoga-food .yoga-food__container { gap: 0; }
 
         .yoga-food .yoga-food__intro {
-           
             gap: 20px;
             padding: 24px 0;
         }
@@ -334,37 +315,18 @@
         // Под заголовком 24px, как над ним (gap 20px + 4px)
         .yoga-food .yoga-food__intro h2 { margin-bottom: 4px; }
 
-        // Второй экран: три тарелки встык забирают место, под ними строка о веганском меню
-        .yoga-food .yoga-food__plates {
-           
-            justify-content: stretch;
+        // Второй экран: слайдер от края до края и от шапки до низа экрана
+        .yoga-food .yoga-food__slider {
             scroll-snap-align: start;
         }
 
-        .yoga-food .yoga-food__photos--stack {
-            flex: 1 1 auto;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-        }
-
-        .yoga-food .yoga-food__note {
-            padding: 16px 0 20px;
-
-            p {
-                margin: 0;
-            }
-        }
-
-        .yoga-food .yoga-food__photos--stack .yoga-food__photo {
-           
-            min-height: 100px;
-
-            .yoga-food__zoom {
-                display: block;
-                width: 100%;
-                height: 100%;
-            }
+        .yoga-food .yoga-food__carousel {
+            width: auto;
+            max-width: none;
+            max-height: none;
+            margin-left: -$space-h;
+            margin-right: -$space-h;
+            border-radius: 0;
         }
 
         // Типы размещения: три шага свайпа — вилла, бунгало одноместное, бунгало двуместное.

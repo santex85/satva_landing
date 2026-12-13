@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=b44de7a2" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=b44de7a2"></noscript>
+    <link rel="preload" href="/css/yoga.css?v=100cc0a7" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/yoga.css?v=100cc0a7"></noscript>
     <!-- @partial head-scripts -->
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
@@ -309,48 +309,45 @@
                 <div class="yoga-food__text yoga-fade-in">
                     <p>Satva Samui&nbsp;— полностью вегетарианский отель. В&nbsp;нашем ресторане не&nbsp;готовят мясо, рыбу и&nbsp;яйца. Каждый день вас ждут разнообразные, очень вкусные и&nbsp;полезные блюда из&nbsp;свежих овощей, фруктов, зелени и&nbsp;злаков.</p>
                     <p>В&nbsp;стоимость проживания включены вегетарианский завтрак (шведский стол) и&nbsp;комплексный обед с&nbsp;добавкой. Ужин можно заказать дополнительно в&nbsp;ресторане отеля по&nbsp;меню.</p>
+                    <p>По&nbsp;заказу мы&nbsp;готовим блюда без&nbsp;молока и&nbsp;глютена.</p>
                 </div>
             </div>
-            <!-- Второй экран на телефоне: три фото тарелок и строка про веганское меню под ними -->
-            <div class="yoga-food__plates sv-screen">
-                <div class="yoga-food__photos yoga-food__photos--grid yoga-food__photos--stack yoga-fade-in">
-                    <figure class="yoga-food__photo yoga-food__photo--zoomable sv-screen__fill">
-                        <button type="button" class="yoga-food__zoom" data-food-zoom aria-label="Крупнее: вегетарианская тарелка с овощным супом, рисом и салатом">
+            <!-- Второй экран на телефоне: слайдер фото блюд на весь экран -->
+            <div class="yoga-food__slider sv-screen">
+                <figure class="yoga-food__carousel yoga-fade-in sv-carousel sv-screen__fill" data-carousel>
+                    <div class="sv-carousel__track">
+                        <div class="sv-carousel__slide">
                             <picture>
-                                <source type="image/webp" srcset="/img/yoga_tour/food-plate-2.webp">
-                                <img src="/img/yoga_tour/food-plate-2.webp"
-                                     alt="Вегетарианская тарелка с овощным супом, рисом и салатом"
-                                     loading="lazy" width="1024" height="717" decoding="async">
+                                <source type="image/webp" srcset="/img/yoga_tour/food_slider_02.webp">
+                                <img src="/img/yoga_tour/food_slider_02.jpg" alt="Тыквенный суп, рис, тофу в соусе и овощной салат" loading="lazy" width="830" height="1280" decoding="async">
                             </picture>
-                            <span class="yoga-food__zoom-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></span>
-                        </button>
-                    </figure>
-                    <figure class="yoga-food__photo yoga-food__photo--zoomable sv-screen__fill">
-                        <button type="button" class="yoga-food__zoom" data-food-zoom aria-label="Крупнее: вегетарианская тарелка с зелёным супом, жёлтым скрэмблом и салатом">
+                        </div>
+                        <div class="sv-carousel__slide">
                             <picture>
-                                <source type="image/webp" srcset="/img/yoga_tour/food-plate-3.webp?v=2">
-                                <img src="/img/yoga_tour/food-plate-3.webp?v=2"
-                                     alt="Вегетарианская тарелка с зелёным супом, жёлтым скрэмблом и салатом"
-                                     loading="lazy" width="1024" height="618" decoding="async">
+                                <source type="image/webp" srcset="/img/yoga_tour/food_slider_01.webp">
+                                <img src="/img/yoga_tour/food_slider_01.jpg" alt="Чечевичный суп, рис, стручковая фасоль и салат" loading="lazy" width="984" height="1280" decoding="async">
                             </picture>
-                            <span class="yoga-food__zoom-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></span>
-                        </button>
-                    </figure>
-                    <figure class="yoga-food__photo yoga-food__photo--zoomable sv-screen__fill">
-                        <button type="button" class="yoga-food__zoom" data-food-zoom aria-label="Крупнее: вегетарианская тарелка с супом, салатом и свежим соком">
+                        </div>
+                        <div class="sv-carousel__slide">
                             <picture>
-                                <source type="image/webp" srcset="/img/yoga_tour/food-plate-4.webp">
-                                <img src="/img/yoga_tour/food-plate-4.webp"
-                                     alt="Вегетарианская тарелка с супом, салатом и свежим соком"
-                                     loading="lazy" width="1024" height="678" decoding="async">
+                                <source type="image/webp" srcset="/img/yoga_tour/food_slider_03.webp">
+                                <img src="/img/yoga_tour/food_slider_03.jpg" alt="Сливочный овощной суп, котлета, батат и салат" loading="lazy" width="898" height="1280" decoding="async">
                             </picture>
-                            <span class="yoga-food__zoom-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></span>
-                        </button>
-                    </figure>
-                </div>
-                <div class="yoga-food__text yoga-food__note yoga-fade-in">
-                    <p>По&nbsp;запросу мы с&nbsp;радостью готовим для вас веганские блюда без молока и&nbsp;без глютена.</p>
-                </div>
+                        </div>
+                        <div class="sv-carousel__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/food_slider_04.webp">
+                                <img src="/img/yoga_tour/food_slider_04.jpg" alt="Борщ со сметаной, тост и овощные салаты" loading="lazy" width="845" height="1280" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="sv-carousel__slide">
+                            <picture>
+                                <source type="image/webp" srcset="/img/yoga_tour/food_slider_05.webp">
+                                <img src="/img/yoga_tour/food_slider_05.jpg" alt="Овощное рагу, котлета, хумус и салат" loading="lazy" width="918" height="1280" decoding="async">
+                            </picture>
+                        </div>
+                    </div>
+                </figure>
             </div>
         </div>
     </section>
@@ -934,16 +931,6 @@
                         <p class="yoga-reviews__summary">Рекомендую всем приехать сюда. Волшебный отдых — спокойно, красиво, замечательная команда. Я в восторге!</p>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div id="yogaFoodLightbox" class="yoga-food-lightbox" hidden aria-hidden="true">
-            <div class="yoga-food-lightbox__overlay" data-food-lightbox-close></div>
-            <div class="yoga-food-lightbox__dialog" role="dialog" aria-modal="true" aria-label="Фото блюда">
-                <button type="button" class="yoga-food-lightbox__close" data-food-lightbox-close aria-label="Закрыть">&times;</button>
-                <button type="button" class="yoga-food-lightbox__nav yoga-food-lightbox__nav--prev" data-food-lightbox-prev aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                <img class="yoga-food-lightbox__img" alt="">
-                <button type="button" class="yoga-food-lightbox__nav yoga-food-lightbox__nav--next" data-food-lightbox-next aria-label="Следующее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                <p class="yoga-food-lightbox__count"></p>
             </div>
         </div>
         <!-- @partial modal-video.ru -->
