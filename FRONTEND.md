@@ -120,7 +120,7 @@ git fetch && ./visual.sh baseline origin/main
 | Этап | Коммит | Что |
 |---|---|---|
 | 0 | `9d96b7c` | Аудит, план, `tests/visual/` |
-| Находка | `2c4f182` | `frontend/qa/` (runbook с IP сервера и `ssh root@…`) вынесена в `qa/` в корне репозитория; nginx `.com` отдаёт 404 на `/scripts/`, `/partials/`, `/Makefile`, `*.md|py|pl|sh|scss|map` |
+| Находка | `2c4f182`, этот коммит | `frontend/qa/` (runbook с IP сервера и `ssh root@…`) вынесена в `qa/` в корне репозитория; nginx на `.com` и `.ru` отдаёт 404 на `*.md|py|pl|sh|scss|map` и скрытые файлы, на `.com` — ещё на `/scripts/`, `/partials/`, `/Makefile` |
 | 1 | `22f080e` | Версии кэша по хэшу содержимого во всех 13 HTML |
 | 2 | `b05761a` | Удалены `initInfoRequestForm`, стили бордовой панели, лишние типы в фильтре админки (подписи для старых заявок оставлены) |
 | 3–4 | `840ebe0` | 21 партиал. Исправлены рассинхроны: оферта на `/ru/partners/` и `/partners/` — редакция 08.08.2026 вместо 25.05.2026, версия политики на `/` — 2026-06-11. Удалены `sync_*_modals.py` и `build_en_index.py`: после перехода на партиалы они перезаписывали бы страницы |
@@ -132,7 +132,7 @@ git fetch && ./visual.sh baseline origin/main
 ### При выкатке
 
 - Это обычный деплой (push в `main`, `git pull` на сервере), только после «Да, деплой».
-- Правило nginx для служебных файлов вступает в силу после копирования `deploy/nginx-host-satvasamui.com.conf` в `/etc/nginx` (DEPLOY.md). Runbook закрыт уже после `git pull`: папка `qa/` больше не лежит в корне сайта.
+- Правила nginx для служебных файлов вступают в силу после копирования `deploy/nginx-host-satvasamui.com.conf` и `deploy/nginx-host-satvasamui.ru.conf` в `/etc/nginx` (DEPLOY.md). Runbook закрыт уже после `git pull`: папка `qa/` больше не лежит в корне сайта.
 - На сайте заметно меняется только текст оферты в модалке на `/ru/partners/` и `/partners/` (новая редакция, как на отдельной странице `/oferta.html`).
 
 ### Осталось вне этой работы
