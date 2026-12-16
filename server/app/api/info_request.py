@@ -33,6 +33,8 @@ def recipes_request(
 ):
     verify_turnstile_or_skip(request, body.captcha_token)
     payload = {"request": RECIPES_REQUEST_LABEL, "lang": body.lang or "ru"}
+    if body.page:
+        payload["page"] = body.page
     if body.email:
         payload["email"] = str(body.email)
     if body.phone:

@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Админка — Satva</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="css/admin.css?v=9c4e49e0">
+    <link rel="stylesheet" href="css/admin.css?v=9528d013">
 </head>
 <body class="admin-page">
     <div class="admin-app">
@@ -169,7 +169,7 @@
                     <header class="admin-page-header">
                         <div class="admin-page-header__text">
                             <h1 class="admin-page-heading">Заявки</h1>
-                            <p class="admin-page-subtitle">Русский и английский лендинг, партнёрские сайты</p>
+                            <p class="admin-page-subtitle">Все страницы сайтов satvasamui.ru и satvasamui.com, партнёрские сайты</p>
                         </div>
                     </header>
 
@@ -211,8 +211,16 @@
                                 <label for="admin-leads-filter" class="admin-label">Тип заявки</label>
                                 <select id="admin-leads-filter" class="admin-select" aria-label="Фильтр по типу заявки">
                                     <option value="">Все типы</option>
-                                    <option value="procedure_booking">procedure_booking</option>
-                                    <option value="recipes_request">recipes_request</option>
+                                    <option value="procedure_booking">Бронирование</option>
+                                    <option value="recipes_request">Рецепты от шеф-повара</option>
+                                </select>
+                            </div>
+                            <div class="admin-toolbar__group">
+                                <label for="admin-page-filter" class="admin-label">Страница</label>
+                                <select id="admin-page-filter" class="admin-select" aria-label="Фильтр по странице сайта">
+                                    <option value="">Все страницы</option>
+                                    <option value="none">Не определена</option>
+                                    <option value="other">Другие адреса</option>
                                 </select>
                             </div>
                             <div class="admin-toolbar__group">
@@ -646,6 +654,6 @@
 
     <div id="admin-toast-container" class="admin-toast-container" aria-live="polite" aria-atomic="true"></div>
 
-    <script src="js/admin.js?v=ea000cf4"></script>
+    <script src="js/admin.js?v=7cf24663"></script>
 </body>
 </html>

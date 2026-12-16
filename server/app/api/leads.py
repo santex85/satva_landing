@@ -9,6 +9,7 @@ from app.api.deps import get_current_user
 from app.models import Lead, AdminUser
 from app.schemas.leads import LeadOut, LeadDetailOut, LeadUpdate
 from app.services.audit import log_audit
+from app.services.lead_pages import pages_for_filter
 from app.services.leads_query import apply_lead_filters, count_leads, get_lead_stats, leads_to_csv
 
 router = APIRouter()
@@ -22,6 +23,7 @@ def _build_filters(
     created_before: datetime | None,
     q_text: str | None,
     site_channel: str | None = None,
+    page: str | None = None,
 ) -> dict:
     return {
         "type_filter": type_filter,
@@ -31,6 +33,7 @@ def _build_filters(
         "created_before": created_before,
         "q_text": q_text,
         "site_channel": site_channel,
+        "page": page,
     }
 
 
@@ -44,10 +47,17 @@ def lead_stats(
     created_after: datetime | None = Query(None),
     created_before: datetime | None = Query(None),
     site: str | None = Query(None, description="Канал: ru, en, partner"),
+    page: str | None = Query(None, description="Страница: ключ из справочника, none или other"),
 ):
-    filters = _build_filters(type_filter, None, archived, created_after, created_before, q, site)
+    filters = _build_filters(type_filter, None, archived, created_after, created_before, q, site, page)
     filters.pop("status", None)
     return get_lead_stats(db, **filters)
+
+
+@router.get("/leads/pages")
+def lead_pages(_: AdminUser = Depends(get_current_user)):
+    """Страницы сайта для фильтра в админке (порядок и подписи — app/services/lead_pages.py)."""
+    return pages_for_filter()
 
 
 @router.get("/leads", response_model=list[LeadOut])
@@ -64,8 +74,9 @@ def list_leads(
     created_after: datetime | None = Query(None),
     created_before: datetime | None = Query(None),
     site: str | None = Query(None, description="Канал: ru, en, partner"),
+    page: str | None = Query(None, description="Страница: ключ из справочника, none или other"),
 ):
-    filters = _build_filters(type_filter, status, archived, created_after, created_before, q, site)
+    filters = _build_filters(type_filter, status, archived, created_after, created_before, q, site, page)
     total = count_leads(db, **filters)
     response.headers["X-Total-Count"] = str(total)
 
@@ -86,8 +97,9 @@ def export_leads(
     created_after: datetime | None = Query(None),
     created_before: datetime | None = Query(None),
     site: str | None = Query(None, description="Канал: ru, en, partner"),
+    page: str | None = Query(None, description="Страница: ключ из справочника, none или other"),
 ):
-    filters = _build_filters(type_filter, status, archived, created_after, created_before, q, site)
+    filters = _build_filters(type_filter, status, archived, created_after, created_before, q, site, page)
     # consents подгружаем одним запросом: раньше на каждую заявку уходил отдельный запрос (до 10 000).
     qry = db.query(Lead).options(selectinload(Lead.consents)).order_by(Lead.created_at.desc())
     qry = apply_lead_filters(qry, **filters)

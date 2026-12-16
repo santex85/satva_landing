@@ -49,6 +49,8 @@ class Lead(Base):
     payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
     source: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # Страница сайта, с которой пришла заявка: ключ из app/services/lead_pages.py (ru-veg, en-home…)
+    page: Mapped[str | None] = mapped_column(String(200), index=True, nullable=True)
     status: Mapped[str] = mapped_column(String(32), index=True, nullable=False, default=LeadStatus.NEW)
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True, nullable=True)
     updated_at: Mapped[datetime | None] = mapped_column(

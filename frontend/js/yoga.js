@@ -39,6 +39,12 @@
             payload.source = src;
         }
         payload.lang = LANG;
+        payload.page = currentPage();
+    }
+
+    /** Страница формы для заявки: хост + путь (satvasamui.ru/veg/). Сервер сводит её к ключу страницы. */
+    function currentPage() {
+        return (window.location.hostname || '') + (window.location.pathname || '/');
     }
 
     var STRINGS = {
@@ -2151,6 +2157,7 @@
                 website: hp && hp.value ? hp.value : '',
                 captcha_token: captchaToken() || null,
                 lang: LANG,
+                page: currentPage(),
             };
             appendAttributionToPayload(payload);
 

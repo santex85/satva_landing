@@ -1,9 +1,10 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import ConfigDict, BaseModel, field_validator
+from pydantic import ConfigDict, BaseModel, computed_field, field_validator
 
 from app.models.lead import LEAD_STATUSES
+from app.services.lead_pages import page_full_label, page_short_label, page_url
 
 
 class ConsentOut(BaseModel):
@@ -28,6 +29,22 @@ class LeadOut(BaseModel):
     archived_at: datetime | None
     promo_id: str | None = None
     promo_optin: bool = False
+    page: str | None = None
+
+    @computed_field
+    @property
+    def page_label(self) -> str:
+        return page_short_label(self.page)
+
+    @computed_field
+    @property
+    def page_title(self) -> str:
+        return page_full_label(self.page)
+
+    @computed_field
+    @property
+    def page_url(self) -> str | None:
+        return page_url(self.page)
 
     model_config = ConfigDict(from_attributes=True)
 

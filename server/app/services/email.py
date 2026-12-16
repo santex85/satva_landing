@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.services.app_settings import get_lead_notification_emails
+from app.services.lead_pages import page_full_label, page_short_label, page_url
 
 logger = logging.getLogger(__name__)
 
@@ -385,6 +386,12 @@ def _build_body(
         merged.setdefault("source", source)
 
     lines: list[str] = []
+    page = merged.pop("page", None)
+    if page:
+        # Страница заменяет строку «Сайт: Русский сайт (RU)» — она точнее
+        merged.pop("lang", None)
+        url = page_url(page)
+        lines.append(f"Страница: {page_full_label(page)}" + (f" — {url}" if url else ""))
     lines.extend([
         f"Тип заявки: {_lead_type_label(lead_type)}",
         f"Дата: {created}",
@@ -436,7 +443,9 @@ def send_lead_notification(
 
     subject = f"Новая заявка с сайта — {_lead_type_label(lead_type)}"
     site_tag = _site_tag(payload)
-    if site_tag:
+    if payload.get("page"):
+        subject = f"Новая заявка: {page_short_label(payload['page'])} — {_lead_type_label(lead_type)}"
+    elif site_tag:
         subject = f"Новая заявка с сайта ({site_tag}) — {_lead_type_label(lead_type)}"
     body = _build_body(lead_type, payload, created_at, source)
 

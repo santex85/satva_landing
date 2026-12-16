@@ -794,6 +794,13 @@ body.admin-logged-in .admin-login-view {
   letter-spacing: 0.03em;
 }
 
+/* Страница заявки («RU · вег. отель»): строчными, иначе подпись читается хуже */
+.admin-site-badge--page {
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
 .admin-site-badge--ru {
   background: rgba(15, 76, 92, 0.1);
   color: #0f4c5c;

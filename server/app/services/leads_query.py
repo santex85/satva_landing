@@ -7,6 +7,7 @@ from sqlalchemy import and_, case, literal, or_, func, not_, select
 from sqlalchemy.orm import Query, Session
 
 from app.models import Lead, Consent
+from app.services.lead_pages import LEAD_PAGES, page_short_label
 from app.services.lead_lang import effective_lang
 
 WEB_FORM_SOURCES = frozenset({
@@ -112,6 +113,7 @@ def apply_lead_filters(
     q_text: str | None = None,
     source_in: frozenset[str] | list[str] | None = None,
     site_channel: str | None = None,
+    page: str | None = None,
 ) -> Query:
     if type_filter:
         q = q.filter(Lead.type == type_filter)
@@ -139,7 +141,19 @@ def apply_lead_filters(
     if source_in:
         q = q.filter(Lead.source.in_(list(source_in)))
     q = apply_site_channel_filter(q, site_channel)
+    q = apply_page_filter(q, page)
     return q
+
+
+def apply_page_filter(q: Query, page: str | None) -> Query:
+    """page: ключ страницы, «none» — страница не определена, «other» — адрес не из справочника."""
+    if not page:
+        return q
+    if page == "none":
+        return q.filter(Lead.page.is_(None))
+    if page == "other":
+        return q.filter(Lead.page.isnot(None), Lead.page.notin_(list(LEAD_PAGES)))
+    return q.filter(Lead.page == page)
 
 
 def count_leads(db: Session, **filters) -> int:
@@ -151,7 +165,10 @@ def count_leads(db: Session, **filters) -> int:
 def leads_to_csv(leads: list[Lead]) -> str:
     output = io.StringIO()
     writer = csv.writer(output)
-    writer.writerow(["created_at", "type", "status", "site", "name", "phone", "email", "source"])
+    writer.writerow([
+        "created_at", "type", "status", "site", "page", "name", "phone", "email",
+        "preferred_date", "departure_date", "procedure", "source",
+    ])
     for lead in leads:
         payload = lead.payload or {}
         writer.writerow([_csv_safe(v) for v in (
@@ -159,9 +176,13 @@ def leads_to_csv(leads: list[Lead]) -> str:
             lead.type,
             lead.status,
             lead_site_channel_label(lead),
+            page_short_label(lead.page) if lead.page else "",
             payload.get("name", ""),
             payload.get("phone", ""),
             payload.get("email", ""),
+            payload.get("preferred_date", ""),
+            payload.get("departure_date", ""),
+            payload.get("procedure", ""),
             lead.source or "",
         )])
     return output.getvalue()
@@ -187,6 +208,7 @@ def get_lead_stats(
     created_before: datetime | None = None,
     q_text: str | None = None,
     site_channel: str | None = None,
+    page: str | None = None,
 ) -> dict:
     base_filters = {
         "archived": archived,
@@ -195,6 +217,7 @@ def get_lead_stats(
         "created_before": created_before,
         "q_text": q_text,
         "site_channel": site_channel,
+        "page": page,
     }
     lead_count = func.count(Lead.id).label("lead_count")
     status_rows = (
@@ -212,6 +235,7 @@ def get_lead_stats(
         created_before=None,
         q_text=q_text,
         site_channel=site_channel,
+        page=page,
     )
     total = sum(by_status.values())
     return {

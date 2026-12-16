@@ -78,6 +78,8 @@
     createdBefore: "",
     q: "",
     siteChannel: "",
+    pageFilter: "",
+    pagesLoaded: false,
     leadsData: [],
     leadsTotal: 0,
     notificationEmails: [],
@@ -502,6 +504,106 @@
     return "<a href=\"mailto:" + escapeAttr(raw) + "\">" + escapeHtml(raw) + "</a>";
   }
 
+  // Карточка заявки: поля по-русски и в порядке, удобном менеджеру; служебные поля не показываем.
+  var FIELD_LABELS = {
+    name: "Имя",
+    phone: "Телефон",
+    email: "Email",
+    preferred_date: "Заезд",
+    departure_date: "Выезд",
+    guest_count: "Гостей",
+    procedure: "Программа",
+    package_slug: "Пакет",
+    request: "Запрос",
+    comment: "Комментарий",
+    utm_source: "UTM source",
+    utm_medium: "UTM medium",
+    utm_campaign: "UTM campaign",
+    utm_content: "UTM content",
+    utm_term: "UTM term",
+    fbclid: "Facebook click ID",
+  };
+  var FIELD_ORDER = ["name", "phone", "email", "preferred_date", "departure_date", "guest_count", "procedure", "package_slug", "request", "comment"];
+  var HIDDEN_FIELDS = { lang: true, page: true, source: true, site: true, meta_event_id: true, website: true, consent: true, captcha_token: true, promo_id: true, promo_optin: true };
+  var SOURCE_LABELS = {
+    landing: "форма на странице",
+    popup: "всплывающее окно",
+    footer: "форма в подвале",
+    "partner-landing": "форма на странице (партнёрский сайт)",
+    "partner-popup": "всплывающее окно (партнёрский сайт)",
+    "veg-recipes": "попап «Рецепты от шеф-повара»",
+    "veg-info": "панель «Получить всю информацию»",
+  };
+
+  function formatIsoDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
+    return m ? m[3] + "." + m[2] + "." + m[1] : String(value);
+  }
+
+  function nightsBetween(from, to) {
+    var a = Date.parse(from), b = Date.parse(to);
+    if (isNaN(a) || isNaN(b) || b <= a) return 0;
+    return Math.round((b - a) / 86400000);
+  }
+
+  function nightsWord(n) {
+    var a = n % 100, b = n % 10;
+    if (a > 10 && a < 20) return "ночей";
+    if (b === 1) return "ночь";
+    if (b > 1 && b < 5) return "ночи";
+    return "ночей";
+  }
+
+  function renderLeadFields(lead) {
+    var payload = lead.payload || {};
+    var rows = [];
+    var page = lead.page_title || leadSiteMeta(lead).label;
+    if (lead.page_url) page = "<a href=\"" + escapeAttr(lead.page_url) + "\" target=\"_blank\" rel=\"noopener\">" + escapeHtml(page) + "</a>";
+    else page = escapeHtml(page);
+    rows.push(["Страница", page]);
+    if (lead.source) rows.push(["Форма", escapeHtml(SOURCE_LABELS[lead.source] || lead.source)]);
+
+    var keys = FIELD_ORDER.filter(function (k) { return k in payload; })
+      .concat(Object.keys(payload).filter(function (k) { return FIELD_ORDER.indexOf(k) === -1; }));
+    keys.forEach(function (k) {
+      var v = payload[k];
+      if (HIDDEN_FIELDS[k] || v == null || v === "") return;
+      var html;
+      if (k === "preferred_date" || k === "departure_date") {
+        html = escapeHtml(formatIsoDate(v));
+        if (k === "departure_date" && payload.preferred_date) {
+          var n = nightsBetween(payload.preferred_date, v);
+          if (n) html += " <span class=\"admin-muted\">(" + n + " " + nightsWord(n) + ")</span>";
+        }
+      } else {
+        html = renderPayloadValue(k, v);
+      }
+      rows.push([FIELD_LABELS[k] || k, html]);
+    });
+    return "<dl>" + rows.map(function (r) {
+      return "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + r[1] + "</dd>";
+    }).join("") + "</dl>";
+  }
+
+  // Список страниц для фильтра — с сервера (app/services/lead_pages.py), один раз за сессию.
+  function loadPageOptions() {
+    if (state.pagesLoaded || !els.pageFilter) return;
+    state.pagesLoaded = true;
+    fetch(apiUrl("/leads/pages"), { method: "GET", headers: authHeaders() })
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (pages) {
+        var extra = els.pageFilter.querySelector("option[value=\"none\"]");
+        (pages || []).forEach(function (p) {
+          var o = document.createElement("option");
+          o.value = p.key;
+          o.textContent = p.label;
+          els.pageFilter.insertBefore(o, extra);
+        });
+        els.pageFilter.value = state.pageFilter;
+      })
+      .catch(function () { state.pagesLoaded = false; });
+  }
+
   function renderPayloadValue(key, value) {
     if (value == null) return "—";
     if (typeof value === "object") return escapeHtml(JSON.stringify(value));
@@ -540,6 +642,7 @@
     if (state.createdAfter) params.set("created_after", state.createdAfter);
     if (state.createdBefore) params.set("created_before", state.createdBefore);
     if (state.siteChannel) params.set("site", state.siteChannel);
+    if (state.pageFilter) params.set("page", state.pageFilter);
     return params;
   }
 
@@ -553,6 +656,7 @@
     if (state.createdAfter) params.set("created_after", state.createdAfter);
     if (state.createdBefore) params.set("created_before", state.createdBefore);
     if (state.siteChannel) params.set("site", state.siteChannel);
+    if (state.pageFilter) params.set("page", state.pageFilter);
     if (state.offset > 0) params.set("offset", String(state.offset));
     var qs = params.toString();
     window.history.replaceState({}, "", window.location.pathname + (qs ? "?" + qs : ""));
@@ -568,6 +672,7 @@
     state.createdAfter = params.get("created_after") || "";
     state.createdBefore = params.get("created_before") || "";
     state.siteChannel = params.get("site") || "";
+    state.pageFilter = params.get("page") || "";
     state.offset = parseInt(params.get("offset") || "0", 10) || 0;
   }
 
@@ -585,6 +690,11 @@
   }
 
   function renderSiteBadge(lead) {
+    if (lead.page && lead.page_label) {
+      var code = lead.page.indexOf("en-") === 0 ? "en" : (lead.page.indexOf("ru-") === 0 ? "ru" : "partner");
+      if (/partners$/.test(lead.page)) code = "partner";
+      return "<span class=\"admin-site-badge admin-site-badge--page admin-site-badge--" + escapeAttr(code) + "\" title=\"" + escapeAttr(lead.page_title || "") + "\">" + escapeHtml(lead.page_label) + "</span>";
+    }
     var meta = leadSiteMeta(lead);
     return "<span class=\"admin-site-badge admin-site-badge--" + escapeAttr(meta.code) + "\">" + escapeHtml(meta.label) + "</span>";
   }
@@ -619,6 +729,7 @@
   function syncFilterFormFromState() {
     if (els.leadsFilter) els.leadsFilter.value = state.typeFilter;
     if (els.statusFilter) els.statusFilter.value = state.statusFilter;
+    if (els.pageFilter) els.pageFilter.value = state.pageFilter;
     if (els.leadsSearch) els.leadsSearch.value = state.q;
     if (els.dateFrom) els.dateFrom.value = isoToDatetimeLocal(state.createdAfter);
     if (els.dateTo) els.dateTo.value = isoToDatetimeLocal(state.createdBefore);
@@ -826,6 +937,7 @@
   }
 
   function loadLeads() {
+    loadPageOptions();
     var token = getToken();
     if (!token) {
       showLogin();
@@ -1303,19 +1415,7 @@
         var payload = data.payload || {};
         state.currentLeadPayload = payload;
         renderQuickReplies(els.detailQuickReplies, payload);
-        var payloadKeys = Object.keys(payload);
-        if (els.detailPayload) {
-          var dl = "<dl>";
-          var siteMeta = leadSiteMeta(data);
-          dl += "<dt>Сайт</dt><dd>" + escapeHtml(siteMeta.label);
-          if (data.source) dl += " <span class=\"admin-muted\">(" + escapeHtml(String(data.source)) + ")</span>";
-          dl += "</dd>";
-          payloadKeys.forEach(function (k) {
-            dl += "<dt>" + escapeHtml(k) + "</dt><dd>" + renderPayloadValue(k, payload[k]) + "</dd>";
-          });
-          dl += "</dl>";
-          els.detailPayload.innerHTML = dl;
-        }
+        if (els.detailPayload) els.detailPayload.innerHTML = renderLeadFields(data);
 
         var consents = data.consents || [];
         if (els.detailConsents) {
@@ -1457,10 +1557,10 @@
         var name = payload.name != null ? String(payload.name) : "—";
         var phone = payload.phone != null ? String(payload.phone) : "—";
         if (els.quickModalTitle) {
-          els.quickModalTitle.textContent = lead.type || "Заявка";
+          els.quickModalTitle.textContent = lead.type ? leadTypeLabel(lead.type) : "Заявка";
         }
         if (els.quickModalMeta) {
-          els.quickModalMeta.innerHTML = escapeHtml(name) + " · " + linkPhone(phone);
+          els.quickModalMeta.innerHTML = escapeHtml(name) + " · " + linkPhone(phone) + " " + renderSiteBadge(lead);
         }
         if (els.quickModalStatus) els.quickModalStatus.value = lead.status || "new";
         if (els.quickModalArchiveBtn) els.quickModalArchiveBtn.classList.toggle("admin-hidden", !!lead.archived_at);
@@ -2302,6 +2402,7 @@
     els.leadsSelectAll = document.getElementById("admin-leads-select-all");
     els.leadsFilter = document.getElementById("admin-leads-filter");
     els.statusFilter = document.getElementById("admin-status-filter");
+    els.pageFilter = document.getElementById("admin-page-filter");
     els.leadsSearch = document.getElementById("admin-search");
     els.siteTabAll = document.getElementById("admin-site-all");
     els.siteTabRu = document.getElementById("admin-site-ru");
@@ -2550,6 +2651,13 @@
     if (els.statusFilter) {
       els.statusFilter.addEventListener("change", function () {
         state.statusFilter = els.statusFilter.value || "";
+        state.offset = 0;
+        loadLeads();
+      });
+    }
+    if (els.pageFilter) {
+      els.pageFilter.addEventListener("change", function () {
+        state.pageFilter = els.pageFilter.value || "";
         state.offset = 0;
         loadLeads();
       });

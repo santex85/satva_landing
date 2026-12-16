@@ -40,6 +40,8 @@ def booking(
     if body.email:
         payload["email"] = body.email
     payload["lang"] = body.lang or "ru"
+    if body.page:
+        payload["page"] = body.page
     for key in ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"):
         value = getattr(body, key, None)
         if value:

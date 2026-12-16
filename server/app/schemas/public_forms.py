@@ -3,6 +3,8 @@ from datetime import date, timedelta
 
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
+from app.services.lead_pages import page_key
+
 _LEAD_SOURCE_WHITELIST = frozenset({"landing", "popup", "footer", "yoga-bridge"})
 _LEAD_LANG_WHITELIST = frozenset({"en", "ru"})
 # Буквы любого алфавита (включая комбинируемые знаки — тайские имена), пробел, дефис, апостроф.
@@ -30,6 +32,12 @@ class LeadSubmissionBase(BaseModel):
     utm_term: str | None = Field(None, max_length=256)
     fbclid: str | None = Field(None, max_length=512)
     meta_event_id: str | None = Field(None, max_length=128, description="Meta Pixel event_id for CAPI dedup")
+    page: str | None = Field(None, max_length=300, description="Страница формы: хост + путь (satvasamui.ru/veg/)")
+
+    @field_validator("page", mode="before")
+    @classmethod
+    def page_to_key(cls, v):
+        return page_key(v) if isinstance(v, str) else None
 
     @field_validator("email", mode="before")
     @classmethod
@@ -121,6 +129,12 @@ class RecipesRequest(BaseModel):
     utm_content: str | None = Field(None, max_length=256)
     utm_term: str | None = Field(None, max_length=256)
     fbclid: str | None = Field(None, max_length=512)
+    page: str | None = Field(None, max_length=300, description="Страница формы: хост + путь")
+
+    @field_validator("page", mode="before")
+    @classmethod
+    def page_to_key(cls, v):
+        return page_key(v) if isinstance(v, str) else None
 
     @field_validator("email", "phone", mode="before")
     @classmethod

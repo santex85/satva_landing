@@ -35,6 +35,7 @@ def submit_lead(
         type=lead_type,
         payload=payload,
         source=source or "landing",
+        page=payload.get("page"),
     )
     db.add(lead)
     db.flush()
