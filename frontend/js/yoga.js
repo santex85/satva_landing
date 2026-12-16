@@ -762,31 +762,88 @@
         Array.prototype.forEach.call(videos, function (v) { io.observe(v); });
     }
 
-    // --- 09d. Калькулятор стоимости проживания (/veg/, блок #yogaCalc) -------------
-    // Тарифы — из прайса SatvaSamui_рус_2026.pdf, правила — от менеджера (декабрь 2026).
-    // Меняются цены или правила — правится только объект PRICING ниже.
-    // Не входит в расчёт: трансфер, ужин, депозит (по просьбе заказчика).
+    // --- 09d. Калькулятор стоимости проживания (блок #yogaCalc, общий партиал partials/calc.*.html) ---
+    // Два тарифа, страница выбирает свой атрибутом data-tariff у формы:
+    //   retreat — йога-тур (главные RU/EN, партнёрские, /hotel/): проживание, завтрак и обед, йога дважды в день,
+    //             от 7 ночей диагностика. Цены — прайс SatvaSamui_рус_2026.pdf.
+    //   hotel   — вегетарианский отель (/veg/ RU/EN): только проживание и питание, без йоги.
+    // Меняются цены — правится только TARIFFS; правила (минимум ночей, Новый год, подсказка о скидках)
+    // общие для обоих тарифов — RULES. Не входит в расчёт: трансфер, ужин, депозит (по просьбе заказчика).
     function initPriceCalculator() {
         var form = document.getElementById('yogaCalcForm');
         if (!form) return;
 
-        var PRICING = {
+        // Номера: подписи на сайте и в заявке (RU, EN)
+        var ROOMS = [
+            { id: 'standard', name: 'Стандарт', full: 'Номер Стандарт', en: ['Standard', 'Standard room'] },
+            { id: 'standard-sea', name: 'Стандарт у моря', full: 'Номер Стандарт у моря', en: ['Standard by the sea', 'Standard room by the sea'] },
+            { id: 'house', name: 'Домик Стандарт', full: 'Домик Стандарт', en: ['Standard cottage', 'Standard cottage'] },
+            { id: 'villa', name: 'Вилла', full: 'Вилла 2-комнатная', en: ['Villa', 'Two-room villa'] },
+            { id: 'bungalow-garden', name: 'Бунгало, сад', full: 'Бунгало с видом в сад', en: ['Bungalow, garden', 'Garden-view bungalow'], bungalow: true },
+            { id: 'bungalow-sea', name: 'Бунгало, море', full: 'Бунгало с видом на море', en: ['Bungalow, sea', 'Sea-view bungalow'], bungalow: true }
+        ];
+
+        // Цена за номер в сутки по числу гостей
+        var TARIFFS = {
+            retreat: {
+                label: { ru: 'йога-тур', en: 'yoga retreat' },
+                includes: {
+                    ru: 'В стоимость входят проживание, завтрак и обед, йога утром и вечером; от 7 ночей — диагностика по пульсу.',
+                    en: 'Includes accommodation, breakfast and lunch, yoga morning and evening; from 7 nights — pulse diagnostics.'
+                },
+                prices: {
+                    'standard': { 1: 95, 2: 140 },
+                    'standard-sea': { 1: 105, 2: 160 },
+                    'house': { 1: 105, 2: 160 },
+                    'villa': { 2: 195, 3: 240, 4: 280 },
+                    'bungalow-garden': { 1: 115, 2: 170 },
+                    'bungalow-sea': { 1: 125, 2: 180 }
+                }
+            },
+            // ВРЕМЕННО: цены йога-тура, пока менеджер не пришлёт цены отеля без йоги
+            // (на /veg/ калькулятор считает так же, как до разделения тарифов).
+            hotel: {
+                label: { ru: 'отель', en: 'hotel' },
+                includes: {
+                    ru: 'В стоимость входят проживание, завтрак и обед.',
+                    en: 'Includes accommodation, breakfast and lunch.'
+                },
+                prices: {
+                    'standard': { 1: 95, 2: 140 },
+                    'standard-sea': { 1: 105, 2: 160 },
+                    'house': { 1: 105, 2: 160 },
+                    'villa': { 2: 195, 3: 240, 4: 280 },
+                    'bungalow-garden': { 1: 115, 2: 170 },
+                    'bungalow-sea': { 1: 125, 2: 180 }
+                }
+            }
+        };
+
+        var RULES = {
             minNights: 3,
             // Новогодний период: ночи с 25 декабря по 15 января включительно (любой год)
             newYear: { from: [12, 25], to: [1, 15] },
             // Надбавка за ночь (за номер): один гость +15 $, двое в номере +10 $ с человека (= +20 $); вилла — +20 $ при любом числе гостей
             newYearSurcharge: { 1: 15, 2: 20 },
+            villaNewYearSurcharge: { 2: 20, 3: 20, 4: 20 },
             // Скидки и акции бывают с мая по ноябрь — в расчёт не входят, только подсказка
-            discountMonths: [5, 11],
-            // Цена за номер в сутки по числу гостей
-            rooms: [
-                { id: 'standard', name: 'Стандарт', full: 'Номер Стандарт', en: ['Standard', 'Standard room'], prices: { 1: 95, 2: 140 } },
-                { id: 'standard-sea', name: 'Стандарт у моря', full: 'Номер Стандарт у моря', en: ['Standard by the sea', 'Standard room by the sea'], prices: { 1: 105, 2: 160 } },
-                { id: 'house', name: 'Домик Стандарт', full: 'Домик Стандарт', en: ['Standard cottage', 'Standard cottage'], prices: { 1: 105, 2: 160 } },
-                { id: 'villa', name: 'Вилла', full: 'Вилла 2-комнатная', en: ['Villa', 'Two-room villa'], prices: { 2: 195, 3: 240, 4: 280 }, newYearSurcharge: { 2: 20, 3: 20, 4: 20 } },
-                { id: 'bungalow-garden', name: 'Бунгало, сад', full: 'Бунгало с видом в сад', en: ['Bungalow, garden', 'Garden-view bungalow'], prices: { 1: 115, 2: 170 }, bungalow: true },
-                { id: 'bungalow-sea', name: 'Бунгало, море', full: 'Бунгало с видом на море', en: ['Bungalow, sea', 'Sea-view bungalow'], prices: { 1: 125, 2: 180 }, bungalow: true }
-            ]
+            discountMonths: [5, 11]
+        };
+
+        var tariffKey = TARIFFS[form.getAttribute('data-tariff')] ? form.getAttribute('data-tariff') : 'hotel';
+        var tariff = TARIFFS[tariffKey];
+        var PRICING = {
+            minNights: RULES.minNights,
+            newYear: RULES.newYear,
+            newYearSurcharge: RULES.newYearSurcharge,
+            discountMonths: RULES.discountMonths,
+            rooms: ROOMS.map(function (r) {
+                return {
+                    id: r.id, name: r.name, full: r.full, en: r.en, bungalow: !!r.bungalow,
+                    prices: tariff.prices[r.id] || {},
+                    newYearSurcharge: r.id === 'villa' ? RULES.villaNewYearSurcharge : null
+                };
+            }).filter(function (r) { return Object.keys(r.prices).length > 0; })
         };
 
         // Тексты расчёта: русская и английская (/veg/ на satvasamui.com) версии
@@ -805,7 +862,7 @@
             discount: 'Discounts and offers may be available for these dates — ask our manager.',
             bungalow: 'Bungalow availability is confirmed at booking.',
             estimate: 'This is an estimate; our manager will confirm the final price.',
-            commentPrefix: 'Website estimate',
+            commentPrefix: 'Website estimate (' + tariff.label.en + ')',
             commentSuffix: '(estimate)'
         } : {
             guests: ['гость', 'гостя', 'гостей'],
@@ -818,7 +875,7 @@
             discount: 'На эти даты возможны скидки и акции — уточните у менеджера.',
             bungalow: 'Наличие бунгало подтверждаем при бронировании.',
             estimate: 'Расчёт предварительный, окончательную стоимость подтвердит менеджер.',
-            commentPrefix: 'Расчёт с сайта',
+            commentPrefix: 'Расчёт с сайта (' + tariff.label.ru + ')',
             commentSuffix: '(предварительно)'
         };
 
@@ -946,6 +1003,7 @@
             if (room.bungalow) {
                 html += '<p class="yoga-calc__note">' + T.bungalow + '</p>';
             }
+            html += '<p class="yoga-calc__note">' + tariff.includes[EN ? 'en' : 'ru'] + '</p>';
             html += '<p class="yoga-calc__note">' + T.estimate + '</p>';
             render(html);
 

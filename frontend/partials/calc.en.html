@@ -1,0 +1,34 @@
+<section id="yogaCalc" class="yoga-rooms-veg yoga-calc{{screen}}" aria-labelledby="yogaCalcTitle">
+    <div class="yoga-rooms-veg__container">
+        <h2 id="yogaCalcTitle" class="yoga-rooms-veg__title yoga-fade-in">Calculate the price</h2>
+        <form class="yoga-calc__form yoga-fade-in" id="yogaCalcForm" data-tariff="{{tariff}}" novalidate>
+            <div class="yoga-calc__row">
+                <label class="yoga-calc__field" for="yogaCalcArrival">
+                    <span class="yoga-calc__label">Check-in</span>
+                    <input class="yoga-calc__input" type="date" id="yogaCalcArrival" autocomplete="off">
+                </label>
+                <label class="yoga-calc__field" for="yogaCalcDeparture">
+                    <span class="yoga-calc__label">Check-out</span>
+                    <input class="yoga-calc__input" type="date" id="yogaCalcDeparture" autocomplete="off">
+                </label>
+            </div>
+            <div class="yoga-calc__row yoga-calc__row--guests">
+                <label class="yoga-calc__field" for="yogaCalcGuests">
+                    <span class="yoga-calc__label">Guests</span>
+                    <select class="yoga-calc__input yoga-calc__input--select" id="yogaCalcGuests">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </label>
+                <label class="yoga-calc__field" for="yogaCalcRoom">
+                    <span class="yoga-calc__label">Room</span>
+                    <select class="yoga-calc__input yoga-calc__input--select" id="yogaCalcRoom"></select>
+                </label>
+            </div>
+            <div class="yoga-calc__result" id="yogaCalcResult" aria-live="polite"></div>
+            <button type="button" class="btn-yoga-primary btn-yoga-primary--block" id="yogaCalcCta" data-open-modal="modal-lead">Send a request</button>
+        </form>
+    </div>
+</section>
