@@ -767,6 +767,8 @@
     //   retreat — йога-тур (главные RU/EN, партнёрские, /hotel/): проживание, завтрак и обед, йога дважды в день,
     //             от 7 ночей диагностика. Цены — прайс SatvaSamui_рус_2026.pdf.
     //   hotel   — вегетарианский отель (/veg/ RU/EN): только проживание и питание, без йоги.
+    //             Цены — от заказчика (50 $ один, 75 $ двое, +25 $ за гостя), см. TARIFFS.hotel.
+    // Калькулятор примерный: без услуг, итог «примерно», точную сумму называет менеджер.
     // Меняются цены — правится только TARIFFS; правила (минимум ночей, Новый год, подсказка о скидках)
     // общие для обоих тарифов — RULES. Не входит в расчёт: трансфер, ужин, депозит (по просьбе заказчика).
     function initPriceCalculator() {
@@ -787,10 +789,6 @@
         var TARIFFS = {
             retreat: {
                 label: { ru: 'йога-тур', en: 'yoga retreat' },
-                includes: {
-                    ru: 'В стоимость входят проживание, завтрак и обед, йога утром и вечером; от 7 ночей — диагностика по пульсу.',
-                    en: 'Includes accommodation, breakfast and lunch, yoga morning and evening; from 7 nights — pulse diagnostics.'
-                },
                 prices: {
                     'standard': { 1: 95, 2: 140 },
                     'standard-sea': { 1: 105, 2: 160 },
@@ -800,21 +798,19 @@
                     'bungalow-sea': { 1: 125, 2: 180 }
                 }
             },
-            // ВРЕМЕННО: цены йога-тура, пока менеджер не пришлёт цены отеля без йоги
-            // (на /veg/ калькулятор считает так же, как до разделения тарифов).
+            // Вегетарианский отель (без йоги), декабрь 2026: Стандарт — 50 $ за одного, 75 $ за двоих,
+            // +25 $ за каждого следующего гостя. Остальные номера дороже Стандарта на ту же разницу,
+            // что в прайсе 2026: у моря и Домик +10/+20 $, Бунгало в сад +20/+30 $, у моря +30/+40 $,
+            // Вилла на двоих +55 $ (дальше +25 $ за гостя).
             hotel: {
                 label: { ru: 'отель', en: 'hotel' },
-                includes: {
-                    ru: 'В стоимость входят проживание, завтрак и обед.',
-                    en: 'Includes accommodation, breakfast and lunch.'
-                },
                 prices: {
-                    'standard': { 1: 95, 2: 140 },
-                    'standard-sea': { 1: 105, 2: 160 },
-                    'house': { 1: 105, 2: 160 },
-                    'villa': { 2: 195, 3: 240, 4: 280 },
-                    'bungalow-garden': { 1: 115, 2: 170 },
-                    'bungalow-sea': { 1: 125, 2: 180 }
+                    'standard': { 1: 50, 2: 75 },
+                    'standard-sea': { 1: 60, 2: 95 },
+                    'house': { 1: 60, 2: 95 },
+                    'villa': { 2: 130, 3: 155, 4: 180 },
+                    'bungalow-garden': { 1: 70, 2: 105 },
+                    'bungalow-sea': { 1: 80, 2: 115 }
                 }
             }
         };
@@ -858,12 +854,12 @@
             departureAfter: 'Check-out must be after check-in.',
             minNights: 'The minimum stay is {n} nights.',
             newYear: 'New Year period',
-            total: 'Total',
+            total: 'Approximate total',
             discount: 'Discounts and offers may be available for these dates — ask our manager.',
             bungalow: 'Bungalow availability is confirmed at booking.',
-            estimate: 'This is an estimate; our manager will confirm the final price.',
+            estimate: 'The price is approximate — our manager will tell you the exact price for your dates.',
             commentPrefix: 'Website estimate (' + tariff.label.en + ')',
-            commentSuffix: '(estimate)'
+            commentSuffix: '(approximate)'
         } : {
             guests: ['гость', 'гостя', 'гостей'],
             nights: ['ночь', 'ночи', 'ночей'],
@@ -871,12 +867,12 @@
             departureAfter: 'Дата выезда должна быть позже даты заезда.',
             minNights: 'Минимальный срок проживания — {n} ночи.',
             newYear: 'Новогодний период',
-            total: 'Итого',
+            total: 'Примерно',
             discount: 'На эти даты возможны скидки и акции — уточните у менеджера.',
             bungalow: 'Наличие бунгало подтверждаем при бронировании.',
-            estimate: 'Расчёт предварительный, окончательную стоимость подтвердит менеджер.',
+            estimate: 'Стоимость примерная — точную сумму на ваши даты назовёт менеджер.',
             commentPrefix: 'Расчёт с сайта (' + tariff.label.ru + ')',
-            commentSuffix: '(предварительно)'
+            commentSuffix: '(примерно)'
         };
 
         var arrival = document.getElementById('yogaCalcArrival');
@@ -1003,7 +999,6 @@
             if (room.bungalow) {
                 html += '<p class="yoga-calc__note">' + T.bungalow + '</p>';
             }
-            html += '<p class="yoga-calc__note">' + tariff.includes[EN ? 'en' : 'ru'] + '</p>';
             html += '<p class="yoga-calc__note">' + T.estimate + '</p>';
             render(html);
 
