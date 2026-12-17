@@ -212,6 +212,19 @@
         return payload;
     }
 
+    /** Клики по мессенджерам в Umami: ссылкам wa.me и t.me ставим data-umami-event (Umami, «Track outbound links»).
+     *  Ставим скриптом на всех страницах, чтобы новые ссылки на мессенджеры не пришлось размечать вручную. */
+    function initOutboundTracking() {
+        var links = document.querySelectorAll('a[href*="wa.me/"], a[href*="t.me/"], a[href*="telegram.me/"]');
+        Array.prototype.forEach.call(links, function (a) {
+            if (a.hasAttribute('data-umami-event')) return;
+            var href = a.getAttribute('href') || '';
+            a.setAttribute('data-umami-event', 'outbound-link-click');
+            a.setAttribute('data-umami-event-url', href);
+            a.setAttribute('data-umami-event-messenger', href.indexOf('wa.me') !== -1 ? 'whatsapp' : 'telegram');
+        });
+    }
+
     function trackMetaLead(eventId, extra) {
         try {
             if (window.satvaPixel && typeof window.satvaPixel.trackLead === 'function') {
@@ -2264,6 +2277,7 @@
 
     function boot() {
         initScrollProgress();
+        initOutboundTracking();
         initHeader();
         initBurgerMenu();
         initSmoothScroll();

@@ -48,6 +48,8 @@ def send_meta_lead_event(
     email: str | None = None,
     phone: str | None = None,
     fbclid: str | None = None,
+    fbc: str | None = None,
+    fbp: str | None = None,
     event_time: datetime | None = None,
 ) -> None:
     pixel_id = (settings.META_PIXEL_ID or "").strip()
@@ -66,9 +68,12 @@ def send_meta_lead_event(
         user_data["client_ip_address"] = client_ip
     if user_agent:
         user_data["client_user_agent"] = user_agent
-    fbc = _build_fbc(fbclid)
+    # Кука _fbc с сайта точнее: в ней время первого визита по объявлению, а не время заявки
+    fbc = fbc or _build_fbc(fbclid)
     if fbc:
         user_data["fbc"] = fbc
+    if fbp:
+        user_data["fbp"] = fbp
 
     ts = int((event_time or datetime.now(timezone.utc)).timestamp())
     payload = {

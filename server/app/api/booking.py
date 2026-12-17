@@ -10,6 +10,7 @@ from app.models import LeadType
 from app.schemas.contact import ContactResponse
 from app.schemas.public_forms import BookingRequest
 from app.services.captcha import verify_turnstile_or_skip
+from app.services.lead_pages import page_url
 from app.services.lead_submission import submit_lead
 from app.services.meta_capi import send_meta_lead_event
 from app.services.tawk import contact_response_with_tawk
@@ -63,12 +64,15 @@ def booking(
         background_tasks.add_task(
             send_meta_lead_event,
             event_id=body.meta_event_id,
-            event_source_url=request.headers.get("referer"),
+            # С .ru Referer приходит без пути (запрос на .com) — точнее адрес страницы заявки
+            event_source_url=page_url(body.page) or request.headers.get("referer"),
             client_ip=get_client_ip(request),
             user_agent=request.headers.get("user-agent"),
             email=str(body.email) if body.email else None,
             phone=body.phone,
             fbclid=body.fbclid,
+            fbc=body.fbc,
+            fbp=body.fbp,
             event_time=lead.created_at,
         )
 

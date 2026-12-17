@@ -12,6 +12,8 @@ _NAME_RE = re.compile(r"^(?:[^\W\d_]|[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0
 # Даты заезда/выезда: не раньше вчера (часовые пояса) и не дальше 3 лет.
 _STAY_PAST_DAYS = 1
 _STAY_FUTURE_DAYS = 3 * 366
+# Формат куки Meta: fb.<субдомен>.<время в мс>.<значение>
+_META_COOKIE_RE = re.compile(r"^fb\.\d\.\d{10,16}\.[A-Za-z0-9_.\-]{1,480}$")
 
 
 class LeadSubmissionBase(BaseModel):
@@ -33,6 +35,17 @@ class LeadSubmissionBase(BaseModel):
     fbclid: str | None = Field(None, max_length=512)
     meta_event_id: str | None = Field(None, max_length=128, description="Meta Pixel event_id for CAPI dedup")
     page: str | None = Field(None, max_length=300, description="Страница формы: хост + путь (satvasamui.ru/veg/)")
+    # Идентификаторы Meta из куки пикселя (_fbc, _fbp) — только для серверного события «Лид», в заявке не хранятся
+    fbc: str | None = Field(None, max_length=512)
+    fbp: str | None = Field(None, max_length=256)
+
+    @field_validator("fbc", "fbp", mode="before")
+    @classmethod
+    def meta_cookie_format(cls, v):
+        if not isinstance(v, str):
+            return None
+        v = v.strip()
+        return v if _META_COOKIE_RE.match(v) else None
 
     @field_validator("page", mode="before")
     @classmethod

@@ -106,6 +106,7 @@
             UTM_KEYS.forEach(function (key) {
                 var val = params.get(key);
                 if (val && String(val).trim()) {
+                    if (key === 'fbclid' && stored.fbclid !== String(val).trim()) stored.fbclid_at = Date.now();
                     stored[key] = String(val).trim().slice(0, 512);
                     changed = true;
                 }
@@ -118,15 +119,43 @@
         }
     }
 
-    function getUtmParams() {
+    // Метки рекламы живут в sessionStorage (до закрытия вкладки). С согласием на маркетинг —
+    // ещё и в localStorage на 90 дней: человек пришёл по рекламе, ушёл и вернулся позже — заявка
+    // всё равно получит utm и fbclid (Meta связывает лид с кликом по объявлению).
+    var UTM_KEEP_MS = 90 * 24 * 3600 * 1000;
+
+    function readJson(storage) {
         try {
-            var raw = sessionStorage.getItem(UTM_STORAGE_KEY);
-            if (!raw) return {};
-            var data = JSON.parse(raw);
-            return data && typeof data === 'object' ? data : {};
+            var raw = storage.getItem(UTM_STORAGE_KEY);
+            var data = raw ? JSON.parse(raw) : null;
+            return data && typeof data === 'object' ? data : null;
         } catch (e) {
-            return {};
+            return null;
         }
+    }
+
+    function persistUtmIfAllowed() {
+        if (!isGranted('marketing')) return;
+        var data = readJson(sessionStorage);
+        if (!data || !Object.keys(data).length) return;
+        try {
+            data._saved_at = Date.now();
+            localStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(data));
+        } catch (e) { /* private mode */ }
+    }
+
+    function getUtmParams() {
+        var data = readJson(sessionStorage);
+        if (data && Object.keys(data).length) return data;
+        if (!isGranted('marketing')) return {};
+        var saved = readJson(localStorage);
+        if (!saved || !saved._saved_at || Date.now() - saved._saved_at > UTM_KEEP_MS) return {};
+        return saved;
+    }
+
+    function readCookie(name) {
+        var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return m ? decodeURIComponent(m[1]) : '';
     }
 
     function mergeUtmIntoPayload(payload) {
@@ -135,6 +164,15 @@
         UTM_KEYS.forEach(function (key) {
             if (utm[key]) payload[key] = utm[key];
         });
+        // Идентификаторы Meta для серверного события «Лид» (CAPI) — только с согласием на маркетинг.
+        // _fbc и _fbp ставит пиксель; без куки _fbc собираем его из fbclid и времени первого визита.
+        if (isGranted('marketing')) {
+            var fbc = readCookie('_fbc');
+            if (!fbc && utm.fbclid) fbc = 'fb.1.' + (utm.fbclid_at || Date.now()) + '.' + utm.fbclid;
+            var fbp = readCookie('_fbp');
+            if (fbc) payload.fbc = fbc.slice(0, 512);
+            if (fbp) payload.fbp = fbp.slice(0, 256);
+        }
         return payload;
     }
 
@@ -150,13 +188,28 @@
         return false;
     }
 
-    function applyConsent(prefs) {
+    /** Событие в Umami; скрипт Umami грузится последним — ждём его до 10 секунд. */
+    function trackUmami(name, data, tries) {
+        tries = tries || 0;
+        if (window.umami && typeof window.umami.track === 'function') {
+            try { window.umami.track(name, data); } catch (e) { /* noop */ }
+            return;
+        }
+        if (tries < 20) window.setTimeout(function () { trackUmami(name, data, tries + 1); }, 500);
+    }
+
+    function applyConsent(prefs, choice) {
+        if (choice) {
+            // Доля посетителей, у которых пиксель Meta может отправлять события (marketing: true)
+            trackUmami('consent', { choice: choice, marketing: prefs.marketing === true });
+        }
         currentPrefs = {
             necessary: true,
             analytics: prefs.analytics !== false,
             marketing: prefs.marketing === true,
         };
         writeConsent(currentPrefs);
+        persistUtmIfAllowed();
         dispatchConsentChanged(currentPrefs);
         hideBanner();
         hideSettings();
@@ -220,7 +273,7 @@
             applyConsent({
                 analytics: analyticsEl ? analyticsEl.checked : true,
                 marketing: marketingEl ? marketingEl.checked : false,
-            });
+            }, 'custom');
         });
         actions.appendChild(saveBtn);
         panel.appendChild(actions);
@@ -263,7 +316,7 @@
         acceptBtn.className = 'satva-consent__btn satva-consent__btn--primary';
         acceptBtn.textContent = t('acceptAll');
         acceptBtn.addEventListener('click', function () {
-            applyConsent({ analytics: true, marketing: true });
+            applyConsent({ analytics: true, marketing: true }, 'accept');
         });
 
         var rejectBtn = document.createElement('button');
@@ -271,7 +324,7 @@
         rejectBtn.className = 'satva-consent__btn satva-consent__btn--ghost';
         rejectBtn.textContent = t('rejectAll');
         rejectBtn.addEventListener('click', function () {
-            applyConsent({ analytics: true, marketing: false });
+            applyConsent({ analytics: true, marketing: false }, 'decline');
         });
 
         var configBtn = document.createElement('button');
@@ -310,7 +363,21 @@
     };
 
     captureUtmFromUrl();
+    persistUtmIfAllowed();
     bindFooterLinks();
+
+    // Заход по объявлению Meta (в адресе fbclid): число таких визитов в Umami сравнивают с
+    // «Просмотрами целевой страницы» в Ads Manager.
+    try {
+        var landing = new URLSearchParams(window.location.search);
+        if (landing.get('fbclid')) {
+            trackUmami('ad-visit', {
+                source: 'meta',
+                campaign: (landing.get('utm_campaign') || '').slice(0, 100),
+                content: (landing.get('utm_content') || '').slice(0, 100),
+            });
+        }
+    } catch (e) { /* noop */ }
 
     if (currentPrefs) {
         dispatchConsentChanged(currentPrefs);
