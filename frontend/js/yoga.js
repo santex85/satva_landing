@@ -186,11 +186,17 @@
     function trackUmamiLead(lead) {
         try {
             if (window.umami && typeof window.umami.track === 'function') {
+                // campaign и content — метки объявления (utm_*), которые consent.js кладёт в заявку:
+                // по ним заявку в Umami связывают с кампанией и креативом, как событие ad-visit.
                 window.umami.track('lead-submit', {
                     source: lead.source || '',
                     procedure: lead.procedure || '',
                     package: lead.package_slug || '',
                     lang: lead.lang || '',
+                    utm_source: String(lead.utm_source || '').slice(0, 100),
+                    campaign: String(lead.utm_campaign || '').slice(0, 100),
+                    content: String(lead.utm_content || '').slice(0, 100),
+                    ad_click: lead.fbclid ? 'yes' : 'no',
                 });
             }
         } catch (e) {
