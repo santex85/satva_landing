@@ -92,17 +92,16 @@
         }
     }
 
+    // Копия меток этой страницы в памяти. Встроенные браузеры приложений (Threads, Instagram на iOS)
+    // иногда не отдают sessionStorage: 19.12 заявка из Threads пришла без utm и fbclid, хотя страница
+    // открылась по рекламной ссылке и не перезагружалась. Без хранилища метки берём отсюда.
+    var memoryUtm = {};
+
     function captureUtmFromUrl() {
+        var stored = readJson('sessionStorage') || {};
+        var changed = false;
         try {
             var params = new URLSearchParams(window.location.search);
-            var stored = {};
-            try {
-                var existing = sessionStorage.getItem(UTM_STORAGE_KEY);
-                if (existing) stored = JSON.parse(existing) || {};
-            } catch (err) {
-                stored = {};
-            }
-            var changed = false;
             UTM_KEYS.forEach(function (key) {
                 var val = params.get(key);
                 if (val && String(val).trim()) {
@@ -111,11 +110,12 @@
                     changed = true;
                 }
             });
-            if (changed || Object.keys(stored).length) {
+        } catch (e) { /* нет URLSearchParams */ }
+        memoryUtm = stored;
+        if (changed) {
+            try {
                 sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(stored));
-            }
-        } catch (e) {
-            /* private mode */
+            } catch (e) { /* хранилище недоступно — останется копия в памяти */ }
         }
     }
 
@@ -124,9 +124,10 @@
     // всё равно получит utm и fbclid (Meta связывает лид с кликом по объявлению).
     var UTM_KEEP_MS = 90 * 24 * 3600 * 1000;
 
-    function readJson(storage) {
+    /** storageName — 'sessionStorage' или 'localStorage'; само обращение к ним в webview может бросить ошибку. */
+    function readJson(storageName) {
         try {
-            var raw = storage.getItem(UTM_STORAGE_KEY);
+            var raw = window[storageName].getItem(UTM_STORAGE_KEY);
             var data = raw ? JSON.parse(raw) : null;
             return data && typeof data === 'object' ? data : null;
         } catch (e) {
@@ -134,10 +135,15 @@
         }
     }
 
+    function hasKeys(obj) {
+        return !!obj && Object.keys(obj).length > 0;
+    }
+
     function persistUtmIfAllowed() {
         if (!isGranted('marketing')) return;
-        var data = readJson(sessionStorage);
-        if (!data || !Object.keys(data).length) return;
+        var data = readJson('sessionStorage');
+        if (!hasKeys(data)) data = hasKeys(memoryUtm) ? Object.assign({}, memoryUtm) : null;
+        if (!data) return;
         try {
             data._saved_at = Date.now();
             localStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(data));
@@ -145,10 +151,11 @@
     }
 
     function getUtmParams() {
-        var data = readJson(sessionStorage);
-        if (data && Object.keys(data).length) return data;
+        var data = readJson('sessionStorage');
+        if (hasKeys(data)) return data;
+        if (hasKeys(memoryUtm)) return memoryUtm;
         if (!isGranted('marketing')) return {};
-        var saved = readJson(localStorage);
+        var saved = readJson('localStorage');
         if (!saved || !saved._saved_at || Date.now() - saved._saved_at > UTM_KEEP_MS) return {};
         return saved;
     }
