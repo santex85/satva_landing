@@ -60,7 +60,8 @@ def booking(
         background_tasks=background_tasks,
     )
 
-    if body.meta_event_id:
+    # После отказа от маркетинговых cookie заявка в Meta не уходит (политика, раздел 8)
+    if body.meta_event_id and not body.marketing_opt_out:
         background_tasks.add_task(
             send_meta_lead_event,
             event_id=body.meta_event_id,

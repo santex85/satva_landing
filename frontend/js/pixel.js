@@ -1,5 +1,7 @@
-/* Satva Samui — Meta Pixel extended events (marketing consent).
-   PageView fires from inline <head> on main landings; this file handles Lead/Contact/ViewContent. */
+/* Satva Samui — Meta Pixel: согласие и расширенные события.
+   PageView шлёт загрузчик в <head> (partials/head-scripts.html) сразу у всех, кроме отказавшихся.
+   Здесь: «Отклонить» сразу останавливает пиксель, «Принять» включает его снова;
+   Lead, Contact и ViewContent уходят только при согласии на маркетинг в момент события. */
 (function () {
     'use strict';
 
@@ -11,7 +13,38 @@
     }
 
     function hasMarketingConsent() {
-        return window.satvaConsent && window.satvaConsent.isGranted('marketing');
+        return !!(window.satvaConsent && window.satvaConsent.isGranted('marketing'));
+    }
+
+    /** Удаляет cookie _fbp и _fbc на текущем домене и всех родительских (пиксель ставит их на .satvasamui.ru). */
+    function deleteMetaCookies() {
+        var parts = window.location.hostname.split('.');
+        ['_fbp', '_fbc'].forEach(function (name) {
+            if (document.cookie.indexOf(name + '=') === -1) return;
+            var expire = name + '=; Max-Age=0; path=/';
+            document.cookie = expire;
+            for (var i = 0; i < parts.length - 1; i++) {
+                var domain = parts.slice(i).join('.');
+                document.cookie = expire + '; domain=' + domain;
+                document.cookie = expire + '; domain=.' + domain;
+            }
+        });
+    }
+
+    function onConsentChanged(e) {
+        var prefs = e && e.detail;
+        if (!prefs) return;
+        if (prefs.marketing === true) {
+            // «Принять» после отказа: пиксель на этой странице не загружен — загружаем
+            if (!getFbq() && window.satvaMetaPixel) window.satvaMetaPixel.load();
+            var fbq = getFbq();
+            if (fbq) fbq('consent', 'grant');
+            initMarketingEvents();
+        } else {
+            var fbqOff = getFbq();
+            if (fbqOff) fbqOff('consent', 'revoke');
+            deleteMetaCookies();
+        }
     }
 
     function initMarketingEvents() {
@@ -31,7 +64,7 @@
 
     function bindContactTracking() {
         document.addEventListener('click', function (e) {
-            if (!marketingReady) return;
+            if (!hasMarketingConsent()) return; // гость мог отказаться после «Принять»
             var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
             if (!link) return;
             var href = link.getAttribute('href') || '';
@@ -55,10 +88,11 @@
         var observer = new IntersectionObserver(
             function (entries) {
                 entries.forEach(function (entry) {
-                    if (!entry.isIntersecting || viewContentSent) return;
-                    viewContentSent = true;
+                    if (!entry.isIntersecting || viewContentSent || !hasMarketingConsent()) return;
                     var fbq = getFbq();
-                    if (fbq) fbq('track', 'ViewContent', { content_name: 'booking' });
+                    if (!fbq) return;
+                    viewContentSent = true;
+                    fbq('track', 'ViewContent', { content_name: 'booking' });
                     observer.disconnect();
                 });
             },
@@ -70,13 +104,17 @@
     window.satvaPixel = {
         trackLead: trackLead,
         isReady: function () {
-            return marketingReady && !!getFbq();
+            return marketingReady && hasMarketingConsent() && !!getFbq();
         },
     };
 
-    window.addEventListener('satva-consent-changed', initMarketingEvents);
+    window.addEventListener('satva-consent-changed', onConsentChanged);
 
     function scheduleInit() {
+        // Отказ при прошлой версии согласия: пиксель не грузился, но cookie Meta могли остаться
+        if (window.satvaConsent && window.satvaConsent.marketingRefused && window.satvaConsent.marketingRefused()) {
+            deleteMetaCookies();
+        }
         initMarketingEvents();
     }
 

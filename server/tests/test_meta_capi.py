@@ -74,3 +74,12 @@ def test_meta_ids_are_not_stored_in_the_lead(client, owner, monkeypatch):
     client.post("/api/booking", json=_booking(fbc="fb.1.1765900000000.abc", fbp="fb.1.1765900000000.42"))
     payload = client.get("/api/leads", headers=owner).json()[0]["payload"]
     assert "fbc" not in payload and "fbp" not in payload
+
+
+def test_no_lead_event_after_marketing_opt_out(client, owner, monkeypatch):
+    sent = _capture(monkeypatch)
+    r = client.post("/api/booking", json=_booking(marketing_opt_out=True, fbclid="click-1"))
+    assert r.status_code == 200, r.text
+    assert sent == []  # событие «Лид» в Meta не ушло
+    leads = client.get("/api/leads", headers=owner).json()
+    assert len(leads) == 1 and leads[0]["payload"]["fbclid"] == "click-1"  # а заявка сохранена как обычно

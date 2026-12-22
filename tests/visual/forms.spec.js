@@ -33,7 +33,7 @@ test.beforeEach(async ({ page, baseURL }) => {
         try { crypto.randomUUID = () => '00000000-0000-4000-8000-000000000000'; } catch (e) { /* ignore */ }
         try {
             localStorage.setItem('satva_consent', JSON.stringify({
-                version: '2026-06-11', necessary: true, analytics: false, marketing: false,
+                version: '2026-12-22', necessary: true, analytics: false, marketing: false,
                 updatedAt: '2026-12-01T00:00:00.000Z',
             }));
         } catch (e) { /* ignore */ }

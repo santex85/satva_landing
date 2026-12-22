@@ -1,16 +1,29 @@
 <meta name="satva-meta-pixel-id" content="1358193522870162">
-<!-- Meta Pixel: PageView on load (LPV); Lead/Contact/ViewContent in pixel.js after marketing consent -->
+<!-- Meta Pixel: PageView сразу у всех гостей, кроме нажавших «Отклонить» (satva_consent.marketing === false,
+     версию согласия не смотрим — старый отказ тоже действует). Остальные события — в pixel.js после «Принять».
+     Без noscript-картинки: без JavaScript гость не видит баннер и не может отказаться. -->
 <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1358193522870162');
-fbq('track','PageView');
+window.satvaMetaPixel = {
+  load: function () {
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1358193522870162');
+    fbq('track','PageView');
+  }
+};
+(function () {
+  var refused = false;
+  try {
+    var c = JSON.parse(localStorage.getItem('satva_consent') || 'null');
+    refused = !!c && c.marketing === false;
+  } catch (e) { /* нет доступа к localStorage — работаем как раньше */ }
+  if (!refused) window.satvaMetaPixel.load();
+})();
 </script>
-<noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=1358193522870162&amp;ev=PageView&amp;noscript=1"></noscript>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script defer src="/js/consent.js"></script>
 <script defer src="/js/pixel.js"></script>

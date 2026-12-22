@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     TURNSTILE_SITE_KEY: str = ""
 
     # Policy version for consents
-    POLICY_VERSION: str = "2026-06-11"
+    POLICY_VERSION: str = "2026-12-22"
 
     # Meta Ads (Pixel browser + Conversions API)
     META_PIXEL_ID: str = ""

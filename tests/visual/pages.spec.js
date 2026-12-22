@@ -44,7 +44,7 @@ test.beforeEach(async ({ page, baseURL }) => {
         // Баннер cookies уже «принят» — не перекрывает низ экрана
         try {
             localStorage.setItem('satva_consent', JSON.stringify({
-                version: '2026-06-11', necessary: true, analytics: false, marketing: false,
+                version: '2026-12-22', necessary: true, analytics: false, marketing: false,
                 updatedAt: '2026-12-01T00:00:00.000Z',
             }));
         } catch (e) { /* ignore */ }

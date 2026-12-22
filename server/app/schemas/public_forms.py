@@ -38,6 +38,8 @@ class LeadSubmissionBase(BaseModel):
     # Идентификаторы Meta из куки пикселя (_fbc, _fbp) — только для серверного события «Лид», в заявке не хранятся
     fbc: str | None = Field(None, max_length=512)
     fbp: str | None = Field(None, max_length=256)
+    # Гость нажал «Отклонить» (или выключил маркетинг): заявку сохраняем, но в Meta (CAPI) не сообщаем
+    marketing_opt_out: bool = False
 
     @field_validator("fbc", "fbp", mode="before")
     @classmethod

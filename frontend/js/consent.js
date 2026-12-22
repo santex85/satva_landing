@@ -4,7 +4,7 @@
 
     var STORAGE_KEY = 'satva_consent';
     var UTM_STORAGE_KEY = 'satva_utm';
-    var CONSENT_VERSION = '2026-06-11';
+    var CONSENT_VERSION = '2026-12-22';
     var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
 
     var LANG = (document.documentElement.lang || 'ru').toLowerCase().indexOf('en') === 0 ? 'en' : 'ru';
@@ -12,7 +12,7 @@
     var STRINGS = {
         ru: {
             bannerTitle: 'Мы используем cookies',
-            bannerText: 'Мы используем данные для работы сайта и обезличенной статистики.',
+            bannerText: 'Мы собираем обезличенную статистику и измеряем рекламу через Meta Pixel. Он уже работает. Чтобы выключить его, нажмите «Отклонить».',
             acceptAll: 'Принять',
             rejectAll: 'Отклонить',
             configure: 'Настроить',
@@ -23,13 +23,13 @@
             analytics: 'Аналитика',
             analyticsDesc: 'Umami — конфиденциальная статистика без рекламных профилей.',
             marketing: 'Маркетинг',
-            marketingDesc: 'Meta Pixel — измерение эффективности рекламы Facebook и Instagram.',
+            marketingDesc: 'Meta Pixel и передача заявок в Meta для измерения рекламы Facebook и Instagram. Работает, пока вы не выключите.',
             footerLink: 'Настроить cookies',
             alwaysOn: 'Всегда включено',
         },
         en: {
             bannerTitle: 'We use cookies',
-            bannerText: 'We use data to run the site and collect anonymous statistics.',
+            bannerText: 'We collect anonymous statistics and measure our ads with Meta Pixel. It is already on. To turn it off, click Reject.',
             acceptAll: 'Accept',
             rejectAll: 'Reject',
             configure: 'Configure',
@@ -40,7 +40,7 @@
             analytics: 'Analytics',
             analyticsDesc: 'Umami — privacy-friendly statistics without ad profiles.',
             marketing: 'Marketing',
-            marketingDesc: 'Meta Pixel — measuring Facebook and Instagram ad performance.',
+            marketingDesc: 'Meta Pixel and sharing enquiries with Meta to measure Facebook and Instagram ads. On until you switch it off.',
             footerLink: 'Cookie settings',
             alwaysOn: 'Always on',
         },
@@ -51,8 +51,22 @@
         return bucket[key] != null ? bucket[key] : key;
     }
 
+    // До выбора гостя пиксель уже работает, поэтому «Маркетинг» в настройках включён.
+    // Исключение — гость, отказавшийся при прошлой версии согласия: пиксель у него не грузится.
     function defaultPreferences() {
-        return { necessary: true, analytics: true, marketing: false };
+        return { necessary: true, analytics: true, marketing: !marketingRefused() };
+    }
+
+    /** Гость нажал «Отклонить» или выключил маркетинг. Версию согласия не смотрим:
+     *  старый отказ действует и после смены версии (так же проверяет загрузчик пикселя в head). */
+    function marketingRefused() {
+        if (currentPrefs) return currentPrefs.marketing === false;
+        try {
+            var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            return !!raw && raw.marketing === false;
+        } catch (e) {
+            return false;
+        }
     }
 
     function readStoredConsent() {
@@ -173,6 +187,8 @@
         });
         // Идентификаторы Meta для серверного события «Лид» (CAPI) — только с согласием на маркетинг.
         // _fbc и _fbp ставит пиксель; без куки _fbc собираем его из fbclid и времени первого визита.
+        // После отказа сервер сохранит заявку, но не сообщит о ней в Meta (Conversions API)
+        if (marketingRefused()) payload.marketing_opt_out = true;
         if (isGranted('marketing')) {
             var fbc = readCookie('_fbc');
             if (!fbc && utm.fbclid) fbc = 'fb.1.' + (utm.fbclid_at || Date.now()) + '.' + utm.fbclid;
@@ -216,6 +232,10 @@
             marketing: prefs.marketing === true,
         };
         writeConsent(currentPrefs);
+        if (!currentPrefs.marketing) {
+            // Метки рекламы, сохранённые на 90 дней с согласием, после отказа не храним
+            try { localStorage.removeItem(UTM_STORAGE_KEY); } catch (e) { /* private mode */ }
+        }
         persistUtmIfAllowed();
         dispatchConsentChanged(currentPrefs);
         hideBanner();
@@ -358,6 +378,7 @@
 
     window.satvaConsent = {
         isGranted: isGranted,
+        marketingRefused: marketingRefused,
         getPreferences: function () {
             return currentPrefs ? Object.assign({}, currentPrefs) : null;
         },
