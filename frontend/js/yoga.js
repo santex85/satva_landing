@@ -217,6 +217,78 @@
         }
     }
 
+    // Шаги до заявки в Umami: cta-click, form-view, form-open, form-start, form-error.
+    // Содержимое полей (имя, телефон, e-mail, комментарий) сюда не передаём.
+    var umamiQueue = [];
+    var umamiTimer = 0;
+    var umamiTries = 0;
+    var stepsSent = {}; // «событие:форма», уже отправленные за это открытие страницы
+
+    /** Скрипт Umami грузится последним: ждём его до 10 секунд и отправляем события по порядку. */
+    function flushUmamiQueue() {
+        umamiTimer = 0;
+        if (window.umami && typeof window.umami.track === 'function') {
+            umamiQueue.splice(0).forEach(function (item) {
+                try { window.umami.track(item.name, item.data); } catch (e) { /* noop */ }
+            });
+            return;
+        }
+        if (umamiTries < 20) {
+            umamiTries += 1;
+            umamiTimer = setTimeout(flushUmamiQueue, 500);
+        }
+    }
+
+    function trackStep(name, data) {
+        var utm = (window.satvaUtm && window.satvaUtm.getParams && window.satvaUtm.getParams()) || {};
+        data.campaign = String(utm.utm_campaign || '').slice(0, 100);
+        data.content = String(utm.utm_content || '').slice(0, 100);
+        umamiQueue.push({ name: name, data: data });
+        if (!umamiTimer) flushUmamiQueue();
+    }
+
+    /** form-view, form-open и form-start: не чаще одного раза на форму за открытие страницы. */
+    function trackFormStepOnce(name, data) {
+        var key = name + ':' + data.form;
+        if (stepsSent[key]) return;
+        stepsSent[key] = true;
+        trackStep(name, data);
+    }
+
+    /** Кнопка открыла попап с формой: место кнопки — id секции или шапки, в которой она стоит. */
+    function trackCtaOpen(btn, target, formKey) {
+        var block = btn.closest('section[id], header[id]');
+        var place = block ? block.id : '';
+        trackStep('cta-click', { place: place, target: target });
+        trackFormStepOnce('form-open', { form: formKey, place: place });
+    }
+
+    function trackFormStart(form, formKey) {
+        form.addEventListener('input', function (e) {
+            if (e.target && e.target.name === 'website') return; // ловушка для ботов
+            trackFormStepOnce('form-start', { form: formKey });
+        });
+    }
+
+    function trackFormView(form, formKey) {
+        if (!('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting || entry.intersectionRatio < 0.35) return;
+                io.disconnect();
+                trackFormStepOnce('form-view', { form: formKey });
+            });
+        }, { threshold: 0.35 });
+        io.observe(form);
+    }
+
+    /** Отправка не прошла: одна причина на попытку, та, которую видит гость. status — код ответа сервера. */
+    function trackFormError(formKey, reason, status) {
+        var data = { form: formKey, reason: reason };
+        if (status) data.status = status;
+        trackStep('form-error', data);
+    }
+
     function generateEventId() {
         if (window.crypto && typeof window.crypto.randomUUID === 'function') {
             return window.crypto.randomUUID();
@@ -1620,6 +1692,7 @@
             if (!btn || btn.getAttribute('data-open-modal') !== 'modal-lead') return;
             e.preventDefault();
             openModal();
+            trackCtaOpen(btn, 'modal-lead', 'popup');
         });
 
         if (overlay) {
@@ -1772,6 +1845,7 @@
     var LEAD_FORMS = [
         {
             form: 'yogaContactForm',
+            key: 'landing',          // параметр form в событиях Umami
             field: 'yoga',           // yogaName, yogaPhone, yogaNameErr…
             box: 'yogaForm',         // yogaFormError, yogaFormSuccess
             submit: 'yogaSubmitBtn',
@@ -1779,6 +1853,7 @@
         },
         {
             form: 'yogaLeadFormModal',
+            key: 'popup',
             field: 'yogaLeadModal',
             box: 'yogaLeadForm',
             submit: 'yogaLeadModalSubmit',
@@ -1920,6 +1995,9 @@
             });
         }
 
+        trackFormStart(form, cfg.key);
+        if (cfg.key === 'landing') trackFormView(form, cfg.key); // попап виден сразу после form-open
+
         function trimmed(el) {
             return (el && el.value) ? el.value.trim() : '';
         }
@@ -1931,11 +2009,13 @@
             var now = Date.now();
             if (now - lastSubmitTime < SUBMIT_COOLDOWN_MS) {
                 showFormError(t('cooldown'));
+                trackFormError(cfg.key, 'cooldown');
                 return;
             }
 
             if (consent && !consent.checked) {
                 showFormError(t('consentRequired'));
+                trackFormError(cfg.key, 'consent');
                 return;
             }
 
@@ -1951,11 +2031,13 @@
                 else if (!okP && phoneNat) phoneNat.focus();
                 else if (!okE && emailIn) emailIn.focus();
                 else if (!okD && arrivalDate) arrivalDate.focus();
+                trackFormError(cfg.key, !okN ? 'name' : !okP ? 'phone' : !okE ? 'email' : 'dates');
                 return;
             }
 
             if (yogaTurnstileSiteKey && !turnstileToken(cfg.captcha)) {
                 showFormError(t('captchaRequired'));
+                trackFormError(cfg.key, 'captcha');
                 return;
             }
 
@@ -2015,12 +2097,14 @@
                         if (cfg.onSuccess) cfg.onSuccess();
                     } else {
                         showFormError(msgFromApi(r.status, r.body) || t('genericErr'));
+                        trackFormError(cfg.key, 'server', r.status);
                     }
                 })
                 .catch(function () {
                     setFormLoading(false);
                     turnstileReset(cfg.captcha);
                     showFormError(t('networkError'));
+                    trackFormError(cfg.key, 'network');
                 });
         });
     }
@@ -2106,6 +2190,7 @@
             if (!btn || btn.getAttribute('data-open-modal') !== 'modal-recipes') return;
             e.preventDefault();
             openModal();
+            trackCtaOpen(btn, 'modal-recipes', 'recipes');
         });
         if (overlay) overlay.addEventListener('click', closeModal);
         if (closeBtn) closeBtn.addEventListener('click', closeModal);
@@ -2129,6 +2214,8 @@
             }
         }
 
+        trackFormStart(form, 'recipes');
+
         [emailIn, phoneIn].forEach(function (el) {
             if (!el) return;
             el.addEventListener('input', function () {
@@ -2148,6 +2235,7 @@
                     emailIn.focus();
                 }
                 showError(LANG === 'en' ? 'Enter an e-mail or a phone number' : 'Укажите e-mail или телефон');
+                trackFormError('recipes', 'email');
                 return;
             }
             if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -2156,6 +2244,7 @@
                     emailIn.focus();
                 }
                 showError(LANG === 'en' ? 'Enter a valid e-mail' : 'Введите корректный e-mail');
+                trackFormError('recipes', 'email');
                 return;
             }
             var digits = phone.replace(/\D/g, '');
@@ -2165,10 +2254,12 @@
                     phoneIn.focus();
                 }
                 showError(LANG === 'en' ? 'Enter a phone number with the country code, e.g. +44 20 1234 5678' : 'Введите телефон с кодом страны, например +7 900 123-45-67');
+                trackFormError('recipes', 'phone');
                 return;
             }
             if (yogaTurnstileSiteKey && !captchaToken()) {
                 showError(LANG === 'en' ? 'Please confirm you are not a robot' : 'Подтвердите, что вы не робот');
+                trackFormError('recipes', 'captcha');
                 return;
             }
 
@@ -2214,6 +2305,7 @@
                         if (closeBtn) closeBtn.focus();
                         return;
                     }
+                    trackFormError('recipes', 'server', r.status);
                     if (r.status === 429) {
                         showError(LANG === 'en' ? 'Too many attempts. Please try again in a minute.' : 'Слишком много попыток. Попробуйте через минуту.');
                     } else if (r.status === 422) {
@@ -2227,6 +2319,7 @@
                     if (submitBtn) submitBtn.disabled = false;
                     resetCaptcha();
                     showError(LANG === 'en' ? 'No connection to the server. Please try again.' : 'Нет связи с сервером. Попробуйте ещё раз.');
+                    trackFormError('recipes', 'network');
                 });
         });
     }
