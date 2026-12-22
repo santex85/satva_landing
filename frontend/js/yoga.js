@@ -2386,7 +2386,9 @@
                                 });
                             }
                         } catch (err) { /* noop */ }
-                        trackMetaLead(generateEventId(), { content_category: 'recipes_request' });
+                        try {
+                            if (window.satvaPixel && window.satvaPixel.trackRecipesRequest) window.satvaPixel.trackRecipesRequest();
+                        } catch (err) { /* noop */ }
                         form.reset();
                         form.hidden = true;
                         if (success) success.hidden = false;

@@ -1,5 +1,7 @@
 """Серверное событие «Лид» в Meta (CAPI): fbc и fbp из куки пикселя, адрес страницы заявки."""
 
+import pytest
+
 from app.config import settings
 from app.services import meta_capi
 
@@ -84,3 +86,35 @@ def test_no_lead_event_after_marketing_opt_out(client, owner, monkeypatch):
     leads = client.get("/api/leads", headers=owner).json()
     assert len(leads) == 1 and leads[0]["payload"]["fbclid"] == "click-1"  # а заявка сохранена как обычно
     assert leads[0]["payload"]["meta_event_id"] == "evt-1"  # номер заявки есть и после отказа
+
+
+@pytest.mark.parametrize("page", ["localhost/veg/", "127.0.0.1/", "203.0.113.7/ru/veg/", "satvasamui.ru.example.com/veg/"])
+def test_no_lead_event_from_foreign_host(client, owner, monkeypatch, page):
+    sent = _capture(monkeypatch)
+    r = client.post("/api/booking", json=_booking(page=page), headers={"Origin": "https://satvasamui.com"})
+    assert r.status_code == 200, r.text
+    assert sent == []  # тестовая заявка в Meta не ушла
+    assert len(client.get("/api/leads", headers=owner).json()) == 1  # но сохранена как обычно
+
+
+@pytest.mark.parametrize(
+    "headers, expected",
+    [
+        ({"Origin": "https://www.satvasamui.ru"}, 1),
+        ({"Referer": "https://satvasamui.com/veg/?utm_source=x"}, 1),
+        ({"Origin": "http://localhost:8765"}, 0),
+        ({}, 0),
+    ],
+)
+def test_lead_event_without_page_depends_on_origin(client, monkeypatch, headers, expected):
+    sent = _capture(monkeypatch)
+    r = client.post("/api/booking", json=_booking(page=None), headers=headers)
+    assert r.status_code == 200, r.text
+    assert len(sent) == expected
+
+
+def test_recipes_request_sends_no_lead_event(client, monkeypatch):
+    sent = _capture(monkeypatch)
+    r = client.post("/api/recipes-request", json={"email": "guest@example.com", "consent": True, "page": "satvasamui.ru/veg/"})
+    assert r.status_code == 200, r.text
+    assert sent == []

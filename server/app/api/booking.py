@@ -10,7 +10,7 @@ from app.models import LeadType
 from app.schemas.contact import ContactResponse
 from app.schemas.public_forms import ATTRIBUTION_KEYS, BookingRequest
 from app.services.captcha import verify_turnstile_or_skip
-from app.services.lead_pages import page_url
+from app.services.lead_pages import is_live_site, page_url
 from app.services.lead_submission import submit_lead
 from app.services.meta_capi import send_meta_lead_event
 from app.services.tawk import contact_response_with_tawk
@@ -60,8 +60,10 @@ def booking(
         background_tasks=background_tasks,
     )
 
-    # После отказа от маркетинговых cookie заявка в Meta не уходит (политика, раздел 8)
-    if body.meta_event_id and not body.marketing_opt_out:
+    # После отказа от маркетинговых cookie заявка в Meta не уходит (политика, раздел 8).
+    # Заявки с локальной копии и других чужих адресов — тесты, их Meta тоже не считает.
+    from_live_site = is_live_site(body.page, request.headers.get("origin") or request.headers.get("referer"))
+    if body.meta_event_id and not body.marketing_opt_out and from_live_site:
         background_tasks.add_task(
             send_meta_lead_event,
             event_id=body.meta_event_id,

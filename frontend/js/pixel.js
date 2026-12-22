@@ -1,7 +1,7 @@
 /* Satva Samui — Meta Pixel: согласие и расширенные события.
    PageView шлёт загрузчик в <head> (partials/head-scripts.html) сразу у всех, кроме отказавшихся.
    Здесь: «Отклонить» сразу останавливает пиксель, «Принять» включает его снова;
-   Lead, Contact и ViewContent уходят только при согласии на маркетинг в момент события. */
+   Lead, RecipesRequest, Contact и ViewContent уходят только при согласии на маркетинг в момент события. */
 (function () {
     'use strict';
 
@@ -62,6 +62,13 @@
         fbq('track', 'Lead', custom, { eventID: String(eventId) });
     }
 
+    /** Запрос рецептов на /veg/ — своё событие, а не Lead: лиды в Meta — только заявки на бронирование. */
+    function trackRecipesRequest() {
+        if (!hasMarketingConsent()) return;
+        var fbq = getFbq();
+        if (fbq) fbq('trackCustom', 'RecipesRequest');
+    }
+
     function bindContactTracking() {
         document.addEventListener('click', function (e) {
             if (!hasMarketingConsent()) return; // гость мог отказаться после «Принять»
@@ -103,6 +110,7 @@
 
     window.satvaPixel = {
         trackLead: trackLead,
+        trackRecipesRequest: trackRecipesRequest,
         isReady: function () {
             return marketingReady && hasMarketingConsent() && !!getFbq();
         },

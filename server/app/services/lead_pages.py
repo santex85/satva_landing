@@ -6,6 +6,7 @@
 """
 
 import re
+from urllib.parse import urlsplit
 
 # key: (короткая подпись для таблицы, полная подпись для письма и карточки, адрес страницы)
 LEAD_PAGES: dict[str, tuple[str, str, str]] = {
@@ -21,6 +22,8 @@ LEAD_PAGES: dict[str, tuple[str, str, str]] = {
 # Путь (без хоста) → страница. На .ru пути идут от frontend/ru/, на .com русские страницы — под /ru/.
 _RU_PATHS = {"/": "ru-home", "/veg/": "ru-veg", "/hotel/": "ru-hotel", "/partners/": "ru-partners"}
 _EN_PATHS = {"/": "en-home", "/yoga/": "en-home", "/veg/": "en-veg", "/partners/": "en-partners"}
+
+_LIVE_HOSTS = frozenset({"satvasamui.com", "www.satvasamui.com", "satvasamui.ru", "www.satvasamui.ru"})
 
 _RAW_RE = re.compile(r"^[a-z0-9.-]{1,100}(/[a-z0-9._~/-]{0,100})?$")
 
@@ -82,6 +85,20 @@ def page_full_label(key: str | None) -> str:
 def page_url(key: str | None) -> str | None:
     entry = LEAD_PAGES.get(key or "")
     return entry[2] if entry else None
+
+
+def is_live_site(page: str | None, origin: str | None) -> bool:
+    """Форма отправлена с боевого сайта, а не с локальной копии или IP-адреса.
+
+    page — результат page_key(); если страницы нет (старый скрипт в кэше гостя), смотрим заголовок
+    Origin или Referer. Не известно ничего (запрос не из браузера) — считаем, что не с сайта.
+    """
+    if page:
+        return page in LEAD_PAGES or page.partition("/")[0] in _LIVE_HOSTS
+    try:
+        return urlsplit(origin or "").hostname in _LIVE_HOSTS
+    except ValueError:
+        return False
 
 
 def pages_for_filter() -> list[dict]:

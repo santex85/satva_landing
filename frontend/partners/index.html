@@ -43,11 +43,12 @@
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView сразу у всех гостей, кроме нажавших «Отклонить» (satva_consent.marketing === false,
          версию согласия не смотрим — старый отказ тоже действует). Остальные события — в pixel.js после «Принять».
+         Только боевые домены (тот же список, что у Umami ниже): локальная копия и тесты в Meta не попадают.
          Без noscript-картинки: без JavaScript гость не видит баннер и не может отказаться. -->
     <script>
     window.satvaMetaPixel = {
       load: function () {
-        if (window.fbq) return;
+        if (window.fbq || !/^(www\.)?satvasamui\.(com|ru)$/.test(location.hostname)) return;
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
         n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
         n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -68,8 +69,8 @@
     </script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/js/consent.js?v=904f0e1e"></script>
-    <script defer src="/js/pixel.js?v=3c6a6c30"></script>
-    <script defer src="/js/yoga.js?v=280bc340"></script>
+    <script defer src="/js/pixel.js?v=7b2256fc"></script>
+    <script defer src="/js/yoga.js?v=fa870f45"></script>
     <!-- Umami считает только боевые домены: локальная копия и тесты не попадают в статистику.
          Просмотр отправляем сами в onload тега: автоматический Umami шлёт только после полной загрузки страницы,
          и быстрые уходы терялись. Тот же тег — на страницах документов (privacy, terms, oferta, cancellation). -->
