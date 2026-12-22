@@ -8,7 +8,7 @@ from app.core.database import get_db
 from app.core.rate_limit import limiter
 from app.models import LeadType
 from app.schemas.contact import ContactResponse
-from app.schemas.public_forms import BookingRequest
+from app.schemas.public_forms import ATTRIBUTION_KEYS, BookingRequest
 from app.services.captcha import verify_turnstile_or_skip
 from app.services.lead_pages import page_url
 from app.services.lead_submission import submit_lead
@@ -43,7 +43,7 @@ def booking(
     payload["lang"] = body.lang or "ru"
     if body.page:
         payload["page"] = body.page
-    for key in ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"):
+    for key in ATTRIBUTION_KEYS:
         value = getattr(body, key, None)
         if value:
             payload[key] = value

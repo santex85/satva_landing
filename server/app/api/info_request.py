@@ -13,14 +13,13 @@ from app.core.database import get_db
 from app.core.rate_limit import limiter
 from app.models import LeadType
 from app.schemas.contact import ContactResponse
-from app.schemas.public_forms import RecipesRequest
+from app.schemas.public_forms import ATTRIBUTION_KEYS, RecipesRequest
 from app.services.captcha import verify_turnstile_or_skip
 from app.services.lead_submission import submit_lead
 
 router = APIRouter()
 
 RECIPES_REQUEST_LABEL = "Рецепты от шеф-повара"
-_ATTRIBUTION_KEYS = ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid")
 
 
 @router.post("/recipes-request", response_model=ContactResponse)
@@ -39,7 +38,7 @@ def recipes_request(
         payload["email"] = str(body.email)
     if body.phone:
         payload["phone"] = body.phone
-    for key in _ATTRIBUTION_KEYS:
+    for key in ATTRIBUTION_KEYS:
         value = getattr(body, key, None)
         if value:
             payload[key] = value

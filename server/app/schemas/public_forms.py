@@ -15,6 +15,24 @@ _STAY_FUTURE_DAYS = 3 * 366
 # Формат куки Meta: fb.<субдомен>.<время в мс>.<значение>
 _META_COOKIE_RE = re.compile(r"^fb\.\d\.\d{10,16}\.[A-Za-z0-9_.\-]{1,480}$")
 
+_FIRST_PAGE_RE = re.compile(r"^[a-z0-9.-]{1,253}(/[a-z0-9._~%/-]{0,300})?$")
+_HOST_RE = re.compile(r"^[a-z0-9.-]{1,253}$")
+
+# Откуда пришёл гость: эти поля обе формы сохраняют в заявке (payload) как есть
+ATTRIBUTION_KEYS = (
+    "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
+    "fbclid", "gclid", "gbraid", "wbraid", "yclid",
+    "first_page", "referrer_host",
+)
+
+
+def _clean_visit_value(value, pattern: re.Pattern) -> str | None:
+    """Без параметров адреса и мусора. Неподходящее значение отбрасываем, заявку из-за него не теряем."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip().lower().split("?", 1)[0].split("#", 1)[0]
+    return text if pattern.match(text) else None
+
 
 class LeadSubmissionBase(BaseModel):
     """Общие поля для публичных форм заявок."""
@@ -33,6 +51,12 @@ class LeadSubmissionBase(BaseModel):
     utm_content: str | None = Field(None, max_length=256)
     utm_term: str | None = Field(None, max_length=256)
     fbclid: str | None = Field(None, max_length=512)
+    gclid: str | None = Field(None, max_length=512)
+    gbraid: str | None = Field(None, max_length=512)
+    wbraid: str | None = Field(None, max_length=512)
+    yclid: str | None = Field(None, max_length=512)
+    first_page: str | None = Field(None, description="Первая страница визита: хост + путь")
+    referrer_host: str | None = Field(None, description="Сайт, с которого пришёл гость: только домен")
     meta_event_id: str | None = Field(None, max_length=128, description="Meta Pixel event_id for CAPI dedup")
     page: str | None = Field(None, max_length=300, description="Страница формы: хост + путь (satvasamui.ru/veg/)")
     # Идентификаторы Meta из куки пикселя (_fbc, _fbp) — только для серверного события «Лид», в заявке не хранятся
@@ -48,6 +72,16 @@ class LeadSubmissionBase(BaseModel):
             return None
         v = v.strip()
         return v if _META_COOKIE_RE.match(v) else None
+
+    @field_validator("first_page", mode="before")
+    @classmethod
+    def first_page_clean(cls, v):
+        return _clean_visit_value(v, _FIRST_PAGE_RE)
+
+    @field_validator("referrer_host", mode="before")
+    @classmethod
+    def referrer_host_clean(cls, v):
+        return _clean_visit_value(v, _HOST_RE)
 
     @field_validator("page", mode="before")
     @classmethod
@@ -117,6 +151,10 @@ class LeadSubmissionBase(BaseModel):
         "utm_content",
         "utm_term",
         "fbclid",
+        "gclid",
+        "gbraid",
+        "wbraid",
+        "yclid",
         "meta_event_id",
         mode="before",
     )
@@ -144,7 +182,23 @@ class RecipesRequest(BaseModel):
     utm_content: str | None = Field(None, max_length=256)
     utm_term: str | None = Field(None, max_length=256)
     fbclid: str | None = Field(None, max_length=512)
+    gclid: str | None = Field(None, max_length=512)
+    gbraid: str | None = Field(None, max_length=512)
+    wbraid: str | None = Field(None, max_length=512)
+    yclid: str | None = Field(None, max_length=512)
+    first_page: str | None = Field(None, description="Первая страница визита: хост + путь")
+    referrer_host: str | None = Field(None, description="Сайт, с которого пришёл гость: только домен")
     page: str | None = Field(None, max_length=300, description="Страница формы: хост + путь")
+
+    @field_validator("first_page", mode="before")
+    @classmethod
+    def first_page_clean(cls, v):
+        return _clean_visit_value(v, _FIRST_PAGE_RE)
+
+    @field_validator("referrer_host", mode="before")
+    @classmethod
+    def referrer_host_clean(cls, v):
+        return _clean_visit_value(v, _HOST_RE)
 
     @field_validator("page", mode="before")
     @classmethod
@@ -189,7 +243,9 @@ class RecipesRequest(BaseModel):
         return s if s in _LEAD_LANG_WHITELIST else None
 
     @field_validator(
-        "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", mode="before"
+        "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
+        "fbclid", "gclid", "gbraid", "wbraid", "yclid",
+        mode="before",
     )
     @classmethod
     def empty_attribution_to_none(cls, v):

@@ -96,6 +96,33 @@ def test_recipes_request(client):
     assert client.post("/api/recipes-request", json={"consent": True, "phone": "+7 9001234567"}).status_code == 200
 
 
+def test_ad_click_ids_and_visit_saved(client):
+    labels = {
+        "utm_source": "google", "gclid": "Cj0KCQ-test_1", "gbraid": "0AAAA-gb", "wbraid": "Cj8K-wb", "yclid": "1234567890123",
+        "first_page": "satvasamui.ru/veg/", "referrer_host": "www.google.com",
+    }
+    assert client.post("/api/booking", json=_booking(**labels)).status_code == 200
+    recipes = {"consent": True, "email": "g@example.com", **labels}
+    assert client.post("/api/recipes-request", json=recipes).status_code == 200
+    rows = _lead_rows()
+    assert len(rows) == 2
+    for row in rows:
+        assert {k: row.payload.get(k) for k in labels} == labels
+        mail = _build_body("procedure_booking", row.payload, None, row.source)
+        assert "Google click ID (gclid): Cj0KCQ-test_1" in mail
+        assert "Yandex click ID (yclid): 1234567890123" in mail
+        assert "Первая страница визита: satvasamui.ru/veg/" in mail
+        assert "Сайт-источник: www.google.com" in mail
+
+
+def test_bad_visit_values_do_not_break_lead(client):
+    r = client.post("/api/booking", json=_booking(first_page="satvasamui.ru/veg/?email=a@b.c", referrer_host="Телефон: +7 999"))
+    assert r.status_code == 200
+    payload = _lead_rows()[0].payload
+    assert payload["first_page"] == "satvasamui.ru/veg/"
+    assert "referrer_host" not in payload
+
+
 def test_removed_endpoints(client):
     for path in ("/api/contact", "/api/package-request", "/api/info-request"):
         assert client.post(path, json={}).status_code in (404, 405), path

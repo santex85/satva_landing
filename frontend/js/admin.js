@@ -522,6 +522,12 @@
     utm_content: "UTM content",
     utm_term: "UTM term",
     fbclid: "Facebook click ID",
+    gclid: "Google click ID (gclid)",
+    gbraid: "Google click ID (gbraid)",
+    wbraid: "Google click ID (wbraid)",
+    yclid: "Yandex click ID (yclid)",
+    first_page: "Первая страница визита",
+    referrer_host: "Сайт-источник",
   };
   var FIELD_ORDER = ["name", "phone", "email", "preferred_date", "departure_date", "guest_count", "procedure", "package_slug", "request", "comment"];
   var HIDDEN_FIELDS = { lang: true, page: true, source: true, site: true, meta_event_id: true, website: true, consent: true, captcha_token: true, promo_id: true, promo_optin: true };

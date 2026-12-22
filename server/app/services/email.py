@@ -39,6 +39,12 @@ _FIELD_LABELS: dict[str, str] = {
     "utm_content": "UTM content",
     "utm_term": "UTM term",
     "fbclid": "Facebook click ID",
+    "gclid": "Google click ID (gclid)",
+    "gbraid": "Google click ID (gbraid)",
+    "wbraid": "Google click ID (wbraid)",
+    "yclid": "Yandex click ID (yclid)",
+    "first_page": "Первая страница визита",
+    "referrer_host": "Сайт-источник",
 }
 
 _FIELD_ORDER = (
@@ -59,6 +65,12 @@ _FIELD_ORDER = (
     "utm_content",
     "utm_term",
     "fbclid",
+    "gclid",
+    "gbraid",
+    "wbraid",
+    "yclid",
+    "first_page",
+    "referrer_host",
 )
 
 _LEAD_TYPE_LABELS: dict[str, str] = {

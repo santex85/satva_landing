@@ -2372,7 +2372,13 @@
                     if (r.ok) {
                         try {
                             if (window.umami && typeof window.umami.track === 'function') {
-                                window.umami.track('recipes-request', { source: 'veg-recipes' });
+                                window.umami.track('recipes-request', {
+                                    source: 'veg-recipes',
+                                    utm_source: String(payload.utm_source || '').slice(0, 100),
+                                    campaign: String(payload.utm_campaign || '').slice(0, 100),
+                                    content: String(payload.utm_content || '').slice(0, 100),
+                                    ad_click: payload.fbclid ? 'yes' : 'no',
+                                });
                             }
                         } catch (err) { /* noop */ }
                         trackMetaLead(generateEventId(), { content_category: 'recipes_request' });

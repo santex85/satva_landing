@@ -5,7 +5,9 @@
     var STORAGE_KEY = 'satva_consent';
     var UTM_STORAGE_KEY = 'satva_utm';
     var CONSENT_VERSION = '2026-12-22';
-    var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+    // gclid, gbraid, wbraid — клик Google Ads; yclid — Яндекс Директ
+    var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'yclid'];
+    var VISIT_STORAGE_KEY = 'satva_visit';
 
     var LANG = (document.documentElement.lang || 'ru').toLowerCase().indexOf('en') === 0 ? 'en' : 'ru';
 
@@ -133,6 +135,30 @@
         }
     }
 
+    // Первая страница визита (хост + путь) и сайт-источник (только домен). Хранятся отдельно от меток
+    // и только до закрытия вкладки: иначе satva_utm никогда не был бы пустым и метки,
+    // сохранённые на 90 дней с согласием, не подставлялись бы вернувшемуся гостю.
+    var visit = null;
+
+    function captureVisit() {
+        try {
+            visit = JSON.parse(sessionStorage.getItem(VISIT_STORAGE_KEY) || 'null');
+        } catch (e) { /* хранилище недоступно или запись испорчена */ }
+        if (visit && visit.first_page) return;
+        var host = window.location.hostname || '';
+        var from = '';
+        try {
+            from = document.referrer ? new URL(document.referrer).hostname : '';
+        } catch (e) { /* непонятный referrer */ }
+        visit = {
+            first_page: (host + (window.location.pathname || '/')).slice(0, 300),
+            referrer_host: from === host ? '' : from.slice(0, 253),
+        };
+        try {
+            sessionStorage.setItem(VISIT_STORAGE_KEY, JSON.stringify(visit));
+        } catch (e) { /* останется копия в памяти */ }
+    }
+
     // Метки рекламы живут в sessionStorage (до закрытия вкладки). С согласием на маркетинг —
     // ещё и в localStorage на 90 дней: человек пришёл по рекламе, ушёл и вернулся позже — заявка
     // всё равно получит utm и fbclid (Meta связывает лид с кликом по объявлению).
@@ -185,6 +211,8 @@
         UTM_KEYS.forEach(function (key) {
             if (utm[key]) payload[key] = utm[key];
         });
+        if (visit && visit.first_page) payload.first_page = visit.first_page;
+        if (visit && visit.referrer_host) payload.referrer_host = visit.referrer_host;
         // Идентификаторы Meta для серверного события «Лид» (CAPI) — только с согласием на маркетинг.
         // _fbc и _fbp ставит пиксель; без куки _fbc собираем его из fbclid и времени первого визита.
         // После отказа сервер сохранит заявку, но не сообщит о ней в Meta (Conversions API)
@@ -391,6 +419,7 @@
     };
 
     captureUtmFromUrl();
+    captureVisit();
     persistUtmIfAllowed();
     bindFooterLinks();
 
