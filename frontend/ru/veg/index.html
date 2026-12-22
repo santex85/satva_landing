@@ -77,9 +77,11 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/js/consent.js?v=938f479d"></script>
     <script defer src="/js/pixel.js?v=3c6a6c30"></script>
-    <script defer src="/js/yoga.js?v=26134d90"></script>
-    <!-- Umami считает только боевые домены: локальная копия и тесты не попадают в статистику -->
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22" data-domains="satvasamui.com,www.satvasamui.com,satvasamui.ru,www.satvasamui.ru"></script>
+    <script defer src="/js/yoga.js?v=8f83232c"></script>
+    <!-- Umami считает только боевые домены: локальная копия и тесты не попадают в статистику.
+         Просмотр отправляем сами в onload тега: автоматический Umami шлёт только после полной загрузки страницы,
+         и быстрые уходы терялись. Тот же тег — на страницах документов (privacy, terms, oferta, cancellation). -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22" data-domains="satvasamui.com,www.satvasamui.com,satvasamui.ru,www.satvasamui.ru" data-auto-pageview="false" data-performance="true" data-errors="true" onload="window.umami&&umami.track()"></script>
     <!-- @end -->
 
     <!-- Structured Data: LodgingBusiness -->

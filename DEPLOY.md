@@ -262,8 +262,8 @@ ssh root@152.42.186.191 "cd /var/www/satva-landing && git checkout -- frontend/c
 
 ## Лендинг йога-тура (`/yoga`)
 
-- **Файл:** `frontend/yoga.html`; статика: `css/yoga.css`, `js/yoga.js`, `img/yoga_tour/`, `video/`.
-- **Nginx (Docker):** в корневом `nginx.conf` задано `location = /yoga { rewrite ^ /yoga.html last; }` — открытие `https://домен/yoga` без `.html`.
+- **Файл:** `frontend/index.html`; статика: `css/yoga.css`, `js/yoga.js`, `img/yoga_tour/`, `video/`.
+- **Старый адрес:** `/yoga` и `/yoga.html` на `.com` отдают 301 на главную с сохранением меток (`deploy/nginx-host-satvasamui.com.conf`, `nginx.conf`, `nginx.dev.conf`). `frontend/yoga.html` остался запасным: он нужен, только пока на сервере стоит старый конфиг nginx.
 - **Сборка CSS в проде:** из каталога `frontend/`: `make yoga-build-prod` (минифицированный `yoga.css`). В составной деплой имеет смысл включать и `make build-prod` (главный лендинг), и `make yoga-build-prod`.
 - **Форма** на лендинге шлёт `POST /api/booking` (JSON) — тот же бэкенд, что и форма бронирования на `index.html`.
 

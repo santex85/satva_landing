@@ -183,6 +183,19 @@
         }
     }
 
+    /** Событие в Umami с метками рекламы этого визита (campaign, content), если они есть. */
+    function trackUmamiEvent(name, data) {
+        try {
+            if (!window.umami || typeof window.umami.track !== 'function') return;
+            var utm = window.satvaUtm ? window.satvaUtm.getParams() : {};
+            if (utm.utm_campaign) data.campaign = String(utm.utm_campaign).slice(0, 100);
+            if (utm.utm_content) data.content = String(utm.utm_content).slice(0, 100);
+            window.umami.track(name, data);
+        } catch (e) {
+            if (window.console) console.warn('Umami track failed:', e);
+        }
+    }
+
     function trackUmamiLead(lead) {
         try {
             if (window.umami && typeof window.umami.track === 'function') {
@@ -618,6 +631,9 @@
             if (!target) return;
 
             e.preventDefault();
+            // Просмотром Umami переход по якорю больше не считает (data-auto-pageview="false")
+            if (link.closest('#yogaNav')) trackUmamiEvent('nav-click', { to: href.slice(1) });
+
             var top = target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
             window.scrollTo({ top: top, behavior: 'smooth' });
 

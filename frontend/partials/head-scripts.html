@@ -28,5 +28,7 @@ window.satvaMetaPixel = {
 <script defer src="/js/consent.js"></script>
 <script defer src="/js/pixel.js"></script>
 <script defer src="/js/yoga.js"></script>
-<!-- Umami считает только боевые домены: локальная копия и тесты не попадают в статистику -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22" data-domains="satvasamui.com,www.satvasamui.com,satvasamui.ru,www.satvasamui.ru"></script>
+<!-- Umami считает только боевые домены: локальная копия и тесты не попадают в статистику.
+     Просмотр отправляем сами в onload тега: автоматический Umami шлёт только после полной загрузки страницы,
+     и быстрые уходы терялись. Тот же тег — на страницах документов (privacy, terms, oferta, cancellation). -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0cc0f862-5822-4abc-bf47-1c8a8af4ac22" data-domains="satvasamui.com,www.satvasamui.com,satvasamui.ru,www.satvasamui.ru" data-auto-pageview="false" data-performance="true" data-errors="true" onload="window.umami&&umami.track()"></script>
