@@ -303,16 +303,93 @@
         return payload;
     }
 
-    /** Клики по мессенджерам в Umami: ссылкам wa.me и t.me ставим data-umami-event (Umami, «Track outbound links»).
-     *  Ставим скриптом на всех страницах, чтобы новые ссылки на мессенджеры не пришлось размечать вручную. */
+    /** Событие в Umami с метками рекламы этого визита (campaign, content).
+     *  Скрипт Umami грузится последним — ждём его до 10 секунд, как trackUmami в consent.js. */
+    function trackVisitEvent(name, data, tries) {
+        tries = tries || 0;
+        if (!window.umami || typeof window.umami.track !== 'function') {
+            if (tries < 20) window.setTimeout(function () { trackVisitEvent(name, data, tries + 1); }, 500);
+            return;
+        }
+        try {
+            var utm = window.satvaUtm && typeof window.satvaUtm.getParams === 'function' ? window.satvaUtm.getParams() : {};
+            window.umami.track(name, Object.assign({}, data, {
+                campaign: String(utm.utm_campaign || '').slice(0, 100),
+                content: String(utm.utm_content || '').slice(0, 100),
+            }));
+        } catch (e) {
+            if (window.console) console.warn('Umami track failed:', e);
+        }
+    }
+
+    // Канал Telegram; остальные ссылки t.me — личный чат
+    var TELEGRAM_CHANNEL_PATH = '/satva_samui';
+
+    /** Канал связи по адресу ссылки; '' — ссылка не ведёт на контакт или соцсеть. */
+    function contactChannel(link) {
+        if (link.protocol === 'mailto:') return 'email';
+        var host = (link.hostname || '').replace(/^www\./, '');
+        var path = (link.pathname || '').replace(/\/+$/, '');
+        if (host === 'wa.me') return 'whatsapp';
+        if (host === 't.me' || host === 'telegram.me') {
+            return path.toLowerCase() === TELEGRAM_CHANNEL_PATH ? 'telegram-channel' : 'telegram';
+        }
+        if (host === 'max.ru') return 'max';
+        if (host === 'instagram.com') return 'instagram';
+        if (host === 'vk.com') return 'vk';
+        if (host === 'google.com' && path.indexOf('/maps') === 0) return 'maps';
+        return '';
+    }
+
+    /** Клики по контактам и соцсетям в Umami: один обработчик на все ссылки страницы.
+     *  Переход по ссылке не задерживаем: Umami отправляет событие с keepalive, оно уходит и при смене страницы. */
     function initOutboundTracking() {
-        var links = document.querySelectorAll('a[href*="wa.me/"], a[href*="t.me/"], a[href*="telegram.me/"]');
-        Array.prototype.forEach.call(links, function (a) {
-            if (a.hasAttribute('data-umami-event')) return;
-            var href = a.getAttribute('href') || '';
-            a.setAttribute('data-umami-event', 'outbound-link-click');
-            a.setAttribute('data-umami-event-url', href);
-            a.setAttribute('data-umami-event-messenger', href.indexOf('wa.me') !== -1 ? 'whatsapp' : 'telegram');
+        document.addEventListener('click', function (e) {
+            var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            var channel = link ? contactChannel(link) : '';
+            if (!channel) return;
+            var block = link.closest('section[id], .yoga-modal[id]');
+            var data = { channel: channel, place: block ? block.id : '' };
+            // messenger — прежний параметр: по нему построены отчёты до 22.12.2026
+            if (channel === 'whatsapp') data.messenger = 'whatsapp';
+            if (channel === 'telegram' || channel === 'telegram-channel') data.messenger = 'telegram';
+            trackVisitEvent('outbound-link-click', data);
+        }, true);
+    }
+
+    /** section-view в Umami: гость дольше секунды видел блок — один раз за открытие страницы.
+     *  «Видел» — на экране половина блока. Номера на телефоне выше двух экранов, и половина туда
+     *  не помещается никогда, поэтому засчитываем и блок, который занял половину экрана. */
+    function initSectionViewTracking() {
+        if (!('IntersectionObserver' in window)) return;
+        var sections = {
+            // На /veg/ yogaRooms — вводный блок, сами номера в yogaRoomTypes
+            rooms: document.getElementById('yogaRoomTypes') || document.getElementById('yogaRooms'),
+            calc: document.getElementById('yogaCalc'),
+            contacts: document.getElementById('yogaContacts'),
+        };
+        var thresholds = [];
+        for (var i = 0; i <= 100; i++) thresholds.push(i / 100);
+
+        Object.keys(sections).forEach(function (name) {
+            if (!sections[name]) return;
+            var timer = null;
+            var observer = new IntersectionObserver(function (entries) {
+                var entry = entries[entries.length - 1];
+                var screenHeight = entry.rootBounds ? entry.rootBounds.height : window.innerHeight;
+                var seen = entry.isIntersecting &&
+                    (entry.intersectionRatio >= 0.5 || entry.intersectionRect.height >= screenHeight / 2);
+                if (!seen) {
+                    window.clearTimeout(timer);
+                    timer = null;
+                } else if (!timer) {
+                    timer = window.setTimeout(function () {
+                        observer.disconnect();
+                        trackVisitEvent('section-view', { section: name });
+                    }, 1000);
+                }
+            }, { threshold: thresholds });
+            observer.observe(sections[name]);
         });
     }
 
@@ -2327,6 +2404,7 @@
     function boot() {
         initScrollProgress();
         initOutboundTracking();
+        initSectionViewTracking();
         initHeader();
         initBurgerMenu();
         initSmoothScroll();
