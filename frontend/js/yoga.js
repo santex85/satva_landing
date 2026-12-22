@@ -678,72 +678,6 @@
         }
     }
 
-    // --- 09. Превью видео через canvas (кадр на ~1 с) -------------------------
-    function initVideoThumbnails() {
-        var videos = document.querySelectorAll(
-            '#yogaReviews .yoga-reviews__card video, #yogaPromo .yoga-promo__thumb video'
-        );
-        if (!videos.length) return;
-
-        var canvas = document.createElement('canvas');
-        var ctx = canvas.getContext('2d');
-
-        function finishVideo(v) {
-            try {
-                v.pause();
-                v.currentTime = 0;
-            } catch (e) { /* noop */ }
-        }
-
-        function snapFrame(v) {
-            v.addEventListener('seeked', function onSeeked() {
-                v.removeEventListener('seeked', onSeeked);
-                if (!ctx) {
-                    finishVideo(v);
-                    return;
-                }
-                try {
-                    var w = v.videoWidth;
-                    var h = v.videoHeight;
-                    if (w > 0 && h > 0) {
-                        canvas.width = w;
-                        canvas.height = h;
-                        ctx.drawImage(v, 0, 0, w, h);
-                        v.poster = canvas.toDataURL('image/jpeg', 0.8);
-                    }
-                } catch (e) {
-                    /* tainted canvas / Safari */
-                }
-                finishVideo(v);
-            });
-
-            var t = 1;
-            try {
-                if (v.duration && !isNaN(v.duration) && v.duration < 1.5) {
-                    t = Math.max(0.08, v.duration * 0.25);
-                }
-            } catch (e) { /* noop */ }
-            try {
-                v.currentTime = t;
-            } catch (e) {
-                finishVideo(v);
-            }
-        }
-
-        for (var i = 0; i < videos.length; i++) {
-            (function (v) {
-                if (v.readyState >= 1) {
-                    snapFrame(v);
-                } else {
-                    v.addEventListener('loadedmetadata', function onMetaOnce() {
-                        v.removeEventListener('loadedmetadata', onMetaOnce);
-                        snapFrame(v);
-                    });
-                }
-            }(videos[i]));
-        }
-    }
-
     // --- 09b. Фоновые видео-«гифки» (блок йоги на /veg/) -------------------------
     // Без звука, по кругу. Начинают грузиться и играть, только когда видны на экране,
     // и встают на паузу, когда ушли с экрана. При «уменьшении движения» остаётся постер.
@@ -2288,7 +2222,6 @@
         initBurgerMenu();
         initSmoothScroll();
         initFadeIn();
-        initVideoThumbnails();
         initAmbientVideos();
         initPriceCalculator();
         initFoodLightbox();
