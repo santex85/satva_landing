@@ -79,7 +79,9 @@
     q: "",
     siteChannel: "",
     pageFilter: "",
+    campaignFilter: "",
     pagesLoaded: false,
+    campaignsLoaded: false,
     leadsData: [],
     leadsTotal: 0,
     notificationEmails: [],
@@ -528,9 +530,10 @@
     yclid: "Yandex click ID (yclid)",
     first_page: "Первая страница визита",
     referrer_host: "Сайт-источник",
+    meta_event_id: "Номер заявки",
   };
-  var FIELD_ORDER = ["name", "phone", "email", "preferred_date", "departure_date", "guest_count", "procedure", "package_slug", "request", "comment"];
-  var HIDDEN_FIELDS = { lang: true, page: true, source: true, site: true, meta_event_id: true, website: true, consent: true, captcha_token: true, promo_id: true, promo_optin: true };
+  var FIELD_ORDER = ["name", "phone", "email", "preferred_date", "departure_date", "guest_count", "procedure", "package_slug", "request", "comment", "meta_event_id"];
+  var HIDDEN_FIELDS = { lang: true, page: true, source: true, site: true, website: true, consent: true, captcha_token: true, promo_id: true, promo_optin: true };
   var SOURCE_LABELS = {
     landing: "форма на странице",
     popup: "всплывающее окно",
@@ -610,6 +613,38 @@
       .catch(function () { state.pagesLoaded = false; });
   }
 
+  // Кампании для фильтра — из самих заявок (GET /api/leads/campaigns), один раз за сессию.
+  function loadCampaignOptions() {
+    if (state.campaignsLoaded || !els.campaignFilter) return;
+    state.campaignsLoaded = true;
+    fetch(apiUrl("/leads/campaigns"), { method: "GET", headers: authHeaders() })
+      .then(function (res) {
+        if (!res.ok) throw new Error("campaigns");
+        return res.json();
+      })
+      .then(function (campaigns) {
+        (campaigns || []).forEach(addCampaignOption);
+        syncCampaignSelect();
+      })
+      .catch(function () { state.campaignsLoaded = false; });
+  }
+
+  function addCampaignOption(name) {
+    var exists = Array.prototype.some.call(els.campaignFilter.options, function (o) { return o.value === name; });
+    if (exists) return;
+    var o = document.createElement("option");
+    o.value = name;
+    o.textContent = name;
+    els.campaignFilter.appendChild(o);
+  }
+
+  // Кампания из адреса страницы может ещё не быть в списке — добавляем, чтобы фильтр не был скрытым.
+  function syncCampaignSelect() {
+    if (!els.campaignFilter) return;
+    if (state.campaignFilter) addCampaignOption(state.campaignFilter);
+    els.campaignFilter.value = state.campaignFilter;
+  }
+
   function renderPayloadValue(key, value) {
     if (value == null) return "—";
     if (typeof value === "object") return escapeHtml(JSON.stringify(value));
@@ -649,6 +684,7 @@
     if (state.createdBefore) params.set("created_before", state.createdBefore);
     if (state.siteChannel) params.set("site", state.siteChannel);
     if (state.pageFilter) params.set("page", state.pageFilter);
+    if (state.campaignFilter) params.set("campaign", state.campaignFilter);
     return params;
   }
 
@@ -663,6 +699,7 @@
     if (state.createdBefore) params.set("created_before", state.createdBefore);
     if (state.siteChannel) params.set("site", state.siteChannel);
     if (state.pageFilter) params.set("page", state.pageFilter);
+    if (state.campaignFilter) params.set("campaign", state.campaignFilter);
     if (state.offset > 0) params.set("offset", String(state.offset));
     var qs = params.toString();
     window.history.replaceState({}, "", window.location.pathname + (qs ? "?" + qs : ""));
@@ -679,6 +716,7 @@
     state.createdBefore = params.get("created_before") || "";
     state.siteChannel = params.get("site") || "";
     state.pageFilter = params.get("page") || "";
+    state.campaignFilter = params.get("campaign") || "";
     state.offset = parseInt(params.get("offset") || "0", 10) || 0;
   }
 
@@ -703,6 +741,19 @@
     }
     var meta = leadSiteMeta(lead);
     return "<span class=\"admin-site-badge admin-site-badge--" + escapeAttr(meta.code) + "\">" + escapeHtml(meta.label) + "</span>";
+  }
+
+  /** Колонка «Реклама»: кампания и объявление из меток заявки, все метки — в подсказке. */
+  function renderAdCell(payload) {
+    var main = payload.utm_campaign || payload.utm_source || (payload.fbclid ? "Meta, без меток" : "");
+    if (!main) return "—";
+    var hint = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
+      .filter(function (k) { return payload[k]; })
+      .map(function (k) { return FIELD_LABELS[k] + ": " + payload[k]; })
+      .join("\n");
+    return "<span class=\"admin-lead-ad\" title=\"" + escapeAttr(hint) + "\">" + escapeHtml(String(main)) +
+      (payload.utm_content ? "<span class=\"admin-lead-ad__content\">" + escapeHtml(String(payload.utm_content)) + "</span>" : "") +
+      "</span>";
   }
 
   function updateSiteChannelTabs() {
@@ -736,6 +787,7 @@
     if (els.leadsFilter) els.leadsFilter.value = state.typeFilter;
     if (els.statusFilter) els.statusFilter.value = state.statusFilter;
     if (els.pageFilter) els.pageFilter.value = state.pageFilter;
+    syncCampaignSelect();
     if (els.leadsSearch) els.leadsSearch.value = state.q;
     if (els.dateFrom) els.dateFrom.value = isoToDatetimeLocal(state.createdAfter);
     if (els.dateTo) els.dateTo.value = isoToDatetimeLocal(state.createdBefore);
@@ -944,6 +996,7 @@
 
   function loadLeads() {
     loadPageOptions();
+    loadCampaignOptions();
     var token = getToken();
     if (!token) {
       showLogin();
@@ -951,7 +1004,7 @@
     }
     syncFiltersToUrl();
     if (els.leadsTableBody) {
-      els.leadsTableBody.innerHTML = "<tr><td colspan=\"7\" class=\"admin-table__empty\">Загрузка…</td></tr>";
+      els.leadsTableBody.innerHTML = "<tr><td colspan=\"8\" class=\"admin-table__empty\">Загрузка…</td></tr>";
     }
     var url = apiUrl("/leads") + "?" + buildLeadsParams(true).toString();
     fetch(url, { method: "GET", headers: authHeaders() })
@@ -972,7 +1025,7 @@
       })
       .catch(function (err) {
         if (els.leadsTableBody) {
-          els.leadsTableBody.innerHTML = "<tr><td colspan=\"7\" class=\"admin-table__empty admin-error-msg\">" + escapeHtml(err.message || "Ошибка загрузки") + "</td></tr>";
+          els.leadsTableBody.innerHTML = "<tr><td colspan=\"8\" class=\"admin-table__empty admin-error-msg\">" + escapeHtml(err.message || "Ошибка загрузки") + "</td></tr>";
         }
       });
   }
@@ -1056,7 +1109,7 @@
     var row = els.leadsTableBody.querySelector("tr[data-lead-id=\"" + id + "\"]");
     if (row) row.remove();
     if (!els.leadsTableBody.querySelector("tr[data-lead-id]")) {
-      els.leadsTableBody.innerHTML = "<tr><td colspan=\"7\" class=\"admin-table__empty\">" + (state.archived ? "Архив пуст" : "Нет заявок") + "</td></tr>";
+      els.leadsTableBody.innerHTML = "<tr><td colspan=\"8\" class=\"admin-table__empty\">" + (state.archived ? "Архив пуст" : "Нет заявок") + "</td></tr>";
     }
   }
 
@@ -1078,6 +1131,7 @@
       "<td data-label=\"Статус\">" + renderStatusBadge(lead.status) + "</td>" +
       "<td data-label=\"Имя\">" + escapeHtml(name) + dupBadge + "</td>" +
       "<td data-label=\"Телефон\">" + linkPhone(phone) + "</td>" +
+      "<td data-label=\"Реклама\">" + renderAdCell(payload) + "</td>" +
       "<td data-label=\"Действие\"><button type=\"button\" class=\"admin-btn admin-btn--primary admin-btn--small\" data-lead-detail=\"" + escapeAttr(String(id)) + "\">Подробнее</button></td>"
     );
   }
@@ -1112,7 +1166,7 @@
     if (!tbody) return;
     var rows = state.leadsData;
     if (!rows.length) {
-      tbody.innerHTML = "<tr><td colspan=\"7\" class=\"admin-table__empty\">" + (state.archived ? "Архив пуст" : "Нет заявок") + "</td></tr>";
+      tbody.innerHTML = "<tr><td colspan=\"8\" class=\"admin-table__empty\">" + (state.archived ? "Архив пуст" : "Нет заявок") + "</td></tr>";
       updateBulkBar();
       return;
     }
@@ -2409,6 +2463,7 @@
     els.leadsFilter = document.getElementById("admin-leads-filter");
     els.statusFilter = document.getElementById("admin-status-filter");
     els.pageFilter = document.getElementById("admin-page-filter");
+    els.campaignFilter = document.getElementById("admin-campaign-filter");
     els.leadsSearch = document.getElementById("admin-search");
     els.siteTabAll = document.getElementById("admin-site-all");
     els.siteTabRu = document.getElementById("admin-site-ru");
@@ -2664,6 +2719,13 @@
     if (els.pageFilter) {
       els.pageFilter.addEventListener("change", function () {
         state.pageFilter = els.pageFilter.value || "";
+        state.offset = 0;
+        loadLeads();
+      });
+    }
+    if (els.campaignFilter) {
+      els.campaignFilter.addEventListener("change", function () {
+        state.campaignFilter = els.campaignFilter.value || "";
         state.offset = 0;
         loadLeads();
       });

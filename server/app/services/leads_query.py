@@ -30,6 +30,11 @@ HOTEL_TZ = ZoneInfo(HOTEL_TZ_NAME)
 _CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 
 
+# Значение фильтра «Кампания» для заявок без utm_campaign.
+CAMPAIGN_NONE = "__none__"
+_CSV_UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term")
+
+
 def _csv_safe(value) -> str:
     text = "" if value is None else str(value)
     if text.startswith(_CSV_FORMULA_PREFIXES):
@@ -114,6 +119,7 @@ def apply_lead_filters(
     source_in: frozenset[str] | list[str] | None = None,
     site_channel: str | None = None,
     page: str | None = None,
+    campaign: str | None = None,
 ) -> Query:
     if type_filter:
         q = q.filter(Lead.type == type_filter)
@@ -130,18 +136,22 @@ def apply_lead_filters(
     if created_before is not None:
         q = q.filter(Lead.created_at <= created_before)
     if q_text:
-        pattern = f"%{q_text.strip()}%"
+        text = q_text.strip()
+        pattern = f"%{text}%"
         q = q.filter(
             or_(
                 Lead.payload["name"].astext.ilike(pattern),
                 Lead.payload["phone"].astext.ilike(pattern),
                 Lead.payload["email"].astext.ilike(pattern),
+                # Номер заявки (lead_ref) — только целиком: часть номера совпадала бы с цифрами телефона
+                Lead.payload["meta_event_id"].astext == text,
             )
         )
     if source_in:
         q = q.filter(Lead.source.in_(list(source_in)))
     q = apply_site_channel_filter(q, site_channel)
     q = apply_page_filter(q, page)
+    q = apply_campaign_filter(q, campaign)
     return q
 
 
@@ -156,6 +166,30 @@ def apply_page_filter(q: Query, page: str | None) -> Query:
     return q.filter(Lead.page == page)
 
 
+def apply_campaign_filter(q: Query, campaign: str | None) -> Query:
+    """campaign: значение utm_campaign целиком или CAMPAIGN_NONE — заявки без метки кампании."""
+    if not campaign:
+        return q
+    stored = Lead.payload["utm_campaign"].astext
+    if campaign == CAMPAIGN_NONE:
+        return q.filter(stored.is_(None))
+    return q.filter(stored == campaign)
+
+
+def campaigns_for_filter(db: Session, limit: int = 200) -> list[str]:
+    """Кампании из заявок для фильтра в админке: сначала те, по которым заявка была недавно."""
+    campaign = Lead.payload["utm_campaign"].astext.label("campaign")
+    rows = (
+        db.query(campaign)
+        .filter(Lead.payload["utm_campaign"].astext.isnot(None))
+        .group_by(campaign)
+        .order_by(func.max(Lead.created_at).desc())
+        .limit(limit)
+        .all()
+    )
+    return [row.campaign for row in rows]
+
+
 def count_leads(db: Session, **filters) -> int:
     q = db.query(func.count(Lead.id))
     q = apply_lead_filters(q, **filters)
@@ -168,6 +202,7 @@ def leads_to_csv(leads: list[Lead]) -> str:
     writer.writerow([
         "created_at", "type", "status", "site", "page", "name", "phone", "email",
         "preferred_date", "departure_date", "procedure", "source",
+        "lead_ref", *_CSV_UTM_KEYS,
     ])
     for lead in leads:
         payload = lead.payload or {}
@@ -184,6 +219,8 @@ def leads_to_csv(leads: list[Lead]) -> str:
             payload.get("departure_date", ""),
             payload.get("procedure", ""),
             lead.source or "",
+            payload.get("meta_event_id", ""),
+            *(payload.get(key, "") for key in _CSV_UTM_KEYS),
         )])
     return output.getvalue()
 
@@ -209,6 +246,7 @@ def get_lead_stats(
     q_text: str | None = None,
     site_channel: str | None = None,
     page: str | None = None,
+    campaign: str | None = None,
 ) -> dict:
     base_filters = {
         "archived": archived,
@@ -218,6 +256,7 @@ def get_lead_stats(
         "q_text": q_text,
         "site_channel": site_channel,
         "page": page,
+        "campaign": campaign,
     }
     lead_count = func.count(Lead.id).label("lead_count")
     status_rows = (
@@ -236,6 +275,7 @@ def get_lead_stats(
         q_text=q_text,
         site_channel=site_channel,
         page=page,
+        campaign=campaign,
     )
     total = sum(by_status.values())
     return {

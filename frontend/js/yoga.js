@@ -201,12 +201,17 @@
             if (window.umami && typeof window.umami.track === 'function') {
                 // campaign и content — метки объявления (utm_*), которые consent.js кладёт в заявку:
                 // по ним заявку в Umami связывают с кампанией и креативом, как событие ad-visit.
+                // lead_ref — номер заявки (meta_event_id): по нему её находят в админке, письме и CSV.
+                // Имя, телефон, e-mail и комментарий гостя сюда не передаём.
                 window.umami.track('lead-submit', {
+                    lead_ref: String(lead.meta_event_id || ''),
+                    page: String(lead.page || '').slice(0, 100),
                     source: lead.source || '',
                     procedure: lead.procedure || '',
                     package: lead.package_slug || '',
                     lang: lead.lang || '',
                     utm_source: String(lead.utm_source || '').slice(0, 100),
+                    medium: String(lead.utm_medium || '').slice(0, 100),
                     campaign: String(lead.utm_campaign || '').slice(0, 100),
                     content: String(lead.utm_content || '').slice(0, 100),
                     ad_click: lead.fbclid ? 'yes' : 'no',

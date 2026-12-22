@@ -619,11 +619,11 @@ body.admin-logged-in .admin-login-view {
 }
 
 .admin-table__col-date {
-  width: 14%;
+  width: 13%;
 }
 
 .admin-table__col-type {
-  width: 17%;
+  width: 15%;
 }
 
 .admin-table__col-status {
@@ -631,15 +631,23 @@ body.admin-logged-in .admin-login-view {
 }
 
 .admin-table__col-name {
-  width: 26%;
-}
-
-.admin-table__col-phone {
   width: 17%;
 }
 
+.admin-table__col-phone {
+  width: 15%;
+}
+
+.admin-table__col-ad {
+  width: 15%;
+}
+
 .admin-table__col-action {
-  width: 14%;
+  width: 13%;
+}
+
+.admin-table--leads {
+  min-width: 900px;
 }
 
 .admin-table th,
@@ -688,6 +696,20 @@ body.admin-logged-in .admin-login-view {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Колонка «Реклама»: кампания и под ней объявление */
+.admin-lead-ad {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: help;
+}
+
+.admin-lead-ad__content {
+  display: block;
+  color: var(--admin-text-muted);
+  font-size: 0.8rem;
 }
 
 .admin-table__empty {

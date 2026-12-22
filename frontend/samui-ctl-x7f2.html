@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Админка — Satva</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="css/admin.css?v=9528d013">
+    <link rel="stylesheet" href="css/admin.css?v=414d4dd7">
 </head>
 <body class="admin-page">
     <div class="admin-app">
@@ -205,7 +205,7 @@
                         <div class="admin-toolbar admin-search-toolbar">
                             <div class="admin-toolbar__group admin-search-group">
                                 <label for="admin-search" class="admin-label">Поиск</label>
-                                <input type="search" id="admin-search" class="form-input admin-input admin-search-input" placeholder="Имя, телефон, email" autocomplete="off" aria-label="Поиск по заявкам">
+                                <input type="search" id="admin-search" class="form-input admin-input admin-search-input" placeholder="Имя, телефон, email, номер заявки" autocomplete="off" aria-label="Поиск по заявкам">
                             </div>
                             <div class="admin-toolbar__group">
                                 <label for="admin-leads-filter" class="admin-label">Тип заявки</label>
@@ -221,6 +221,13 @@
                                     <option value="">Все страницы</option>
                                     <option value="none">Не определена</option>
                                     <option value="other">Другие адреса</option>
+                                </select>
+                            </div>
+                            <div class="admin-toolbar__group">
+                                <label for="admin-campaign-filter" class="admin-label">Реклама</label>
+                                <select id="admin-campaign-filter" class="admin-select" aria-label="Фильтр по рекламной кампании">
+                                    <option value="">Все кампании</option>
+                                    <option value="__none__">Без метки кампании</option>
                                 </select>
                             </div>
                             <div class="admin-toolbar__group">
@@ -265,6 +272,7 @@
                                     <col class="admin-table__col-status">
                                     <col class="admin-table__col-name">
                                     <col class="admin-table__col-phone">
+                                    <col class="admin-table__col-ad">
                                     <col class="admin-table__col-action">
                                 </colgroup>
                                 <thead>
@@ -278,11 +286,12 @@
                                         <th scope="col">Статус</th>
                                         <th scope="col">Имя</th>
                                         <th scope="col">Телефон</th>
+                                        <th scope="col">Реклама</th>
                                         <th scope="col"><span class="visually-hidden">Действие</span></th>
                                     </tr>
                                 </thead>
                                 <tbody id="admin-leads-tbody">
-                                    <tr><td colspan="7" class="admin-table__empty">Загрузка…</td></tr>
+                                    <tr><td colspan="8" class="admin-table__empty">Загрузка…</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -654,6 +663,6 @@
 
     <div id="admin-toast-container" class="admin-toast-container" aria-live="polite" aria-atomic="true"></div>
 
-    <script src="js/admin.js?v=c1714bc8"></script>
+    <script src="js/admin.js?v=f684a788"></script>
 </body>
 </html>

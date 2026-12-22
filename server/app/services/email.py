@@ -18,7 +18,7 @@ WHATSAPP_DISPLAY = "+66 950 165 058"
 TELEGRAM_URL = "https://t.me/OlgaSatva"
 TELEGRAM_DISPLAY = "@OlgaSatva"
 
-_SKIP_KEYS = frozenset({"website", "consent", "captcha_token", "meta_event_id", "promo_id", "promo_optin"})
+_SKIP_KEYS = frozenset({"website", "consent", "captcha_token", "promo_id", "promo_optin"})
 
 _FIELD_LABELS: dict[str, str] = {
     "lang": "Сайт",
@@ -33,6 +33,7 @@ _FIELD_LABELS: dict[str, str] = {
     "comment": "Комментарий",
     "request": "Запрос",
     "source": "Источник формы",
+    "meta_event_id": "Номер заявки (lead_ref)",
     "utm_source": "UTM source",
     "utm_medium": "UTM medium",
     "utm_campaign": "UTM campaign",
@@ -59,6 +60,7 @@ _FIELD_ORDER = (
     "guest_count",
     "comment",
     "source",
+    "meta_event_id",
     "utm_source",
     "utm_medium",
     "utm_campaign",

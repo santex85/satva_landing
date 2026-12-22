@@ -83,3 +83,4 @@ def test_no_lead_event_after_marketing_opt_out(client, owner, monkeypatch):
     assert sent == []  # событие «Лид» в Meta не ушло
     leads = client.get("/api/leads", headers=owner).json()
     assert len(leads) == 1 and leads[0]["payload"]["fbclid"] == "click-1"  # а заявка сохранена как обычно
+    assert leads[0]["payload"]["meta_event_id"] == "evt-1"  # номер заявки есть и после отказа
