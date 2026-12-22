@@ -745,7 +745,10 @@
 
   /** Колонка «Реклама»: кампания и объявление из меток заявки, все метки — в подсказке. */
   function renderAdCell(payload) {
-    var main = payload.utm_campaign || payload.utm_source || (payload.fbclid ? "Meta, без меток" : "");
+    var main = payload.utm_campaign || payload.utm_source ||
+      (payload.fbclid ? "Meta, без меток" : "") ||
+      (payload.gclid || payload.gbraid || payload.wbraid ? "Google Ads, без меток" : "") ||
+      (payload.yclid ? "Яндекс Директ, без меток" : "");
     if (!main) return "—";
     var hint = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
       .filter(function (k) { return payload[k]; })

@@ -183,19 +183,6 @@
         }
     }
 
-    /** Событие в Umami с метками рекламы этого визита (campaign, content), если они есть. */
-    function trackUmamiEvent(name, data) {
-        try {
-            if (!window.umami || typeof window.umami.track !== 'function') return;
-            var utm = window.satvaUtm ? window.satvaUtm.getParams() : {};
-            if (utm.utm_campaign) data.campaign = String(utm.utm_campaign).slice(0, 100);
-            if (utm.utm_content) data.content = String(utm.utm_content).slice(0, 100);
-            window.umami.track(name, data);
-        } catch (e) {
-            if (window.console) console.warn('Umami track failed:', e);
-        }
-    }
-
     function trackUmamiLead(lead) {
         try {
             if (window.umami && typeof window.umami.track === 'function') {
@@ -222,17 +209,21 @@
         }
     }
 
-    // Шаги до заявки в Umami: cta-click, form-view, form-open, form-start, form-error.
+    // События Umami с метками рекламы этого визита: nav-click, шаги до заявки, клики по контактам, section-view.
     // Содержимое полей (имя, телефон, e-mail, комментарий) сюда не передаём.
     var umamiQueue = [];
     var umamiTimer = 0;
     var umamiTries = 0;
     var stepsSent = {}; // «событие:форма», уже отправленные за это открытие страницы
 
+    function umamiReady() {
+        return !!window.umami && typeof window.umami.track === 'function';
+    }
+
     /** Скрипт Umami грузится последним: ждём его до 10 секунд и отправляем события по порядку. */
     function flushUmamiQueue() {
         umamiTimer = 0;
-        if (window.umami && typeof window.umami.track === 'function') {
+        if (umamiReady()) {
             umamiQueue.splice(0).forEach(function (item) {
                 try { window.umami.track(item.name, item.data); } catch (e) { /* noop */ }
             });
@@ -244,12 +235,14 @@
         }
     }
 
-    function trackStep(name, data) {
-        var utm = (window.satvaUtm && window.satvaUtm.getParams && window.satvaUtm.getParams()) || {};
+    function trackUmamiEvent(name, data) {
+        var utm = {};
+        try { utm = window.satvaUtm.getParams() || {}; } catch (e) { /* consent.js не загрузился */ }
         data.campaign = String(utm.utm_campaign || '').slice(0, 100);
         data.content = String(utm.utm_content || '').slice(0, 100);
         umamiQueue.push({ name: name, data: data });
-        if (!umamiTimer) flushUmamiQueue();
+        // Umami уже загружен — отправляем сразу: после клика по ссылке страница может закрыться
+        if (umamiReady() || !umamiTimer) flushUmamiQueue();
     }
 
     /** form-view, form-open и form-start: не чаще одного раза на форму за открытие страницы. */
@@ -257,14 +250,14 @@
         var key = name + ':' + data.form;
         if (stepsSent[key]) return;
         stepsSent[key] = true;
-        trackStep(name, data);
+        trackUmamiEvent(name, data);
     }
 
     /** Кнопка открыла попап с формой: место кнопки — id секции или шапки, в которой она стоит. */
     function trackCtaOpen(btn, target, formKey) {
         var block = btn.closest('section[id], header[id]');
         var place = block ? block.id : '';
-        trackStep('cta-click', { place: place, target: target });
+        trackUmamiEvent('cta-click', { place: place, target: target });
         trackFormStepOnce('form-open', { form: formKey, place: place });
     }
 
@@ -291,7 +284,7 @@
     function trackFormError(formKey, reason, status) {
         var data = { form: formKey, reason: reason };
         if (status) data.status = status;
-        trackStep('form-error', data);
+        trackUmamiEvent('form-error', data);
     }
 
     function generateEventId() {
@@ -306,25 +299,6 @@
             window.satvaUtm.mergeIntoPayload(payload);
         }
         return payload;
-    }
-
-    /** Событие в Umami с метками рекламы этого визита (campaign, content).
-     *  Скрипт Umami грузится последним — ждём его до 10 секунд, как trackUmami в consent.js. */
-    function trackVisitEvent(name, data, tries) {
-        tries = tries || 0;
-        if (!window.umami || typeof window.umami.track !== 'function') {
-            if (tries < 20) window.setTimeout(function () { trackVisitEvent(name, data, tries + 1); }, 500);
-            return;
-        }
-        try {
-            var utm = window.satvaUtm && typeof window.satvaUtm.getParams === 'function' ? window.satvaUtm.getParams() : {};
-            window.umami.track(name, Object.assign({}, data, {
-                campaign: String(utm.utm_campaign || '').slice(0, 100),
-                content: String(utm.utm_content || '').slice(0, 100),
-            }));
-        } catch (e) {
-            if (window.console) console.warn('Umami track failed:', e);
-        }
     }
 
     // Канал Telegram; остальные ссылки t.me — личный чат
@@ -358,7 +332,7 @@
             // messenger — прежний параметр: по нему построены отчёты до 22.12.2026
             if (channel === 'whatsapp') data.messenger = 'whatsapp';
             if (channel === 'telegram' || channel === 'telegram-channel') data.messenger = 'telegram';
-            trackVisitEvent('outbound-link-click', data);
+            trackUmamiEvent('outbound-link-click', data);
         }, true);
     }
 
@@ -390,7 +364,7 @@
                 } else if (!timer) {
                     timer = window.setTimeout(function () {
                         observer.disconnect();
-                        trackVisitEvent('section-view', { section: name });
+                        trackUmamiEvent('section-view', { section: name });
                     }, 1000);
                 }
             }, { threshold: thresholds });
