@@ -68,7 +68,8 @@
             cooldown: 'Подождите несколько секунд перед повторной отправкой.',
             consentRequired: 'Нужно согласие с политикой конфиденциальности, публичной офертой и условиями отмены бронирования.',
             checkFields: 'Проверьте поля выше.',
-            captchaRequired: 'Пройдите проверку «Я не робот».',
+            captchaRequired: 'Поставьте галочку «Подтвердите, что вы человек» ниже — заявка отправится сама.',
+            captchaWait: 'Проверяем, что вы не робот…',
             defaultProcedure: 'Йога-тур в Таиланд',
             networkError: 'Не удалось отправить. Проверьте сеть и попробуйте снова.',
         },
@@ -92,7 +93,8 @@
             cooldown: 'Please wait a few seconds before submitting again.',
             consentRequired: 'Please agree to the Privacy Policy, Terms & Conditions and Cancellation Policy.',
             checkFields: 'Please check the fields above.',
-            captchaRequired: 'Please complete the security check.',
+            captchaRequired: 'Tick “Verify you are human” below — your request will be sent right after.',
+            captchaWait: 'Checking that you are not a robot…',
             defaultProcedure: 'Yoga Retreat in Thailand',
             networkError: 'Could not send your enquiry. Check your connection and try again.',
         },
@@ -1863,6 +1865,23 @@
         return window.turnstile.getResponse(widgetId) || '';
     }
 
+    // Отправка, которая ждёт отметку Cloudflare: id контейнера → функция повторной отправки
+    var captchaPending = {};
+
+    /** Нет отметки «не робот»: ждём её и отправляем сами. Через 4 с без отметки — Cloudflare, скорее всего,
+     *  просит галочку: показываем подсказку и прокручиваем к виджету (он внизу формы, вне экрана). */
+    function waitForCaptcha(containerId, resend, onNeedClick) {
+        var waiting = !!captchaPending[containerId];
+        captchaPending[containerId] = resend;
+        if (waiting) return;
+        window.setTimeout(function () {
+            if (!captchaPending[containerId]) return;
+            var el = document.getElementById(containerId);
+            if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            onNeedClick();
+        }, 4000);
+    }
+
     function turnstileReset(containerId) {
         var widgetId = turnstileWidgets[containerId];
         if (widgetId != null && window.turnstile && window.turnstile.reset) {
@@ -1886,6 +1905,12 @@
                     turnstileWidgets[id] = window.turnstile.render(el, {
                         sitekey: yogaTurnstileSiteKey,
                         theme: 'light',
+                        // Отметка получена: если гость уже нажал «Отправить», отправляем заявку сами
+                        callback: function () {
+                            var pending = captchaPending[id];
+                            captchaPending[id] = null;
+                            if (pending) pending();
+                        },
                     });
                 });
                 if (turnstileWidgets.yogaTurnstileWidgetRecipes != null) {
@@ -2092,8 +2117,14 @@
             }
 
             if (yogaTurnstileSiteKey && !turnstileToken(cfg.captcha)) {
-                showFormError(t('captchaRequired'));
-                trackFormError(cfg.key, 'captcha');
+                showFormError(t('captchaWait'));
+                waitForCaptcha(cfg.captcha, function () {
+                    if (form.requestSubmit) form.requestSubmit();
+                    else if (submitBtn) submitBtn.click();
+                }, function () {
+                    showFormError(t('captchaRequired'));
+                    trackFormError(cfg.key, 'captcha');
+                });
                 return;
             }
 
@@ -2314,8 +2345,14 @@
                 return;
             }
             if (yogaTurnstileSiteKey && !captchaToken()) {
-                showError(LANG === 'en' ? 'Please confirm you are not a robot' : 'Подтвердите, что вы не робот');
-                trackFormError('recipes', 'captcha');
+                showError(t('captchaWait'));
+                waitForCaptcha('yogaTurnstileWidgetRecipes', function () {
+                    if (form.requestSubmit) form.requestSubmit();
+                    else if (submitBtn) submitBtn.click();
+                }, function () {
+                    showError(t('captchaRequired'));
+                    trackFormError('recipes', 'captcha');
+                });
                 return;
             }
 
