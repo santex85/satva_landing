@@ -108,17 +108,21 @@ for (const p of PAGES) {
 }
 
 // Капча включена (в /api/public-config есть ключ): каждая форма отправляет токен своего виджета,
-// без токена форма не уходит.
+// без токена форма не уходит, а с появлением токена уходит сама. Скрипт Cloudflare здесь приходит позже
+// ключа: раньше виджет в таком случае не рисовался, и заявку нельзя было отправить.
 for (const f of FORMS) {
     test(`ru-veg ${f.key} form with captcha`, async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'desktop-1280', 'одного размера экрана достаточно');
         await page.addInitScript(() => {
             window.__captchaReady = {};
-            window.turnstile = {
-                render: (el) => `w-${el.id}`,
-                getResponse: (id) => (window.__captchaReady[id] ? `tok-${id}` : ''),
-                reset: () => {},
-            };
+            window.__captchaCallback = {};
+            window.setTimeout(() => {
+                window.turnstile = {
+                    render: (el, opts) => { window.__captchaCallback[`w-${el.id}`] = opts.callback; return `w-${el.id}`; },
+                    getResponse: (id) => (window.__captchaReady[id] ? `tok-${id}` : ''),
+                    reset: () => {},
+                };
+            }, 1500);
         });
         const sent = [];
         await page.route('**/api/public-config', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"turnstileSiteKey":"test-key"}' }));
@@ -126,18 +130,20 @@ for (const f of FORMS) {
             sent.push(JSON.parse(r.request().postData()));
             await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
         });
+        await page.route('**/turnstile/v0/api.js*', (r) => r.abort()); // вместо него — подмена выше
         await page.goto('/ru/veg/index.html', { waitUntil: 'load' });
-        await page.waitForTimeout(300); // /api/public-config отвечает, виджеты «рисуются»
+        await page.waitForFunction(() => Object.keys(window.__captchaCallback).length > 0);
         await openForm(page, f);
         await fill(page, f, false);
 
         await page.locator(`${f.form} [type="submit"]`).click();
-        await expect(page.locator(f.error)).toContainText('проверку');
+        await expect(page.locator(f.error)).toContainText('Проверяем');
+        await expect(page.locator(f.error)).toContainText('Поставьте галочку', { timeout: 6000 });
         expect(sent).toHaveLength(0);
 
         const widget = f.key === 'main' ? 'w-yogaTurnstileWidget' : 'w-yogaTurnstileWidgetLead';
-        await page.evaluate((w) => { window.__captchaReady[w] = true; }, widget);
-        await page.locator(`${f.form} [type="submit"]`).click();
+        // Отметка получена — второй раз «Отправить» не нажимаем
+        await page.evaluate((w) => { window.__captchaReady[w] = true; window.__captchaCallback[w](); }, widget);
         await expect(page.locator(f.success)).toBeVisible();
         expect(sent).toHaveLength(1);
         expect(sent[0].captcha_token).toBe(`tok-${widget}`);
