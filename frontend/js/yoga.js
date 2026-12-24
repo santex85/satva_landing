@@ -70,6 +70,7 @@
             checkFields: 'Проверьте поля выше.',
             captchaRequired: 'Поставьте галочку «Подтвердите, что вы человек» ниже — заявка отправится сама.',
             captchaWait: 'Проверяем, что вы не робот…',
+            captchaUnavailable: 'Проверка Cloudflare не загрузилась, заявка не отправлена. Обновите страницу или напишите нам в WhatsApp или Telegram.',
             defaultProcedure: 'Йога-тур в Таиланд',
             networkError: 'Не удалось отправить. Проверьте сеть и попробуйте снова.',
         },
@@ -95,6 +96,7 @@
             checkFields: 'Please check the fields above.',
             captchaRequired: 'Tick “Verify you are human” below — your request will be sent right after.',
             captchaWait: 'Checking that you are not a robot…',
+            captchaUnavailable: 'The Cloudflare check did not load, so your request was not sent. Reload the page or message us on WhatsApp or Telegram.',
             defaultProcedure: 'Yoga Retreat in Thailand',
             networkError: 'Could not send your enquiry. Check your connection and try again.',
         },
@@ -1878,7 +1880,7 @@
             if (!captchaPending[containerId]) return;
             var el = document.getElementById(containerId);
             if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-            onNeedClick();
+            onNeedClick(turnstileWidgets[containerId] != null ? 'captchaRequired' : 'captchaUnavailable');
         }, 4000);
     }
 
@@ -1891,31 +1893,44 @@
         }
     }
 
+    /** Скрипт Cloudflare (async) может прийти позже ключа с /public-config — ждём его до минуты.
+     *  Раньше виджет в этом случае не рисовался совсем, а форма всё равно требовала отметку. */
+    function whenTurnstileReady(callback, tries) {
+        if (window.turnstile && window.turnstile.render) {
+            callback();
+        } else if ((tries || 0) < 300) {
+            window.setTimeout(function () { whenTurnstileReady(callback, (tries || 0) + 1); }, 200);
+        }
+    }
+
+    function renderTurnstileWidgets() {
+        TURNSTILE_CONTAINERS.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = '';
+            turnstileWidgets[id] = window.turnstile.render(el, {
+                sitekey: yogaTurnstileSiteKey,
+                theme: 'light',
+                // Отметка получена: если гость уже нажал «Отправить», отправляем заявку сами
+                callback: function () {
+                    var pending = captchaPending[id];
+                    captchaPending[id] = null;
+                    if (pending) pending();
+                },
+            });
+        });
+        if (turnstileWidgets.yogaTurnstileWidgetRecipes != null) {
+            yogaTurnstileRecipesWidgetId = turnstileWidgets.yogaTurnstileWidgetRecipes;
+        }
+    }
+
     function initTurnstile() {
         if (!TURNSTILE_CONTAINERS.some(function (id) { return document.getElementById(id); })) return;
         fetch(apiPath('/public-config'))
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 yogaTurnstileSiteKey = (data && data.turnstileSiteKey) ? String(data.turnstileSiteKey).trim() : '';
-                if (!yogaTurnstileSiteKey || !window.turnstile) return;
-                TURNSTILE_CONTAINERS.forEach(function (id) {
-                    var el = document.getElementById(id);
-                    if (!el) return;
-                    el.innerHTML = '';
-                    turnstileWidgets[id] = window.turnstile.render(el, {
-                        sitekey: yogaTurnstileSiteKey,
-                        theme: 'light',
-                        // Отметка получена: если гость уже нажал «Отправить», отправляем заявку сами
-                        callback: function () {
-                            var pending = captchaPending[id];
-                            captchaPending[id] = null;
-                            if (pending) pending();
-                        },
-                    });
-                });
-                if (turnstileWidgets.yogaTurnstileWidgetRecipes != null) {
-                    yogaTurnstileRecipesWidgetId = turnstileWidgets.yogaTurnstileWidgetRecipes;
-                }
+                if (yogaTurnstileSiteKey) whenTurnstileReady(renderTurnstileWidgets);
             })
             .catch(function () { /* noop */ });
     }
@@ -2121,8 +2136,8 @@
                 waitForCaptcha(cfg.captcha, function () {
                     if (form.requestSubmit) form.requestSubmit();
                     else if (submitBtn) submitBtn.click();
-                }, function () {
-                    showFormError(t('captchaRequired'));
+                }, function (messageKey) {
+                    showFormError(t(messageKey));
                     trackFormError(cfg.key, 'captcha');
                 });
                 return;
@@ -2349,8 +2364,8 @@
                 waitForCaptcha('yogaTurnstileWidgetRecipes', function () {
                     if (form.requestSubmit) form.requestSubmit();
                     else if (submitBtn) submitBtn.click();
-                }, function () {
-                    showError(t('captchaRequired'));
+                }, function (messageKey) {
+                    showError(t(messageKey));
                     trackFormError('recipes', 'captcha');
                 });
                 return;
