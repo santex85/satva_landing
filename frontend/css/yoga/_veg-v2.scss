@@ -236,6 +236,26 @@ body:not(.veg-v2) {
     }
 }
 
+// Главная /ru/ в стиле /veg/ (22.12.2026)
+// Видео-заставка в цветах /veg/: фон и полоса с кнопкой — бордовые, как шапка
+.veg-v2 .yoga-hero.yoga-hero--video.yoga-hero--bg {
+    background: $veg2-header-dark;
+
+    .yoga-hero__dock {
+        background: $veg2-header;
+    }
+
+    // Десктоп: левый край видео растворяется в бордовом фоне
+    @media (min-width: 769px) {
+        .yoga-hero__video::after {
+            background:
+                linear-gradient(90deg, $veg2-header-dark 0%, rgba($veg2-header-dark, 0) 22%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 24%),
+                rgba($veg2-header-dark, 0.15);
+        }
+    }
+}
+
 // ---------- Секции без цветных фонов (бежевый, мятный и т. п.) — всё на белом ----------
 // Hero и форма внизу не трогаем: у них фон — фото
 .veg-v2 {

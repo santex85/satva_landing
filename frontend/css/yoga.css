@@ -1130,6 +1130,411 @@ section[id^=yoga] h2 {
     animation: none;
   }
 }
+.yoga-hero.yoga-hero--video {
+  background: linear-gradient(180deg, #093642 0%, #0f4c5c 100%);
+  padding-bottom: 0;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  min-height: max(600px, 100vh);
+  min-height: max(600px, 100svh);
+  padding: calc(env(safe-area-inset-top, 0px) + 5.75rem) 16px max(16px, env(safe-area-inset-bottom, 0px));
+}
+.yoga-hero.yoga-hero--video .yoga-hero__content > .yoga-hero__tagline,
+.yoga-hero.yoga-hero--video .yoga-hero__tagline {
+  flex-shrink: 0;
+  margin: 0 auto;
+  max-width: 24rem;
+  padding: 0;
+  font-size: clamp(1.6rem, 2vw + 1rem, 2.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 1;
+  text-shadow: none;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__nowrap {
+  white-space: nowrap;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__tagline-sub {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.66em;
+  font-weight: 400;
+  text-wrap: balance;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+@media (max-width: 340px) {
+  .yoga-hero.yoga-hero--video .yoga-hero__tagline-sub {
+    font-size: 0.6em;
+  }
+}
+.yoga-hero.yoga-hero--video .yoga-hero__video {
+  position: relative;
+  overflow: hidden;
+  background: #093642;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__info {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__price {
+  margin: 0 0 6px;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__price-value {
+  font-size: clamp(1.6rem, 1.2vw + 1.1rem, 2.2rem);
+}
+.yoga-hero.yoga-hero--video .yoga-hero__subtitle {
+  display: block;
+  max-width: none;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.05rem, 0.8vw + 0.8rem, 1.35rem);
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 1;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__subtitle li + li {
+  margin-top: 0.1em;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__subtitle li:not(.yoga-hero__subtitle-heading) {
+  padding-left: 0;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__subtitle li:not(.yoga-hero__subtitle-heading)::before {
+  content: none;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__subtitle-heading {
+  font-size: inherit;
+  font-weight: 600;
+  margin-bottom: 0.1em;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__buttons {
+  margin: 16px 0 0;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__buttons .btn-yoga-primary {
+  margin: 0;
+}
+.yoga-hero.yoga-hero--video .yoga-hero__footnote {
+  margin: 10px auto 0;
+  padding: 0;
+  font-size: 0.7rem;
+}
+@media (max-width: 768px) {
+  .yoga-hero.yoga-hero--video .yoga-hero__content {
+    justify-content: center;
+    gap: 16px;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6.5rem);
+    min-height: max(560px, 100vh);
+    min-height: max(560px, 100svh);
+  }
+  .yoga-hero.yoga-hero--video .yoga-hero__video {
+    flex: 1 1 0;
+    align-self: stretch;
+    margin: 0 -16px;
+    min-height: 150px;
+    max-height: 100vw;
+  }
+  .yoga-hero.yoga-hero--video .yoga-hero__buttons .btn-yoga-primary {
+    width: min(340px, 100vw - 32px);
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media (max-width: 768px) and (max-height: 700px) {
+  .yoga-hero.yoga-hero--video .yoga-hero__content {
+    gap: 12px;
+  }
+  .yoga-hero.yoga-hero--video .yoga-hero__buttons {
+    margin-top: 12px;
+  }
+}
+@media (min-width: 769px) {
+  .yoga-hero.yoga-hero--video .yoga-hero__content {
+    display: grid;
+    grid-template-columns: auto minmax(280px, 420px);
+    grid-template-areas: "title title" "video info";
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    column-gap: clamp(32px, 4vw, 64px);
+    row-gap: clamp(20px, 3vh, 36px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 8.5rem);
+    padding-bottom: 32px;
+  }
+  .yoga-hero.yoga-hero--video .yoga-hero__content > .yoga-hero__tagline {
+    grid-area: title;
+    max-width: 56rem;
+  }
+  .yoga-hero.yoga-hero--video .yoga-hero__video {
+    grid-area: video;
+    width: min(52vh, 520px, 44vw);
+    aspect-ratio: 1/1;
+    border-radius: 20px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+  }
+  .yoga-hero.yoga-hero--video .yoga-hero__info {
+    grid-area: info;
+  }
+}
+
+.yoga-hero.yoga-hero--video.yoga-hero--bg {
+  background: #093642;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  width: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__video video {
+  object-position: center 45%;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.6) 18%, rgba(0, 0, 0, 0.38) 32%, rgba(0, 0, 0, 0.26) 45%, rgba(0, 0, 0, 0.2) 55%, rgba(0, 0, 0, 0.13) 65%, rgba(0, 0, 0, 0.07) 75%, rgba(0, 0, 0, 0.03) 85%, rgba(0, 0, 0, 0.01) 93%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, rgba(9, 54, 66, 0.18) 0%, rgba(9, 54, 66, 0.12) 50%, rgba(9, 54, 66, 0) 100%);
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content {
+  position: relative;
+  z-index: 1;
+  justify-content: space-between;
+  gap: 24px;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__tagline {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__info {
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+@media (max-width: 768px) {
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__info::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -48px -40px -24px;
+    background: radial-gradient(ellipse closest-side at 50% 50%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.42) 40%, rgba(0, 0, 0, 0.18) 70%, rgba(0, 0, 0, 0) 100%);
+    pointer-events: none;
+  }
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__subtitle {
+  font-weight: 400;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__subtitle-heading {
+  font-weight: 600;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__footnote {
+  opacity: 0.8;
+}
+@media (max-width: 768px) {
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6.25rem);
+    padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 768px) and (max-height: 700px) {
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
+  }
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__subtitle {
+    line-height: 1.3;
+  }
+}
+@media (min-width: 769px) {
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__video {
+    left: auto;
+    width: 46%;
+  }
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__video video {
+    object-position: center 55%;
+  }
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__video::after {
+    background: linear-gradient(90deg, #093642 0%, rgba(9, 54, 66, 0) 22%), linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 24%), rgba(9, 54, 66, 0.2);
+  }
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(28px, 5vh, 56px);
+    max-width: none;
+    margin: 0;
+    padding-left: clamp(32px, 5vw, 96px);
+    padding-right: calc(46% + clamp(24px, 3vw, 56px));
+  }
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content > .yoga-hero__tagline {
+    max-width: 34rem;
+  }
+}
+
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__video::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.6) 22%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0.24) 55%, rgba(0, 0, 0, 0.08) 70%, rgba(0, 0, 0, 0) 85%), linear-gradient(180deg, rgba(9, 54, 66, 0.18) 0%, rgba(9, 54, 66, 0) 100%);
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content {
+  justify-content: flex-start;
+  gap: 0;
+  padding-bottom: 118px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content > .yoga-hero__tagline,
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__tagline {
+  margin: 24px auto 8px;
+  max-width: none;
+  font-weight: 700;
+  line-height: 1.15;
+  font-size: min(clamp(1.6rem, 2vw + 1rem, 2.6rem), (100vw - 60px) / 12.3);
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__tagline-sub {
+  margin-top: 0.4em;
+  font-weight: 500;
+  opacity: 1;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__price {
+  margin: 10px 0 8px;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__price-value {
+  font-weight: 700;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__subtitle {
+  display: grid;
+  justify-content: center;
+  row-gap: 0.45em;
+  margin: 0 auto;
+  font-weight: 500;
+  font-size: min(clamp(1rem, 0.6vw + 0.85rem, 1.35rem), (100vw - 56px) / 19.6);
+  line-height: 1.3;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__subtitle li + li {
+  margin-top: 0;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__subtitle li:not(.yoga-hero__subtitle-heading) {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  text-align: left;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__subtitle-heading {
+  justify-self: center;
+  margin-bottom: 0.15em;
+  font-size: 0.95em;
+  font-weight: 500;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__subtitle-heading::first-letter {
+  text-transform: uppercase;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 1.6em;
+  height: 1.6em;
+  color: #ff8e72;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__icon svg {
+  width: 100%;
+  height: 100%;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__dock {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 15px 16px max(15px, env(safe-area-inset-bottom, 0px));
+  background: #093642;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__dock .yoga-hero__buttons {
+  margin: 0;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__dock .btn-yoga-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(400px, 100vw - 32px);
+  min-height: 0;
+  margin: 0;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+@media (max-width: 360px) {
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__dock .btn-yoga-primary {
+    gap: 8px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+  }
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__btn-arrow {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.4em;
+  height: 1.4em;
+}
+.yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__dock .yoga-hero__footnote {
+  margin: 0;
+  padding: 0;
+  max-width: 26rem;
+  font-size: 0.7rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.88);
+  opacity: 1;
+}
+@media (max-width: 768px) and (max-height: 700px) {
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content > .yoga-hero__tagline {
+    margin-top: 10px;
+  }
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__price {
+    margin: 6px 0;
+  }
+}
+@media (min-width: 769px) {
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content {
+    justify-content: center;
+    gap: 0;
+  }
+  .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__content > .yoga-hero__tagline {
+    margin-top: 0;
+    max-width: 34rem;
+  }
+}
+
+body:not(.veg-v2):has(.yoga-hero--bg) .yoga-header__slogan-title {
+  display: none;
+}
+
 .yoga-award {
   position: relative;
   z-index: 1;
@@ -5885,6 +6290,18 @@ body:not(.veg-v2) .yoga-hero__btn-arrow {
 }
 .veg-v2 .yoga-hero--veg .yoga-hero__dock .yoga-hero__footnote {
   color: rgba(255, 255, 255, 0.88);
+}
+
+.veg-v2 .yoga-hero.yoga-hero--video.yoga-hero--bg {
+  background: #5f2e38;
+}
+.veg-v2 .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__dock {
+  background: #6e3742;
+}
+@media (min-width: 769px) {
+  .veg-v2 .yoga-hero.yoga-hero--video.yoga-hero--bg .yoga-hero__video::after {
+    background: linear-gradient(90deg, #5f2e38 0%, rgba(95, 46, 56, 0) 22%), linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 24%), rgba(95, 46, 56, 0.15);
+  }
 }
 
 .veg-v2 section:not(.yoga-hero):not(.yoga-form),
