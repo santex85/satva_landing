@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     TURNSTILE_SITE_KEY: str = ""
 
     # Policy version for consents
-    POLICY_VERSION: str = "2026-12-22"
+    POLICY_VERSION: str = "2026-12-29"
 
     # Meta Ads (Pixel browser + Conversions API)
     META_PIXEL_ID: str = ""
@@ -55,6 +55,18 @@ class Settings(BaseSettings):
     UMAMI_API_KEY: str = ""
     UMAMI_WEBSITE_ID: str = ""
     UMAMI_API_BASE: str = "https://api.umami.is/v1"
+
+    # Своя статистика посещений (app/api/site_stats.py).
+    # STATS_API_KEY — ключ выдачи для Сато, не короче 32 знаков; пустой — выдача закрыта.
+    STATS_API_KEY: str = ""
+    STATS_ALLOWED_IPS: str = "95.111.193.144"
+    # С каких сайтов принимаем события (заголовок Origin)
+    STATS_ORIGINS: str = (
+        "https://satvasamui.com,https://www.satvasamui.com,https://satvasamui.ru,https://www.satvasamui.ru"
+    )
+    # База «IP → страна и город» и её ежемесячное скачивание с db-ip.com
+    GEO_CITY_DB: str = "/data/geo/city.mmdb"
+    GEO_CITY_AUTO_UPDATE: bool = False
 
     # Admin panel
     ADMIN_PATH: str = "samui-ctl-x7f2"

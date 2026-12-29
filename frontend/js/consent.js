@@ -23,7 +23,7 @@
             necessary: 'Необходимые',
             necessaryDesc: 'Формы, безопасность, сохранение ваших настроек.',
             analytics: 'Аналитика',
-            analyticsDesc: 'Umami — конфиденциальная статистика без рекламных профилей.',
+            analyticsDesc: 'Umami и наша обезличенная статистика посещений: без cookies и рекламных профилей.',
             marketing: 'Маркетинг',
             marketingDesc: 'Meta Pixel и передача заявок в Meta для измерения рекламы Facebook и Instagram. Работает, пока вы не выключите.',
             footerLink: 'Настроить cookies',
@@ -40,7 +40,7 @@
             necessary: 'Strictly necessary',
             necessaryDesc: 'Forms, security, and saving your preferences.',
             analytics: 'Analytics',
-            analyticsDesc: 'Umami — privacy-friendly statistics without ad profiles.',
+            analyticsDesc: 'Umami and our own anonymous visit statistics: no cookies, no ad profiles.',
             marketing: 'Marketing',
             marketingDesc: 'Meta Pixel and sharing enquiries with Meta to measure Facebook and Instagram ads. On until you switch it off.',
             footerLink: 'Cookie settings',
@@ -249,17 +249,99 @@
         if (tries < 20) window.setTimeout(function () { trackUmami(name, data, tries + 1); }, 500);
     }
 
-    function applyConsent(prefs, choice) {
-        if (choice) {
-            // Доля посетителей, у которых пиксель Meta может отправлять события (marketing: true)
-            trackUmami('consent', { choice: choice, marketing: prefs.marketing === true });
+    // ---- Своя статистика (POST /api/collect) ----
+    // Те же события, что в Umami, плюс pageview и page-leave. Новых cookies не ставим, рекламные коды
+    // (fbclid, gclid…) не отправляем — только название сети. Поля события сервер принимает
+    // по списку EVENT_FIELDS (server/app/services/site_stats.py): новое поле добавить и туда.
+    var STATS_URL = (/^(www\.)?satvasamui\.ru$/.test(window.location.hostname) ? 'https://satvasamui.com' : '') + '/api/collect';
+
+    /** «Аналитика» выключена. Версию согласия не смотрим: старый отказ действует, пока гость не выберет заново. */
+    function analyticsRefused() {
+        if (currentPrefs) return currentPrefs.analytics === false;
+        try {
+            var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            return !!raw && raw.analytics === false;
+        } catch (e) {
+            return false;
         }
+    }
+
+    function adNetwork(utm) {
+        if (utm.fbclid) return 'meta';
+        if (utm.gclid || utm.gbraid || utm.wbraid) return 'google';
+        return utm.yclid ? 'yandex' : '';
+    }
+
+    /** leaving — страница закрывается: sendBeacon дойдёт и после закрытия. Ошибки статистики странице не мешают. */
+    function collect(name, data, leaving) {
+        try {
+            if (analyticsRefused()) return;
+            // Метки только этого визита: сохранённые на 90 дней нужны заявке, а не статистике посещений
+            var utm = readJson('sessionStorage');
+            if (!hasKeys(utm)) utm = memoryUtm;
+            var body = JSON.stringify({
+                name: name,
+                path: window.location.pathname || '/',
+                referrer: (visit && visit.referrer_host) || '',
+                utm_source: String(utm.utm_source || '').slice(0, 100),
+                utm_medium: String(utm.utm_medium || '').slice(0, 100),
+                utm_campaign: String(utm.utm_campaign || '').slice(0, 100),
+                utm_content: String(utm.utm_content || '').slice(0, 100),
+                utm_term: String(utm.utm_term || '').slice(0, 100),
+                ad_click: adNetwork(utm),
+                lang: LANG,
+                data: data || {},
+            });
+            if (leaving && navigator.sendBeacon) {
+                navigator.sendBeacon(STATS_URL, body);
+                return;
+            }
+            // Тело — обычный текст: такой запрос с .ru на .com идёт без предварительной проверки CORS
+            window.fetch(STATS_URL, { method: 'POST', body: body, keepalive: true, credentials: 'omit' })
+                .catch(function () { /* сервис недоступен */ });
+        } catch (e) { /* noop */ }
+    }
+
+    /** pageview и page-leave. active_s — секунды на экране после прошлой такой записи:
+     *  гость может уйти на другую вкладку и вернуться, время страницы — сумма её записей. */
+    function initPageStats() {
+        var shownAt = document.visibilityState === 'hidden' ? 0 : Date.now();
+        var sent = false;
+
+        function show() {
+            if (!shownAt) shownAt = Date.now();
+        }
+        function hide() {
+            if (!shownAt) return;
+            var seconds = Math.round((Date.now() - shownAt) / 1000);
+            shownAt = 0;
+            if (sent && !seconds) return;
+            sent = true;
+            collect('page-leave', { active_s: seconds }, true);
+        }
+
+        collect('pageview');
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') hide();
+            else show();
+        });
+        window.addEventListener('pagehide', hide);
+        window.addEventListener('pageshow', function (e) { if (e.persisted) show(); });
+    }
+
+    function applyConsent(prefs, choice) {
         currentPrefs = {
             necessary: true,
             analytics: prefs.analytics !== false,
             marketing: prefs.marketing === true,
         };
         writeConsent(currentPrefs);
+        if (choice) {
+            // Доля посетителей, у которых пиксель Meta может отправлять события (marketing: true)
+            var choiceData = { choice: choice, marketing: currentPrefs.marketing };
+            trackUmami('consent', choiceData);
+            collect('consent', choiceData);
+        }
         if (!currentPrefs.marketing) {
             // Метки рекламы, сохранённые на 90 дней с согласием, после отказа не храним
             try { localStorage.removeItem(UTM_STORAGE_KEY); } catch (e) { /* private mode */ }
@@ -418,8 +500,11 @@
         mergeIntoPayload: mergeUtmIntoPayload,
     };
 
+    window.satvaStats = { collect: collect };
+
     captureUtmFromUrl();
     captureVisit();
+    initPageStats();
     persistUtmIfAllowed();
     bindFooterLinks();
 
@@ -428,11 +513,13 @@
     try {
         var landing = new URLSearchParams(window.location.search);
         if (landing.get('fbclid')) {
-            trackUmami('ad-visit', {
+            var adVisit = {
                 source: 'meta',
                 campaign: (landing.get('utm_campaign') || '').slice(0, 100),
                 content: (landing.get('utm_content') || '').slice(0, 100),
-            });
+            };
+            trackUmami('ad-visit', adVisit);
+            collect('ad-visit', adVisit);
         }
     } catch (e) { /* noop */ }
 

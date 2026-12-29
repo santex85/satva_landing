@@ -33,6 +33,9 @@ services:
       - ./server/.env
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-satva}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-satva}
+      GEO_CITY_AUTO_UPDATE: "true"
+    volumes:
+      - satva_geo:/data/geo
     expose:
       - "8000"
     restart: unless-stopped
@@ -49,4 +52,5 @@ services:
     restart: unless-stopped
 
 volumes:
+  satva_geo:
   satva_postgres_data:

@@ -14,7 +14,7 @@
 import os
 
 os.environ.setdefault("DATABASE_URL", "postgresql://postgres:postgres@postgres:5432/satva_test")
-for key in ("RESEND_API_KEY", "META_CAPI_TOKEN", "TAWK_JS_API_KEY", "TURNSTILE_SECRET_KEY", "TURNSTILE_SITE_KEY", "UMAMI_API_KEY"):
+for key in ("RESEND_API_KEY", "META_CAPI_TOKEN", "TAWK_JS_API_KEY", "TURNSTILE_SECRET_KEY", "TURNSTILE_SITE_KEY", "UMAMI_API_KEY", "STATS_API_KEY"):
     os.environ[key] = ""
 os.environ["DEBUG"] = "false"
 os.environ["JWT_SECRET"] = "test-secret-" + "x" * 40
@@ -31,7 +31,7 @@ from app.models import AdminUser  # noqa: E402
 
 assert "satva_test" in str(engine.url), "Тесты запускаются только на тестовой базе satva_test"
 
-_TABLES = "leads, consents, lead_notes, admin_users, admin_invitations, admin_password_resets, admin_audit_log, app_settings"
+_TABLES = "leads, consents, lead_notes, admin_users, admin_invitations, admin_password_resets, admin_audit_log, app_settings, site_events, site_stats_salt"
 
 
 @pytest.fixture(autouse=True)

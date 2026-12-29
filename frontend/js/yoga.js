@@ -187,30 +187,39 @@
         }
     }
 
-    function trackUmamiLead(lead) {
+    /** То же событие — в свою статистику (consent.js, POST /api/collect). */
+    function collectStats(name, data) {
+        if (window.satvaStats) window.satvaStats.collect(name, data);
+    }
+
+    /** Заявка и запрос рецептов: сразу в Umami, без очереди, и в свою статистику. */
+    function trackResult(name, data) {
+        collectStats(name, data);
         try {
-            if (window.umami && typeof window.umami.track === 'function') {
-                // campaign и content — метки объявления (utm_*), которые consent.js кладёт в заявку:
-                // по ним заявку в Umami связывают с кампанией и креативом, как событие ad-visit.
-                // lead_ref — номер заявки (meta_event_id): по нему её находят в админке, письме и CSV.
-                // Имя, телефон, e-mail и комментарий гостя сюда не передаём.
-                window.umami.track('lead-submit', {
-                    lead_ref: String(lead.meta_event_id || ''),
-                    page: String(lead.page || '').slice(0, 100),
-                    source: lead.source || '',
-                    procedure: lead.procedure || '',
-                    package: lead.package_slug || '',
-                    lang: lead.lang || '',
-                    utm_source: String(lead.utm_source || '').slice(0, 100),
-                    medium: String(lead.utm_medium || '').slice(0, 100),
-                    campaign: String(lead.utm_campaign || '').slice(0, 100),
-                    content: String(lead.utm_content || '').slice(0, 100),
-                    ad_click: lead.fbclid ? 'yes' : 'no',
-                });
-            }
+            if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data);
         } catch (e) {
             if (window.console) console.warn('Umami track failed:', e);
         }
+    }
+
+    function trackUmamiLead(lead) {
+        // campaign и content — метки объявления (utm_*), которые consent.js кладёт в заявку:
+        // по ним заявку в Umami связывают с кампанией и креативом, как событие ad-visit.
+        // lead_ref — номер заявки (meta_event_id): по нему её находят в админке, письме и CSV.
+        // Имя, телефон, e-mail и комментарий гостя сюда не передаём.
+        trackResult('lead-submit', {
+            lead_ref: String(lead.meta_event_id || ''),
+            page: String(lead.page || '').slice(0, 100),
+            source: lead.source || '',
+            procedure: lead.procedure || '',
+            package: lead.package_slug || '',
+            lang: lead.lang || '',
+            utm_source: String(lead.utm_source || '').slice(0, 100),
+            medium: String(lead.utm_medium || '').slice(0, 100),
+            campaign: String(lead.utm_campaign || '').slice(0, 100),
+            content: String(lead.utm_content || '').slice(0, 100),
+            ad_click: lead.fbclid ? 'yes' : 'no',
+        });
     }
 
     // События Umami с метками рекламы этого визита: nav-click, шаги до заявки, клики по контактам, section-view.
@@ -244,6 +253,7 @@
         try { utm = window.satvaUtm.getParams() || {}; } catch (e) { /* consent.js не загрузился */ }
         data.campaign = String(utm.utm_campaign || '').slice(0, 100);
         data.content = String(utm.utm_content || '').slice(0, 100);
+        collectStats(name, data);
         umamiQueue.push({ name: name, data: data });
         // Umami уже загружен — отправляем сразу: после клика по ссылке страница может закрыться
         if (umamiReady() || !umamiTimer) flushUmamiQueue();
@@ -2401,17 +2411,13 @@
                     if (submitBtn) submitBtn.disabled = false;
                     resetCaptcha();
                     if (r.ok) {
-                        try {
-                            if (window.umami && typeof window.umami.track === 'function') {
-                                window.umami.track('recipes-request', {
-                                    source: 'veg-recipes',
-                                    utm_source: String(payload.utm_source || '').slice(0, 100),
-                                    campaign: String(payload.utm_campaign || '').slice(0, 100),
-                                    content: String(payload.utm_content || '').slice(0, 100),
-                                    ad_click: payload.fbclid ? 'yes' : 'no',
-                                });
-                            }
-                        } catch (err) { /* noop */ }
+                        trackResult('recipes-request', {
+                            source: 'veg-recipes',
+                            utm_source: String(payload.utm_source || '').slice(0, 100),
+                            campaign: String(payload.utm_campaign || '').slice(0, 100),
+                            content: String(payload.utm_content || '').slice(0, 100),
+                            ad_click: payload.fbclid ? 'yes' : 'no',
+                        });
                         try {
                             if (window.satvaPixel && window.satvaPixel.trackRecipesRequest) window.satvaPixel.trackRecipesRequest();
                         } catch (err) { /* noop */ }

@@ -6,6 +6,7 @@ from app.models.admin_invitation import AdminInvitation
 from app.models.admin_password_reset import AdminPasswordReset
 from app.models.admin_audit_log import AdminAuditLog
 from app.models.app_setting import AppSetting
+from app.models.site_event import SiteEvent, SiteStatsSalt
 
 __all__ = [
     "Base",
@@ -22,4 +23,6 @@ __all__ = [
     "AdminPasswordReset",
     "AdminAuditLog",
     "AppSetting",
+    "SiteEvent",
+    "SiteStatsSalt",
 ]
