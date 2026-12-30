@@ -36,3 +36,10 @@
         }
     }
 }
+
+// Кнопка под текстом — по центру колонки
+.yoga-massage__text .btn-yoga-primary {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+}
