@@ -237,13 +237,9 @@ body:not(.veg-v2) {
 }
 
 // Главная /ru/ в стиле /veg/ (22.12.2026)
-// Видео-заставка в цветах /veg/: фон и полоса с кнопкой — бордовые, как шапка
+// Видео-заставка в цветах /veg/: фон бордовый, как шапка; кнопка внизу на белом
 .veg-v2 .yoga-hero.yoga-hero--video.yoga-hero--bg {
     background: $veg2-header-dark;
-
-    .yoga-hero__dock {
-        background: $veg2-header;
-    }
 
     // Десктоп: левый край видео растворяется в бордовом фоне
     @media (min-width: 769px) {

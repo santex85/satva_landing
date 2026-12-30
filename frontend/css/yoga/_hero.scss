@@ -973,7 +973,7 @@ $yoga-hero-block-gap: 16px;
         }
     }
 
-    // Полоса внизу во всю ширину, цвет как у шапки главной
+    // Кнопка и сноска внизу на белом фоне страницы (бордовая полоса убрана 30.12.2026)
     .yoga-hero__dock {
         position: absolute;
         z-index: 3;
@@ -986,8 +986,7 @@ $yoga-hero-block-gap: 16px;
         align-items: center;
         gap: 6px;
         padding: 15px 16px max(15px, env(safe-area-inset-bottom, 0px));
-        background: $color-primary-dark;
-        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+        background: $color-white;
     }
 
     .yoga-hero__dock .yoga-hero__buttons {
@@ -1029,7 +1028,7 @@ $yoga-hero-block-gap: 16px;
         max-width: 26rem;
         font-size: 0.7rem;
         text-align: center;
-        color: rgba($color-white, 0.88);
+        color: $color-text;
         opacity: 1;
     }
 
