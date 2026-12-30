@@ -973,7 +973,7 @@ $yoga-hero-block-gap: 16px;
         }
     }
 
-    // Кнопка и сноска внизу на белом фоне страницы (бордовая полоса убрана 30.12.2026)
+    // Кнопка и сноска внизу прямо на видео, без полосы (30.12.2026)
     .yoga-hero__dock {
         position: absolute;
         z-index: 3;
@@ -986,7 +986,6 @@ $yoga-hero-block-gap: 16px;
         align-items: center;
         gap: 6px;
         padding: 15px 16px max(15px, env(safe-area-inset-bottom, 0px));
-        background: $color-white;
     }
 
     .yoga-hero__dock .yoga-hero__buttons {
@@ -1028,7 +1027,9 @@ $yoga-hero-block-gap: 16px;
         max-width: 26rem;
         font-size: 0.7rem;
         text-align: center;
-        color: $color-text;
+        // Низ кадра тёмный и пёстрый: сноска белая, читается за счёт тени
+        color: $color-white;
+        text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.6);
         opacity: 1;
     }
 
@@ -1042,8 +1043,16 @@ $yoga-hero-block-gap: 16px;
         }
     }
 
-    // Десктоп: видео справа, текст колонкой слева по центру высоты, полоса внизу на всю ширину
+    // Десктоп: видео справа (46%), текст колонкой слева по центру высоты, кнопка внизу по центру видео
     @media (min-width: 769px) {
+        .yoga-hero__dock {
+            left: 54%;
+        }
+
+        .yoga-hero__dock .btn-yoga-primary {
+            width: min(400px, calc(46vw - 32px));
+        }
+
         .yoga-hero__content {
             justify-content: center;
             gap: 0;
