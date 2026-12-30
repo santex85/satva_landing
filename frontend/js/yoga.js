@@ -396,18 +396,11 @@
         }
     }
 
-    /** Карусели фото (.sv-carousel[data-carousel]): счётчик «1 / N» и подсказка-«подмигивание», пока человек ни разу не свайпнул (сам свайп — CSS scroll-snap). */
+    /** Карусели фото (.sv-carousel[data-carousel]): счётчик «1 / N» и подсказка-«подмигивание»: повторяется всегда, пока карусель на экране
+     *  и открыт первый слайд. Касание только ставит её на паузу (сам свайп — CSS scroll-snap). */
     function initCarousels() {
-        var userSwiped = false;
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var NUDGE_PAUSE_MS = 3500;
-        var stoppers = [];
-
-        function markSwiped() {
-            if (userSwiped) return;
-            userSwiped = true;
-            stoppers.forEach(function (stop) { stop(); });
-        }
 
         // Один «подмиг»: 0 → dist → 0 плавной волной. Возвращает функцию отмены.
         function nudge(track, onDone) {
@@ -460,14 +453,10 @@
                 });
             }, { passive: true });
 
-            ['touchstart', 'pointerdown', 'wheel'].forEach(function (evt) {
-                track.addEventListener(evt, markSwiped, { passive: true });
-            });
-
             if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-            // Пока карусель на экране и свайпа ещё не было — «подмигиваем» с паузой
             var visible = false;
+            var touching = false;
             var timer = 0;
             var cancelNudge = null;
 
@@ -479,20 +468,30 @@
             function schedule(delay) {
                 clearTimeout(timer);
                 timer = setTimeout(function () {
-                    if (userSwiped || !visible) return;
-                    if (track.scrollLeft > 0) { schedule(NUDGE_PAUSE_MS); return; }
+                    if (!visible) return;
+                    if (touching || track.scrollLeft >= 1) { schedule(NUDGE_PAUSE_MS); return; }
                     cancelNudge = nudge(track, function () {
                         cancelNudge = null;
                         schedule(NUDGE_PAUSE_MS);
                     });
                 }, delay);
             }
-            stoppers.push(stopLoop);
+            // Человек трогает карусель — не мешаем, продолжаем после паузы
+            function pause() {
+                stopLoop();
+                if (visible) schedule(NUDGE_PAUSE_MS);
+            }
+            track.addEventListener('touchstart', function () { touching = true; pause(); }, { passive: true });
+            ['touchend', 'touchcancel'].forEach(function (evt) {
+                track.addEventListener(evt, function () { touching = false; pause(); }, { passive: true });
+            });
+            ['pointerdown', 'wheel'].forEach(function (evt) {
+                track.addEventListener(evt, pause, { passive: true });
+            });
 
             new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     visible = entry.isIntersecting;
-                    if (userSwiped) return;
                     if (visible) {
                         schedule(600);
                     } else {
