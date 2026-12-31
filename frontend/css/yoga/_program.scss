@@ -78,6 +78,15 @@
             background: $color-primary-dark;
         }
 
+        // Слайд-шоу: отступы figure сняты, «наезд» при наведении не нужен
+        &--carousel {
+            margin: 0;
+
+            &:hover img {
+                transform: none;
+            }
+        }
+
         video {
             display: block;
             width: 100%;

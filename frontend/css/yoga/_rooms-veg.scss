@@ -284,4 +284,23 @@
             margin-bottom: 0;
         }
     }
+
+    // Инструктор: должность и пара фраз под фото
+    &__role {
+        margin: 20px 0 8px;
+        color: $color-primary;
+        font-weight: $font-weight-semibold;
+        line-height: 1.4;
+    }
+
+    &__bio {
+        margin: 0;
+        color: $color-dark;
+        line-height: 1.5;
+    }
+
+    // Лицо в верхней половине кадра
+    &--person .yoga-room-type__photo img {
+        object-position: center 30%;
+    }
 }
