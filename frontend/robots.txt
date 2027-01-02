@@ -3,9 +3,6 @@
 # --- General search engines ---
 User-agent: *
 Allow: /
-Disallow: /samui-ctl-x7f2
-Disallow: /samui-ctl-x7f2.html
-Disallow: /admin.html
 
 # --- AI / LLM crawlers (allowed: we want to appear in AI answers) ---
 # OpenAI (ChatGPT)

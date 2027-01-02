@@ -8,14 +8,14 @@
 }
 @font-face {
   font-family: "Montserrat";
-  src: url("../assets/fonts/Montserrat-SemiBold.ttf") format("truetype");
+  src: url("../assets/fonts/Montserrat-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url("../assets/fonts/Montserrat-Bold.ttf") format("truetype");
+  src: url("../assets/fonts/Montserrat-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -6179,13 +6179,53 @@ html.satva-consent-modal-open {
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Montserrat Satva Fallback";
+  src: local("Arial"), local("Roboto");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 111.6%;
+  ascent-override: 86.7383512545%;
+  descent-override: 22.4910394265%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Satva Fallback";
+  src: local("Arial"), local("Roboto");
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 113.3%;
+  ascent-override: 85.4368932039%;
+  descent-override: 22.1535745808%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Satva Fallback";
+  src: local("Arial Bold"), local("Roboto Bold");
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 107.7%;
+  ascent-override: 89.8792943361%;
+  descent-override: 23.3054781801%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Satva Fallback";
+  src: local("Arial Bold"), local("Roboto Bold");
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 109.6%;
+  ascent-override: 88.3211678832%;
+  descent-override: 22.901459854%;
+  line-gap-override: 0%;
+}
 body.veg-v2,
 body.veg-v2 button,
 body.veg-v2 input,
 body.veg-v2 select,
 body.veg-v2 textarea,
 body.veg-v2 .yoga-chip-title {
-  font-family: "Montserrat Satva", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Montserrat Satva", "Montserrat Satva Fallback", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 body:not(.veg-v2) .yoga-header__v2,

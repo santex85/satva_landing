@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=2e49bb84" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=2e49bb84"></noscript>
+    <!-- Стили подключаем обычной ссылкой: с отложенной загрузкой страница рисовалась без них и потом прыгала (CLS 0,8) -->
+    <link rel="stylesheet" href="/css/yoga.css?v=83782791">
     <!-- @partial head-scripts -->
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView сразу у всех гостей, кроме нажавших «Отклонить» (satva_consent.marketing === false,
@@ -78,7 +78,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/js/consent.js?v=1f7dfa34"></script>
     <script defer src="/js/pixel.js?v=7b2256fc"></script>
-    <script defer src="/js/yoga.js?v=ece1be77"></script>
+    <script defer src="/js/yoga.js?v=8a093c1c"></script>
     <!-- Umami считает только боевые домены: локальная копия и тесты не попадают в статистику.
          Просмотр отправляем сами в onload тега: автоматический Umami шлёт только после полной загрузки страницы,
          и быстрые уходы терялись. Тот же тег — на страницах документов (privacy, terms, oferta, cancellation). -->
@@ -852,7 +852,7 @@
                     <button type="button" class="yoga-reviews__card"
                          data-video="/video/review_1.mp4" aria-label="Открыть видео: потрясающий отдых у моря, природа, команда и атмосфера">
                         <div class="yoga-reviews__thumb">
-                            <video src="/video/review_1.mp4" muted playsinline preload="none" poster="/img/video_posters/review_1.webp" width="720" height="1280"></video>
+                            <video src="/video/review_1.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_1.webp" width="720" height="1280"></video>
                             <span class="yoga-reviews__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                             </span>
@@ -865,7 +865,7 @@
                     <button type="button" class="yoga-reviews__card"
                          data-video="/video/review_2.mp4" aria-label="Открыть видео: второй визит в Сатва Самуи, силы и баланс, благодарность команде">
                         <div class="yoga-reviews__thumb">
-                            <video src="/video/review_2.mp4" muted playsinline preload="none" poster="/img/video_posters/review_2.webp" width="720" height="1280"></video>
+                            <video src="/video/review_2.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_2.webp" width="720" height="1280"></video>
                             <span class="yoga-reviews__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                             </span>
@@ -878,7 +878,7 @@
                     <button type="button" class="yoga-reviews__card"
                          data-video="/video/review_3.mp4" aria-label="Открыть видео: второй отдых в Сатва, ощущение лёгкости и комфорта, гости приедут снова">
                         <div class="yoga-reviews__thumb">
-                            <video src="/video/review_3.mp4" muted playsinline preload="none" poster="/img/video_posters/review_3.webp" width="720" height="1280"></video>
+                            <video src="/video/review_3.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_3.webp" width="720" height="1280"></video>
                             <span class="yoga-reviews__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                             </span>
@@ -891,7 +891,7 @@
                     <button type="button" class="yoga-reviews__card"
                          data-video="/video/review_4.mp4" aria-label="Открыть видео: уникальное место для отдыха, природа и море, спокойная атмосфера">
                         <div class="yoga-reviews__thumb">
-                            <video src="/video/review_4.mp4" muted playsinline preload="none" poster="/img/video_posters/review_4.webp" width="720" height="1280"></video>
+                            <video src="/video/review_4.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_4.webp" width="720" height="1280"></video>
                             <span class="yoga-reviews__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                             </span>
@@ -904,7 +904,7 @@
                     <button type="button" class="yoga-reviews__card"
                          data-video="/video/review_5.mp4" aria-label="Открыть видео: море и природа, дружелюбный персонал и индивидуальный подход">
                         <div class="yoga-reviews__thumb">
-                            <video src="/video/review_5.mp4" muted playsinline preload="none" poster="/img/video_posters/review_5.webp" width="720" height="1280"></video>
+                            <video src="/video/review_5.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_5.webp" width="720" height="1280"></video>
                             <span class="yoga-reviews__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                             </span>
@@ -917,7 +917,7 @@
                     <button type="button" class="yoga-reviews__card"
                          data-video="/video/review_6.mp4" aria-label="Открыть видео: атмосфера и природа как рай, звуки моря, гость вернется снова">
                         <div class="yoga-reviews__thumb">
-                            <video src="/video/review_6.mp4" muted playsinline preload="none" poster="/img/video_posters/review_6.webp" width="720" height="1280"></video>
+                            <video src="/video/review_6.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_6.webp" width="720" height="1280"></video>
                             <span class="yoga-reviews__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                             </span>
@@ -930,7 +930,7 @@
                     <button type="button" class="yoga-reviews__card"
                          data-video="/video/review_7.mp4" aria-label="Открыть видео: отдых для здоровья и комфорта, вкусная еда, внимательный персонал">
                         <div class="yoga-reviews__thumb">
-                            <video src="/video/review_7.mp4" muted playsinline preload="none" poster="/img/video_posters/review_7.webp" width="720" height="1280"></video>
+                            <video src="/video/review_7.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_7.webp" width="720" height="1280"></video>
                             <span class="yoga-reviews__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                             </span>
@@ -943,7 +943,7 @@
                     <button type="button" class="yoga-reviews__card"
                          data-video="/video/review_8.mp4" aria-label="Открыть видео: рекомендация приехать, спокойный отдых, команда, гость в восторге">
                         <div class="yoga-reviews__thumb">
-                            <video src="/video/review_8.mp4" muted playsinline preload="none" poster="/img/video_posters/review_8.webp" width="720" height="1280"></video>
+                            <video src="/video/review_8.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_8.webp" width="720" height="1280"></video>
                             <span class="yoga-reviews__play" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                             </span>

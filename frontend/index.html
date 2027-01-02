@@ -36,7 +36,7 @@
     <link rel="dns-prefetch" href="https://cloud.umami.is">
 
     <!-- Preload hero (LCP) — постер видео -->
-    <link rel="preload" as="image" href="/img/yoga_tour/yoga_sunset_loop_9x16_poster.jpg">
+    <link rel="preload" as="image" href="/img/yoga_tour/yoga_sunset_loop_9x16_poster.webp" type="image/webp">
 
     <style>
     .yoga-hero{position:relative;min-height:max(600px,100vh);min-height:max(600px,100svh);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff}
@@ -45,8 +45,8 @@
     .yoga-hero__content{position:relative;z-index:2;max-width:700px;width:100%;padding:0 24px;color:#fff}
     .yoga-hero .yoga-fade-in{opacity:1}
     </style>
-    <link rel="preload" href="/css/yoga.css?v=2e49bb84" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/yoga.css?v=2e49bb84"></noscript>
+    <!-- Стили подключаем обычной ссылкой: с отложенной загрузкой страница рисовалась без них и потом прыгала (CLS 0,8) -->
+    <link rel="stylesheet" href="/css/yoga.css?v=83782791">
     <!-- @partial head-scripts -->
     <meta name="satva-meta-pixel-id" content="1358193522870162">
     <!-- Meta Pixel: PageView сразу у всех гостей, кроме нажавших «Отклонить» (satva_consent.marketing === false,
@@ -78,7 +78,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/js/consent.js?v=1f7dfa34"></script>
     <script defer src="/js/pixel.js?v=7b2256fc"></script>
-    <script defer src="/js/yoga.js?v=ece1be77"></script>
+    <script defer src="/js/yoga.js?v=8a093c1c"></script>
     <!-- Umami считает только боевые домены: локальная копия и тесты не попадают в статистику.
          Просмотр отправляем сами в onload тега: автоматический Umami шлёт только после полной загрузки страницы,
          и быстрые уходы терялись. Тот же тег — на страницах документов (privacy, terms, oferta, cancellation). -->
@@ -230,7 +230,7 @@
         <div class="yoga-hero__video">
             <video data-ambient-video
                    src="/video/yoga_sunset_loop_9x16.mp4"
-                   poster="/img/yoga_tour/yoga_sunset_loop_9x16_poster.jpg"
+                   poster="/img/yoga_tour/yoga_sunset_loop_9x16_poster.webp"
                    muted loop playsinline preload="auto" disablepictureinpicture
                    width="720" height="1280"
                    aria-label="Yoga class on an open terrace by the sea at sunset"></video>
@@ -284,7 +284,7 @@
                     <!-- Нарезка из проморолика (31.12.2026): 9 с, без звука, по кругу; грузится, когда блок на экране -->
                     <video data-ambient-video
                            src="/video/beach_loop.mp4"
-                           poster="/img/yoga_tour/beach_loop_poster.jpg"
+                           data-poster="/img/yoga_tour/beach_loop_poster.webp"
                            muted loop playsinline preload="none" disablepictureinpicture
                            width="1080" height="720"
                            aria-label="Lipa Noi beach by the hotel: turquoise sea, white sand, palms and sunset"></video>
@@ -946,7 +946,7 @@
                 <div class="yoga-activities__photo yoga-activities__photo--video sv-screen__fill">
                     <video class="yoga-activities__video" data-ambient-video
                            src="/video/hotel_activities_9x16.mp4"
-                           poster="/img/yoga_tour/hotel_activities_poster.jpg"
+                           data-poster="/img/yoga_tour/hotel_activities_poster.jpg"
                            muted loop playsinline preload="none" disablepictureinpicture
                            width="576" height="1024"
                            aria-label="Things to do at the hotel: gym, sauna, pools, workouts and lunch with a sea view"></video>
@@ -987,7 +987,7 @@
                         <button type="button" class="yoga-reviews__card"
                              data-video="/video/review_en_1.mp4" aria-label="Open video: Raquel from the UK on peace, vegetarian meals, sunsets and coming back">
                             <div class="yoga-reviews__thumb">
-                                <video src="/video/review_en_1.mp4" muted playsinline preload="none" poster="/img/video_posters/review_en_1.webp" width="720" height="1280"></video>
+                                <video src="/video/review_en_1.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_en_1.webp" width="720" height="1280"></video>
                                 <span class="yoga-reviews__play" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                                 </span>
@@ -1000,7 +1000,7 @@
                         <button type="button" class="yoga-reviews__card"
                              data-video="/video/review_en_2.mp4" aria-label="Open video: a guest on more energy, better sleep and vegetarian food after two weeks">
                             <div class="yoga-reviews__thumb">
-                                <video src="/video/review_en_2.mp4" muted playsinline preload="none" poster="/img/video_posters/review_en_2.webp" width="720" height="720"></video>
+                                <video src="/video/review_en_2.mp4" muted playsinline preload="none" data-poster="/img/video_posters/review_en_2.webp" width="720" height="720"></video>
                                 <span class="yoga-reviews__play" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5v14l11-7z"/></svg>
                                 </span>

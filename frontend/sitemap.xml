@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://satvasamui.com/</loc>
-        <lastmod>2026-06-11</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://satvasamui.com/"/>
@@ -12,7 +12,7 @@
     </url>
     <url>
         <loc>https://satvasamui.com/veg/</loc>
-        <lastmod>2026-12-13</lastmod>
+        <lastmod>2026-12-29</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://satvasamui.com/veg/"/>
@@ -21,7 +21,7 @@
     </url>
     <url>
         <loc>https://satvasamui.com/partners/</loc>
-        <lastmod>2026-06-11</lastmod>
+        <lastmod>2026-12-29</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://satvasamui.com/partners/"/>
@@ -30,7 +30,7 @@
     </url>
     <url>
         <loc>https://satvasamui.com/privacy.html</loc>
-        <lastmod>2026-06-11</lastmod>
+        <lastmod>2026-12-29</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://satvasamui.com/privacy.html"/>
@@ -39,7 +39,7 @@
     </url>
     <url>
         <loc>https://satvasamui.com/terms.html</loc>
-        <lastmod>2026-06-11</lastmod>
+        <lastmod>2026-12-29</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://satvasamui.com/terms.html"/>
@@ -48,7 +48,7 @@
     </url>
     <url>
         <loc>https://satvasamui.com/cancellation.html</loc>
-        <lastmod>2026-06-11</lastmod>
+        <lastmod>2026-08-04</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://satvasamui.com/cancellation.html"/>

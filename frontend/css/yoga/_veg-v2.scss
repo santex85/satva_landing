@@ -1,3 +1,4 @@
+@use 'sass:math';
 @use '../core' as *;
 
 // ============================================================
@@ -46,6 +47,22 @@ $veg2-icon: #7a3442;
     font-display: swap;
 }
 
+// Пока Montserrat грузится, текст стоит системным Arial/Roboto, растянутым до ширины Montserrat:
+// строки занимают то же место, и при подмене шрифта страница не прыгает.
+// size-adjust — отношение средней ширины букв Montserrat и Arial на текстах сайта; высота строки — как у Montserrat.
+@each $weight, $adjust, $local, $android in (400, 111.6%, 'Arial', 'Roboto'), (500, 113.3%, 'Arial', 'Roboto'), (600, 107.7%, 'Arial Bold', 'Roboto Bold'), (700, 109.6%, 'Arial Bold', 'Roboto Bold') {
+    @font-face {
+        font-family: 'Montserrat Satva Fallback';
+        src: local($local), local($android);
+        font-weight: $weight;
+        font-style: normal;
+        size-adjust: $adjust;
+        ascent-override: math.div(96.8%, $adjust) * 100%;
+        descent-override: math.div(25.1%, $adjust) * 100%;
+        line-gap-override: 0%;
+    }
+}
+
 // Поля форм и кнопки сами задают font-family — перекрываем их тоже
 body.veg-v2,
 body.veg-v2 button,
@@ -53,7 +70,7 @@ body.veg-v2 input,
 body.veg-v2 select,
 body.veg-v2 textarea,
 body.veg-v2 .yoga-chip-title {
-    font-family: 'Montserrat Satva', $font-family-primary;
+    font-family: 'Montserrat Satva', 'Montserrat Satva Fallback', $font-family-primary;
 }
 
 // Без класса v2 новые элементы разметки скрыты

@@ -835,6 +835,35 @@
         }
     }
 
+    // --- 09b-0. Обложки видео ниже первого экрана (data-poster) -------------------
+    // У <video poster> нет loading="lazy": обложки всех отзывов грузились сразу и отбирали сеть у первого экрана.
+    // Ставим их заранее, за ~1200px до раздела. Следим за разделом, а не за видео: соседние слайды карусели
+    // обрезаны её рамкой и до пролистывания «не видны».
+    function initLazyPosters() {
+        var videos = document.querySelectorAll('video[data-poster]');
+        if (!videos.length) return;
+
+        function show(v) {
+            v.poster = v.getAttribute('data-poster');
+            v.removeAttribute('data-poster');
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            Array.prototype.forEach.call(videos, show);
+            return;
+        }
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                io.unobserve(entry.target);
+                Array.prototype.forEach.call(entry.target.querySelectorAll('video[data-poster]'), show);
+            });
+        }, { rootMargin: '1200px 0px' });
+
+        Array.prototype.forEach.call(videos, function (v) { io.observe(v.closest('section') || v.parentNode); });
+    }
+
     // --- 09b. Фоновые видео-«гифки» (блок йоги на /veg/) -------------------------
     // Без звука, по кругу. Начинают грузиться и играть, только когда видны на экране,
     // и встают на паузу, когда ушли с экрана. При «уменьшении движения» остаётся постер.
@@ -2453,6 +2482,7 @@
         initBurgerMenu();
         initSmoothScroll();
         initFadeIn();
+        initLazyPosters();
         initAmbientVideos();
         initPriceCalculator();
         initFoodLightbox();
